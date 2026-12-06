@@ -1,0 +1,70 @@
+name: Bug report
+description: Something in Pacto is broken or not working as expected.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: The Pacto version you were running (for example, 0.8.2).
+      placeholder: "0.8.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      description: Where you were running the app.
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Web
+        - iOS
+        - Android
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps someone else can follow.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What should have happened.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag in screenshots, recordings, or logs that show the issue.
+    validations:
+      required: false
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: High means a core flow is blocked or data is lost. Low means it is annoying but workable.
+      options:
+        - High
+        - Low
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+name: UX note
+description: Something in the app felt off, confusing, or harder than it should be.
+title: "[ux] "
+labels: ["ux"]
+body:
+  - type: input
+    id: screen
+    attributes:
+      label: Screen or flow
+      description: Where this happened (for example, Commons broadcast composer, DM thread, onboarding seed verify).
+      placeholder: Commons broadcast composer
+    validations:
+      required: true
+  - type: textarea
+    id: felt-off
+    attributes:
+      label: What felt off
+      description: What you ran into, and why it was confusing or awkward.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+      description: How it could feel better, if you have an idea.
+    validations:
+      required: false
