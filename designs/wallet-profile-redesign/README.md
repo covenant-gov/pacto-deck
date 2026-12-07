@@ -6,7 +6,7 @@ This folder holds a self-contained HTML prototype from the OpenDesign project **
 
 Download `index.html` and open it in a browser. It is a single file (fonts load from Google Fonts).
 
-You can also try it via [htmlpreview](https://htmlpreview.github.io/?https://github.com/covenant-gov/pacto-deck/blob/main/designs/wallet-profile-redesign/index.html).
+Open it in the browser via [this live preview](https://raw.githack.com/covenant-gov/pacto-deck/main/designs/wallet-profile-redesign/index.html).
 
 ## How to read this file
 
