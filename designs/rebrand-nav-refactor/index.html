@@ -1,0 +1,2067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script type="application/json" data-od-external-dependencies>["https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"]</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacto — Rebrand + Nav Refactor · Final (layout C)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Pacto Round 2 locked theme tokens (source: user's OpenDesign 'Pacto Round 2'). Same token names in every theme.
+   Type: Soft Geometric = Manrope (display+body) + DM Mono (figures, addresses, metadata). Scale 72/40/28/20/16/14/13/11. */
+
+/* Harbor Fog (light) */
+[data-theme="fog"] {
+  --p-rail: #CDD5DC; --p-bg: #EEF2F5; --p-surface: #E2E8ED; --p-raised: #F9FBFC;
+  --p-hover: #D5DDE4; --p-border: #C6D0D8; --p-border-subtle: #D9DFE5; --p-control: #728290;
+  --p-text: #0F1A22; --p-text2: #35444F; --p-muted: #55646F;
+  --p-brand: #0E7490; --p-brand-hover: #0B5F77;
+  --p-brand-soft: rgba(14,116,144,.12); --p-brand-line: rgba(14,116,144,.34); --p-on-brand: #FFFFFF;
+  --p-mention: #9A4A06;
+  --p-success: #15803D; --p-success-soft: rgba(21,128,61,.13);
+  --p-warning: #9A4A06; --p-warning-soft: rgba(154,74,6,.12);
+  --p-danger: #BE123C; --p-danger-soft: rgba(190,18,60,.12);
+  --p-art-ink: #0F1A22; --p-art-paper: #DCE6EC; --p-art-accent: #0E7490;
+}
+
+/* nightwatch */
+[data-theme="nightwatch"] {
+  --p-rail: #0A0E10; --p-bg: #0E1418; --p-surface: #141B20; --p-raised: #1B242A;
+  --p-hover: #222D34; --p-border: #263038; --p-border-subtle: #1E272E; --p-control: #5C6B74;
+  --p-text: #EEF3F5; --p-text2: #C3CED3; --p-muted: #93A2A9;
+  --p-brand: #F2B45E; --p-brand-hover: #F7C87E;
+  --p-brand-soft: rgba(242,180,94,.13); --p-brand-line: rgba(242,180,94,.34); --p-on-brand: #1A1206;
+  --p-mention: #F7C87E;
+  --p-success: #4ADE80; --p-success-soft: rgba(74,222,128,.13);
+  --p-warning: #FBBF24; --p-warning-soft: rgba(251,191,36,.12);
+  --p-danger: #FF7A7A; --p-danger-soft: rgba(255,122,122,.13);
+  --p-art-ink: #0A0E10; --p-art-paper: #DCE6E8; --p-art-accent: #F2B45E;
+}
+
+/* Slate */
+[data-theme="slate"] {
+  --p-rail: #15181C; --p-bg: #1B1F24; --p-surface: #21262C; --p-raised: #2A3038;
+  --p-hover: #323943; --p-border: #343B45; --p-border-subtle: #2A3038; --p-control: #6A7584;
+  --p-text: #EEF1F4; --p-text2: #C2C9D2; --p-muted: #98A2AF;
+  --p-brand: #7AA3FF; --p-brand-hover: #9DBBFF;
+  --p-brand-soft: rgba(122,163,255,.14); --p-brand-line: rgba(122,163,255,.36); --p-on-brand: #0D0D0F;
+  --p-mention: #9DBBFF;
+  --p-success: #4ADE80; --p-success-soft: rgba(74,222,128,.13);
+  --p-warning: #FBBF24; --p-warning-soft: rgba(251,191,36,.12);
+  --p-danger: #FB7185; --p-danger-soft: rgba(251,113,133,.13);
+  --p-art-ink: #15181C; --p-art-paper: #EEF1F4; --p-art-accent: #7AA3FF;
+}
+
+/* Trench (Deep Water) */
+[data-theme="trench"] {
+  --p-rail: #030F11; --p-bg: #06181B; --p-surface: #0A2024; --p-raised: #0F2A2F;
+  --p-hover: #14353B; --p-border: #17383E; --p-border-subtle: #123037; --p-control: #4F7B82;
+  --p-text: #EAF7F6; --p-text2: #BBD8D6; --p-muted: #88B0AD;
+  --p-brand: #2DE1C2; --p-brand-hover: #5CE8D0;
+  --p-brand-soft: rgba(45,225,194,.13); --p-brand-line: rgba(45,225,194,.34); --p-on-brand: #04201B;
+  --p-mention: #7FEFDB;
+  --p-success: #4ADE80; --p-success-soft: rgba(74,222,128,.13);
+  --p-warning: #FBBF24; --p-warning-soft: rgba(251,191,36,.12);
+  --p-danger: #FF7A7A; --p-danger-soft: rgba(255,122,122,.13);
+  --p-art-ink: #030F11; --p-art-paper: #CFE7E4; --p-art-accent: #2DE1C2;
+}
+
+/* Brine */
+[data-theme="brine"] {
+  --p-rail: #101514; --p-bg: #161C1B; --p-surface: #1C2322; --p-raised: #242C2B;
+  --p-hover: #2C3534; --p-border: #2F3837; --p-border-subtle: #262E2D; --p-control: #68767A;
+  --p-text: #F1F4F3; --p-text2: #C7CFCD; --p-muted: #9AA6A4;
+  --p-brand: #FF7A59; --p-brand-hover: #FF9479;
+  --p-brand-soft: rgba(255,122,89,.13); --p-brand-line: rgba(255,122,89,.34); --p-on-brand: #1E0C06;
+  --p-mention: #FFB39F;
+  --p-success: #5EEAA0; --p-success-soft: rgba(94,234,160,.13);
+  --p-warning: #FBBF24; --p-warning-soft: rgba(251,191,36,.12);
+  --p-danger: #FF6B7A; --p-danger-soft: rgba(255,107,122,.13);
+  --p-art-ink: #101514; --p-art-paper: #E2EAE6; --p-art-accent: #FF7A59;
+}
+
+:root{
+  --font-ui:'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --chrome-bg:#080a0c; --chrome-panel:#0c0f12; --chrome-border:#1d2329; --chrome-text:#e8eef1;
+  --chrome-text2:#a1adb5; --chrome-muted:#6b767f; --chrome-brand:#2de1c2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--chrome-bg);color:var(--chrome-text);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+svg{display:block}
+::selection{background:rgba(45,225,194,.24)}
+:focus-visible{outline:2px solid var(--p-brand, #2de1c2);outline-offset:2px}
+
+.studio{display:grid;grid-template-columns:272px minmax(0,1fr);height:100vh;overflow:hidden}
+.studio-panel{background:var(--chrome-panel);border-right:1px solid var(--chrome-border);display:flex;flex-direction:column;min-height:0;overflow:auto;padding:16px 14px 18px}
+.studio-brand{display:flex;align-items:center;gap:11px;padding:2px 4px 16px;border-bottom:1px solid var(--chrome-border);margin-bottom:14px}
+.studio-mark{width:36px;height:36px;border-radius:10px;background:var(--chrome-brand);color:#04120f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.studio-name{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.studio-sub{font-size:11px;color:var(--chrome-muted);margin-top:1px}
+.studio-round{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--chrome-brand);background:rgba(45,225,194,.12);border:1px solid rgba(45,225,194,.3);border-radius:5px;padding:2px 6px}
+.studio-label{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chrome-muted);padding:0 5px;margin:0 0 8px}
+.studio-label span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--chrome-muted);font-size:10.5px}
+.theme-list{display:flex;flex-direction:column;gap:3px;margin-bottom:16px}
+.theme-chip{display:flex;align-items:center;gap:9px;height:30px;padding:0 8px;border-radius:7px;border:1px solid transparent;color:var(--chrome-text2);font-size:12px;font-weight:600;text-align:left;transition:background 140ms ease,border-color 140ms ease}
+.theme-chip:hover{background:#12171b}
+.theme-chip.is-active{background:#151b20;border-color:#263038;color:var(--chrome-text)}
+.sw{width:13px;height:13px;border-radius:4px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
+.theme-chip .th-val{margin-left:auto;font-size:10px;color:var(--chrome-muted);font-family:var(--font-mono)}
+.studio-nav{display:flex;flex-direction:column;gap:2px;margin-bottom:16px}
+.nav-item{display:flex;align-items:center;gap:9px;width:100%;padding:6px 7px;border-radius:7px;text-align:left;border:1px solid transparent;color:var(--chrome-text2)}
+.nav-item:hover{background:#12171b}
+.nav-item.is-active{background:#151b20;border-color:#263038;color:var(--chrome-text)}
+.nav-num{font-family:var(--font-mono);font-size:10px;color:var(--chrome-muted);width:16px;flex:none}
+.nav-item.is-active .nav-num{color:var(--chrome-brand)}
+.nav-name{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;line-height:1.25;min-width:0}
+.nav-name span{font-size:10px;font-weight:500;color:var(--chrome-muted);margin-top:1px}
+.nav-space{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--chrome-muted);width:8px;height:8px;border-radius:50%;flex:none}
+.sp-dm{background:#2de1c2}.sp-sq{background:#f2b45e}.sp-co{background:#7aa3ff}.sp-ac{background:#b8c3cb}.sp-ra{background:#8b96a0}
+.studio-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--chrome-border);font-size:10.5px;line-height:1.5;color:var(--chrome-muted)}
+.studio-stage{position:relative;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;padding:30px;background-color:var(--chrome-bg);background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.035) 1px, transparent 0);background-size:24px 24px}
+.stage-meta{position:absolute;top:16px;right:20px;z-index:2;display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:10.5px;color:var(--chrome-muted);background:rgba(8,10,12,.72);border:1px solid var(--chrome-border);border-radius:6px;padding:4px 8px}
+.frame-hold{position:relative;flex:none}
+.frame-scaler{position:absolute;top:0;left:0;width:1440px;height:900px;transform-origin:top left}
+
+.app-shell{position:relative;width:1440px;height:900px;display:flex;background:var(--p-bg);color:var(--p-text);font-family:var(--font-ui);font-size:14px;line-height:1.45;border-radius:12px;border:1px solid var(--p-border);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55)}
+.app-shell *, .app-shell *::before, .app-shell *::after{box-sizing:border-box}
+.app-shell [data-theme="fog"]{color-scheme:light}
+.ic{width:1em;height:1em;display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.app-shell button{transition:background 150ms ease,color 150ms ease,border-color 150ms ease}
+.app-shell ::-webkit-scrollbar{width:9px;height:9px}
+.app-shell ::-webkit-scrollbar-thumb{background:var(--p-border);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+.app-shell ::-webkit-scrollbar-track{background:transparent}
+.app-shell ::selection{background:var(--p-brand-soft);color:var(--p-text)}
+.fill{flex:1;min-width:0}
+.row-gap{display:flex;gap:8px;align-items:center}
+.mt10{margin-top:10px}
+.is-hidden{display:none !important}
+.hint{font-size:11.5px;line-height:1.5;color:var(--p-muted)}
+.muted-line{font-size:11.5px;color:var(--p-muted);margin-top:3px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p-muted)}
+
+.rail{width:64px;flex:none;background:var(--p-rail);border-right:1px solid var(--p-border);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 12px;z-index:3}
+.rail-home{width:38px;height:38px;border-radius:10px;background:var(--p-brand);color:var(--p-on-brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:5px}
+.rail-home:hover{background:var(--p-brand-hover)}
+.rail-space{position:relative;width:56px;height:52px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--p-muted)}
+.rail-space .ic{width:20px;height:20px}
+.rail-space span{font-size:10px;font-weight:600;line-height:1}
+.rail-space:hover{background:var(--p-hover);color:var(--p-text)}
+.rail-space.is-active{color:var(--p-brand);background:var(--p-brand-soft)}
+.rail-space .count{position:absolute;top:3px;right:10px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--p-brand);color:var(--p-on-brand);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid var(--p-rail)}
+.rail-space .udot{position:absolute;top:9px;right:15px;width:6px;height:6px;border-radius:50%;background:var(--p-brand);border:1px solid var(--p-rail)}
+.rail-div{width:24px;height:1px;background:var(--p-border);margin:4px 0}
+.rail-squad{position:relative;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--p-text2);background:var(--p-surface);border:1px solid var(--p-border)}
+.rail-squad:hover{border-color:var(--p-border);background:var(--p-hover)}
+.rail-squad.tone-brand{color:var(--p-brand);background:var(--p-brand-soft);border-color:var(--p-brand-line)}
+.rail-squad.tone-success{color:var(--p-success);background:var(--p-success-soft);border-color:var(--p-border)}
+.rail-squad.tone-warn{color:var(--p-warning);background:var(--p-warning-soft);border-color:var(--p-border)}
+.rail-squad.is-active{box-shadow:0 0 0 1.5px var(--p-brand-line)}
+.rail-squad.is-active::after{content:"";position:absolute;left:-11px;top:50%;transform:translateY(-50%);width:3px;height:18px;border-radius:3px;background:var(--p-brand)}
+.rail-squad .sg-war{position:absolute;top:-3px;right:-3px;width:11px;height:11px;background:var(--p-warning);clip-path:polygon(100% 0,100% 100%,0 0);border-radius:2px}
+.rail-squad .sg-unread{position:absolute;bottom:1px;right:1px;width:7px;height:7px;border-radius:50%;background:var(--p-brand);border:1.5px solid var(--p-surface)}
+.rail-add{width:40px;height:40px;border-radius:11px;border:1px solid var(--p-border);color:var(--p-muted);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.rail-add .ic{width:18px;height:18px}
+.rail-add:hover{color:var(--p-text);border-color:var(--p-brand-line);background:var(--p-hover)}
+
+.app-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.topbar{height:44px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--p-border);background:var(--p-bg);position:relative;z-index:6}
+.crumb{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--p-muted);min-width:0;white-space:nowrap;overflow:hidden}
+.crumb b{color:var(--p-text);font-weight:600}
+.crumb .sep{opacity:.55}
+.wargame-chip{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 7px;border-radius:5px;font-size:10px;font-weight:700;color:var(--p-warning);background:var(--p-warning-soft);border:1px solid var(--p-warning-soft);white-space:nowrap;margin-left:3px}
+.wargame-chip .dotw{width:5px;height:5px;border-radius:50%;background:var(--p-warning)}
+.searchbtn{justify-self:center;width:100%;max-width:380px;height:29px;display:flex;align-items:center;gap:8px;padding:0 9px;border-radius:7px;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-muted);font-size:11.5px;text-align:left;white-space:nowrap;overflow:hidden}
+.searchbtn:hover{border-color:var(--p-brand-line);color:var(--p-text2)}
+.searchbtn .ic{width:14px;height:14px;flex:none}
+.searchbtn .kbd{margin-left:auto;font-family:var(--font-mono);font-size:9.5px;border:1px solid var(--p-border);border-radius:4px;padding:1px 5px;color:var(--p-muted);flex:none}
+.top-actions{justify-self:end;display:flex;align-items:center;gap:7px}
+.wallet-pill{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 9px;border-radius:7px;border:1px solid var(--p-border);background:var(--p-surface);font-family:var(--font-mono);font-size:11px;color:var(--p-text2)}
+.wallet-pill .ic{width:13px;height:13px;color:var(--p-muted)}
+.wallet-pill:hover{border-color:var(--p-brand-line);color:var(--p-text)}
+.icon-btn{width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:var(--p-muted);position:relative;flex:none}
+.icon-btn .ic{width:17px;height:17px}
+.icon-btn:hover{background:var(--p-hover);color:var(--p-text)}
+.icon-btn .n{position:absolute;top:-3px;right:-3px;min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:var(--p-warning);color:var(--p-on-brand);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid var(--p-bg)}
+.avatar-btn{width:28px;height:28px;border-radius:50%;background:var(--p-brand-soft);border:1px solid var(--p-brand-line);color:var(--p-brand);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.avatar-btn:hover{background:var(--p-hover)}
+.menu{position:absolute;top:38px;right:10px;width:246px;background:var(--p-raised);border:1px solid var(--p-border);border-radius:10px;box-shadow:0 24px 60px color-mix(in srgb,var(--p-rail) 65%,transparent);padding:6px;z-index:40}
+.menu-user{display:flex;align-items:center;gap:9px;padding:7px 8px}
+.menu-name{font-size:12.5px;font-weight:700}
+.menu-handle{font-size:10.5px;color:var(--p-muted);margin-top:1px}
+.menu-sep{height:1px;background:var(--p-border-subtle);margin:5px 4px}
+.menu-label{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--p-muted);padding:6px 9px 4px}
+.menu-row{display:flex;align-items:center;gap:9px;width:100%;height:32px;padding:0 9px;border-radius:6px;color:var(--p-text2);font-size:12px;text-align:left}
+.menu-row .ic{width:15px;height:15px;color:var(--p-muted)}
+.menu-row:hover{background:var(--p-hover);color:var(--p-text)}
+.menu-row:hover .ic{color:var(--p-brand)}
+.mkey{margin-left:auto;font-size:10px;color:var(--p-muted);font-family:var(--font-mono)}
+
+.app-body{flex:1;min-height:0;display:flex}
+.context{width:240px;flex:none;min-height:0;overflow:auto;border-right:1px solid var(--p-border);background:var(--p-bg);padding:12px 10px 18px;display:flex;flex-direction:column;gap:14px}
+.ctx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 6px 0}
+.ctx-title{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.ctx-sub{font-size:11px;color:var(--p-muted)}
+.ctx-primary{display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 9px;border-radius:6px;background:var(--p-brand);color:var(--p-on-brand);font-size:11px;font-weight:700}
+.ctx-primary .ic{width:13px;height:13px}
+.ctx-primary:hover{background:var(--p-brand-hover)}
+.ctx-section{display:flex;flex-direction:column;gap:2px}
+.ctx-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--p-muted);padding:0 8px;margin:1px 0 5px;width:100%;text-align:left}
+.ctx-label .pillcount{font-size:9.5px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--p-surface);border:1px solid var(--p-border);border-radius:5px;padding:0 5px;color:var(--p-text2)}
+.ctx-item{display:flex;align-items:center;gap:9px;width:100%;min-height:29px;padding:5px 8px;border-radius:6px;color:var(--p-text2);font-size:12px;text-align:left}
+.ctx-item .ic{width:15px;height:15px;color:var(--p-muted);flex:none}
+.ctx-item:hover{background:var(--p-hover);color:var(--p-text)}
+.ctx-item.is-active{background:var(--p-surface);color:var(--p-text);box-shadow:inset 0 0 0 1px var(--p-border)}
+.ctx-item.is-active .ic{color:var(--p-brand)}
+.ctx-item .count{margin-left:auto;font-size:9.5px;color:var(--p-muted);font-family:var(--font-mono)}
+.ctx-item .hash{width:15px;text-align:center;color:var(--p-muted);font-weight:700}
+.mini-icon{width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:var(--p-muted)}
+.mini-icon .ic{width:12px;height:12px}
+.mini-icon:hover{background:var(--p-hover);color:var(--p-text)}
+.ctx-note{display:flex;gap:7px;align-items:flex-start;font-size:10.5px;line-height:1.5;color:var(--p-muted);padding:9px;border:1px solid var(--p-border-subtle);border-radius:7px;background:var(--p-surface)}
+.ctx-note .ic{width:13px;height:13px;margin-top:1px}
+
+.dm-row,.req-row{display:flex;align-items:center;gap:8px;width:100%;padding:7px 7px;border-radius:7px;text-align:left}
+.dm-row:hover{background:var(--p-hover)}
+.dm-row.is-active{background:var(--p-surface)}
+.dm-name{font-size:12px;font-weight:600;color:var(--p-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-last{font-size:10.5px;color:var(--p-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.dm-meta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.dm-time{font-size:9px;color:var(--p-muted);font-family:var(--font-mono)}
+.dm-unread{width:6px;height:6px;border-radius:50%;background:var(--p-brand);flex:none}
+.req-row{background:var(--p-surface);border:1px solid var(--p-border-subtle)}
+.req-actions{display:flex;gap:4px;align-items:center;flex:none}
+.req-actions .mini{height:22px;padding:0 6px;border-radius:5px;background:var(--p-brand-soft);color:var(--p-brand);font-size:10px;font-weight:700}
+.req-actions .mini.ghost{background:transparent;color:var(--p-muted)}
+.req-actions .mini .ic{width:12px;height:12px}
+
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--p-brand-soft);border:1px solid var(--p-brand-line);color:var(--p-brand);display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex:none}
+.avatar.peer{background:var(--p-warning-soft);border-color:var(--p-warning-soft);color:var(--p-warning)}
+.avatar.lg{width:38px;height:38px;font-size:12px}
+.avatar.xl{width:76px;height:76px;font-size:24px;border-radius:50%}
+
+.squad-head{display:flex;align-items:center;gap:9px;padding:4px 6px 6px}
+.sq-av{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;background:var(--p-surface);border:1px solid var(--p-border);color:var(--p-text2)}
+.sq-av.tone-brand{background:var(--p-brand-soft);border-color:var(--p-brand-line);color:var(--p-brand)}
+.sq-av.tone-success{background:var(--p-success-soft);color:var(--p-success)}
+.sq-av.tone-warn{background:var(--p-warning-soft);color:var(--p-warning)}
+.squad-name{font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role-chip{display:inline-flex;align-items:center;gap:4px;margin-top:3px;height:19px;padding:0 6px;border-radius:5px;font-size:9.5px;font-weight:700;color:var(--p-brand);background:var(--p-brand-soft);border:1px solid var(--p-brand-line)}
+.role-chip .ic{width:10px;height:10px}
+.seg{display:flex;gap:2px;padding:2px;border:1px solid var(--p-border);background:var(--p-surface);border-radius:6px}
+.seg button{flex:1;height:23px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--p-muted);white-space:nowrap}
+.seg button.on{background:var(--p-raised);color:var(--p-text);box-shadow:0 0 0 1px var(--p-border)}
+.seg button:hover{color:var(--p-text)}
+.squad-mode{margin:0 4px 2px}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block;flex:none;background:var(--p-muted)}
+.dot.live{background:var(--p-success);box-shadow:0 0 0 2px var(--p-success-soft)}
+.dot.test{background:var(--p-warning);box-shadow:0 0 0 2px var(--p-warning-soft)}
+.dot.idle{background:var(--p-muted);box-shadow:0 0 0 2px var(--p-surface)}
+.dot.pending{background:var(--p-warning)}
+.dot.confirmed{background:var(--p-success)}
+.dot.danger{background:var(--p-danger)}
+.partner-head{display:flex;align-items:center;justify-content:space-between;padding-right:4px}
+.partner-head .ctx-label{margin-bottom:2px}
+.partner-head .chev{width:11px;height:11px}
+.partner-hint{font-size:10px;color:var(--p-muted);padding:3px 8px}
+.partner-list{display:flex;gap:5px;padding:3px 8px;flex-wrap:wrap}
+.partner-chip{font-size:10px;font-weight:600;color:var(--p-text2);background:var(--p-surface);border:1px solid var(--p-border);border-radius:5px;padding:2px 7px}
+
+.status-card{background:var(--p-surface);border:1px solid var(--p-border);border-radius:8px;padding:10px}
+.status-top{display:flex;align-items:center;gap:8px}
+.status-line{font-size:11px;color:var(--p-muted);margin:8px 0 9px}
+.status-card .btn{width:100%}
+.adopt-card{background:var(--p-surface);border:1px solid var(--p-border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.adopt-title{font-size:13px;font-weight:700}
+.adopt-card .btn{width:100%}
+.acct-id{display:flex;align-items:center;gap:9px;padding:4px 6px 2px}
+
+.main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;background:var(--p-bg);overflow:hidden}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{flex:1;min-height:0;overflow:auto;padding:18px 22px 32px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-text);font-size:12px;font-weight:600;white-space:nowrap}
+.btn .ic{width:14px;height:14px}
+.btn:hover{background:var(--p-hover);border-color:var(--p-border)}
+.btn.primary{background:var(--p-brand);border-color:var(--p-brand);color:var(--p-on-brand)}
+.btn.primary:hover{background:var(--p-brand-hover);border-color:var(--p-brand-hover)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--p-text2)}
+.btn.ghost:hover{background:var(--p-hover);color:var(--p-text)}
+.btn.danger{background:var(--p-danger-soft);border-color:var(--p-danger-soft);color:var(--p-danger)}
+.btn.danger:hover{background:var(--p-danger-soft)}
+.btn.danger-ghost{background:transparent;border-color:var(--p-border);color:var(--p-danger)}
+.btn.sm{height:28px;padding:0 10px;font-size:11px}
+.btn.xs{height:23px;padding:0 7px;font-size:10px;border-radius:5px}
+.btn.block{width:100%}
+.link-btn{display:inline-flex;align-items:center;gap:4px;color:var(--p-brand);font-size:11.5px;font-weight:600}
+.link-btn .ic{width:12px;height:12px}
+.link-btn:hover{color:var(--p-brand-hover)}
+.chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:5px;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-text2);font-size:10px;font-weight:600;white-space:nowrap}
+.chip .ic{width:11px;height:11px}
+.chip.live{color:var(--p-success);background:var(--p-success-soft);border-color:var(--p-success-soft)}
+.chip.warn{color:var(--p-warning);background:var(--p-warning-soft);border-color:var(--p-warning-soft)}
+.chip.success{color:var(--p-success);background:var(--p-success-soft);border-color:var(--p-success-soft)}
+.chip.danger{color:var(--p-danger);background:var(--p-danger-soft);border-color:var(--p-danger-soft)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:4px;font-size:9.5px;font-weight:700;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-text2);white-space:nowrap}
+.badge .ic{width:10px;height:10px}
+.badge.brand{color:var(--p-brand);background:var(--p-brand-soft);border-color:var(--p-brand-line)}
+.badge.success{color:var(--p-success);background:var(--p-success-soft);border-color:var(--p-success-soft)}
+.badge.warn{color:var(--p-warning);background:var(--p-warning-soft);border-color:var(--p-warning-soft)}
+.badge.soft{color:var(--p-muted);background:var(--p-surface);border-color:var(--p-border)}
+.card{background:var(--p-surface);border:1px solid var(--p-border);border-radius:10px;padding:15px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card-title{font-size:14px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.card .eyebrow{margin-bottom:0}
+.divider{height:1px;border:0;background:var(--p-border-subtle);margin:14px 0}
+.gas-line{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--p-text2);margin-top:10px}
+.gas-line .ic{width:13px;height:13px;color:var(--p-success)}
+.gas-line b{color:var(--p-success);font-weight:700}
+.gas-line .muted{color:var(--p-muted);margin-left:auto}
+
+.channel-head{height:52px;flex:none;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid var(--p-border);background:var(--p-bg)}
+.ch-title{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.ch-title .hash{color:var(--p-muted);font-weight:700}
+.ch-topic{font-size:11.5px;color:var(--p-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ch-actions{margin-left:auto;display:flex;align-items:center;gap:5px;flex:none}
+.channel-feed{max-width:1000px;display:flex;flex-direction:column;gap:13px}
+.chat-msg{display:flex;gap:9px;padding:2px 0}
+.chat-msg .avatar{width:28px;height:28px;font-size:10px}
+.chat-body{min-width:0}
+.chat-name{font-size:11.5px;font-weight:700}
+.chat-name .t{font-size:9.5px;color:var(--p-muted);font-weight:400;margin-left:6px;font-family:var(--font-mono)}
+.chat-text{font-size:12.5px;color:var(--p-text2);line-height:1.5;margin-top:2px;max-width:72ch}
+.chat-text b{color:var(--p-text)}
+
+.proposal{background:var(--p-surface);border:1px solid var(--p-border);border-radius:10px;padding:14px 15px;display:flex;flex-direction:column;gap:10px}
+.prop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.prop-title{font-size:15px;font-weight:700;letter-spacing:-.01em;margin-top:2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.prop-title .amount{font-size:12px;color:var(--p-brand);font-weight:500}
+.prop-desc{font-size:12px;color:var(--p-text2);line-height:1.5;margin-top:4px;max-width:66ch}
+.vote-bar{position:relative;height:9px;border-radius:5px;background:var(--p-hover);overflow:visible}
+.vote-for{position:absolute;left:0;top:0;bottom:0;background:var(--p-brand);border-radius:5px 0 0 5px}
+.vote-against{position:absolute;right:0;top:0;bottom:0;background:var(--p-danger-soft);border-radius:0 5px 5px 0}
+.vote-mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--p-text);opacity:.55;border-radius:2px}
+.vote-legend{display:flex;align-items:center;gap:12px;font-size:10.5px;color:var(--p-muted);margin-top:1px}
+.vote-legend b{color:var(--p-text);font-weight:700}
+.legend-dot{width:6px;height:6px;border-radius:2px;display:inline-block;margin-right:4px}
+.legend-dot.for{background:var(--p-brand)}
+.legend-dot.against{background:var(--p-danger-soft)}
+.vote-legend .needs{margin-left:auto;color:var(--p-warning);font-weight:700}
+.quorum-row{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--p-muted)}
+.quorum-row span{display:inline-flex;align-items:center;gap:5px}
+.quorum-row .ic{width:12px;height:12px}
+.prop-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid var(--p-border-subtle)}
+.prop-foot .hint{font-size:10.5px}
+.poll{background:var(--p-surface);border:1px solid var(--p-border);border-radius:10px;padding:14px 15px;display:flex;flex-direction:column;gap:10px}
+.poll-opts{display:flex;flex-direction:column;gap:6px}
+.poll-opt{display:flex;flex-direction:column;gap:5px;padding:6px 7px;border-radius:6px;border:1px solid transparent;text-align:left}
+.poll-opt:hover{background:var(--p-hover)}
+.poll-opt.on{border-color:var(--p-brand-line);background:var(--p-brand-soft)}
+.poll-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--p-text2)}
+.poll-opt.on .poll-line{color:var(--p-text);font-weight:600}
+.poll-line .mono{color:var(--p-muted)}
+.poll-bar{height:6px;border-radius:4px;background:var(--p-hover);overflow:hidden}
+.poll-bar span{display:block;height:100%;background:var(--p-brand);border-radius:4px}
+.poll-opt.on .poll-bar span{background:var(--p-brand)}
+
+.gov-head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 22px 14px;border-bottom:1px solid var(--p-border)}
+.page-title{font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-top:3px}
+.page-sub{font-size:11.5px;color:var(--p-muted);margin-top:4px;max-width:70ch}
+.gov-head-actions{display:flex;align-items:center;gap:7px;flex:none;padding-top:4px}
+.gov-body{display:flex;flex-direction:column;gap:14px;max-width:1040px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--p-surface);border:1px solid var(--p-border);border-radius:9px;padding:12px 13px}
+.stat .v{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.stat .hint{margin-top:2px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700}
+.checklist{margin-top:8px}
+.check-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--p-border-subtle)}
+.check-row:first-child{border-top:0}
+.check-box{width:19px;height:19px;border-radius:6px;border:1px solid var(--p-border);display:flex;align-items:center;justify-content:center;color:var(--p-muted);flex:none}
+.check-box .ic{width:12px;height:12px}
+.check-row.done .check-box{background:var(--p-success-soft);border-color:var(--p-success-soft);color:var(--p-success)}
+.check-label{font-size:12px;font-weight:600}
+.check-meta{font-size:10.5px;color:var(--p-muted);margin-top:1px}
+.check-state{font-size:10px;font-weight:700;color:var(--p-success)}
+.also-open{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--p-surface);border:1px solid var(--p-border);border-radius:9px}
+.also-open .t{font-size:12px;font-weight:600}
+.also-open .m{font-size:10.5px;color:var(--p-muted);margin-top:1px}
+.activity{display:flex;flex-direction:column;gap:2px}
+.act-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-top:1px solid var(--p-border-subtle);font-size:11.5px;color:var(--p-text2)}
+.act-row:first-child{border-top:0}
+.act-row .ic{width:14px;height:14px;color:var(--p-muted);margin-top:2px}
+.act-row b{color:var(--p-text);font-weight:600}
+.act-time{margin-left:auto;font-size:9.5px;color:var(--p-muted);font-family:var(--font-mono);flex:none}
+.treasury-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;align-items:start}
+.asset-row,.tx-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--p-border-subtle)}
+.asset-row:first-child,.tx-row:first-child{border-top:0}
+.asset-icon,.tx-icon{width:30px;height:30px;border-radius:8px;background:var(--p-raised);border:1px solid var(--p-border);display:flex;align-items:center;justify-content:center;color:var(--p-text2);flex:none}
+.asset-icon .ic,.tx-icon .ic{width:14px;height:14px}
+.asset-icon.brand,.tx-icon.brand{background:var(--p-brand-soft);border-color:var(--p-brand-line);color:var(--p-brand)}
+.tx-icon.warn{background:var(--p-warning-soft);color:var(--p-warning)}
+.asset-name,.tx-name{font-size:12px;font-weight:600}
+.asset-meta,.tx-meta{font-size:10px;color:var(--p-muted);margin-top:1px}
+.asset-bal{text-align:right;flex:none}
+.asset-bal b{display:block;font-size:12px;font-weight:700}
+.asset-bal span{display:block;font-size:10px;color:var(--p-muted);font-family:var(--font-mono);margin-top:1px}
+.tx-amt{margin-left:auto;text-align:right;font-size:11px;font-family:var(--font-mono);flex:none}
+.tx-amt.pos{color:var(--p-success)}
+.tx-amt.neg{color:var(--p-danger)}
+.crew-table{width:100%;border-collapse:separate;border-spacing:0}
+.crew-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--p-border-subtle)}
+.crew-row:first-child{border-top:0}
+.crew-name{font-size:12px;font-weight:600}
+.crew-role{font-size:9.5px;color:var(--p-muted);margin-top:1px}
+.crew-signer{margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--p-muted);flex:none}
+.crew-status{font-size:9.5px;font-weight:700;color:var(--p-success);width:54px;text-align:right;flex:none}
+
+.dm-wrap{flex:1;min-height:0;display:flex}
+.dm-chat{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.chat-head{height:54px;flex:none;display:flex;align-items:center;gap:9px;padding:0 18px;border-bottom:1px solid var(--p-border)}
+.chat-head .avatar{width:30px;height:30px}
+.chat-name{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.chat-sub{font-size:10.5px;color:var(--p-muted);margin-top:1px}
+.chat-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.messages{padding:16px 22px 10px;display:flex;flex-direction:column;gap:8px}
+.date-divider{align-self:center;font-size:9.5px;color:var(--p-muted);padding:3px 9px;border:1px solid var(--p-border-subtle);border-radius:5px;margin:2px 0 6px}
+.msg{max-width:68%;display:flex;flex-direction:column;gap:3px}
+.msg.them{align-self:flex-start;align-items:flex-start}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.bubble{padding:8px 11px;border-radius:11px;font-size:12.5px;line-height:1.5;background:var(--p-surface);border:1px solid var(--p-border-subtle);color:var(--p-text2)}
+.msg.them .bubble{border-bottom-left-radius:4px}
+.msg.me .bubble{background:var(--p-brand-soft);border-color:var(--p-brand-line);color:var(--p-text);border-bottom-right-radius:4px}
+.mtime{font-size:9px;color:var(--p-muted);font-family:var(--font-mono);padding:0 3px}
+.composer{flex:none;display:flex;align-items:center;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--p-border)}
+.input{width:100%;height:38px;padding:0 11px;border-radius:7px;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-text);font-size:12.5px;outline:none}
+.input::placeholder{color:var(--p-muted)}
+.input:focus{border-color:var(--p-brand);box-shadow:0 0 0 3px var(--p-brand-soft)}
+.composer .submit{width:38px;height:38px;border-radius:7px;background:var(--p-brand);color:var(--p-on-brand);display:flex;align-items:center;justify-content:center;flex:none}
+.composer .submit:hover{background:var(--p-brand-hover)}
+.composer .submit .ic{width:16px;height:16px}
+.thread-card{width:100%;max-width:420px;display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--p-border);border-radius:9px;background:var(--p-surface);margin:4px 0}
+.tc-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--p-raised);color:var(--p-text2)}
+.tc-icon .ic{width:14px;height:14px}
+.tc-icon.success{background:var(--p-success-soft);color:var(--p-success)}
+.tc-icon.warn{background:var(--p-warning-soft);color:var(--p-warning)}
+.tc-icon.danger{background:var(--p-danger-soft);color:var(--p-danger)}
+.tc-icon.brand{background:var(--p-brand-soft);color:var(--p-brand)}
+.tc-title{font-size:11.5px;font-weight:600}
+.tc-sub{font-size:10px;color:var(--p-muted);margin-top:2px;display:flex;align-items:center;gap:5px}
+.status-dot{width:5px;height:5px;border-radius:50%;display:inline-block;background:var(--p-muted)}
+.status-dot.pending{background:var(--p-warning)}
+.status-dot.cancelled{background:var(--p-danger)}
+.status-dot.confirmed{background:var(--p-success)}
+
+.money{width:342px;flex:none;border-left:1px solid var(--p-border);background:var(--p-bg);display:flex;flex-direction:column;min-height:0}
+.money-head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--p-border)}
+.money-title{font-size:14px;font-weight:700;margin-top:2px}
+.money-body{flex:1;min-height:0;overflow:auto;padding:14px 15px 18px}
+.peer-card{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--p-border);border-radius:8px;background:var(--p-surface);margin-bottom:12px}
+.money-actions{display:flex;flex-direction:column;gap:7px}
+.money-action{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--p-border);border-radius:8px;background:var(--p-surface);text-align:left;color:var(--p-text2)}
+.money-action:hover{border-color:var(--p-brand-line);background:var(--p-hover)}
+.money-action .ic{width:17px;height:17px;color:var(--p-brand);flex:none}
+.money-action b{display:block;font-size:12px;font-weight:600;color:var(--p-text)}
+.money-action span span{display:block;font-size:10.5px;color:var(--p-muted);margin-top:1px}
+.money-action.primary{background:var(--p-brand-soft);border-color:var(--p-brand-line)}
+.money-note{display:flex;gap:7px;align-items:flex-start;font-size:10px;line-height:1.5;color:var(--p-muted);margin-top:12px}
+.money-note .ic{width:13px;height:13px;margin-top:1px}
+.pending-banner{display:flex;align-items:center;gap:6px;margin-top:10px;padding:8px 9px;border-radius:7px;background:var(--p-warning-soft);border:1px solid var(--p-warning-soft);font-size:10.5px;color:var(--p-warning)}
+.pending-banner .mini{margin-left:auto;color:var(--p-warning);font-size:10px;font-weight:700}
+.money-form{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field-label{font-size:11px;font-weight:600;color:var(--p-text2)}
+.seg.xs{width:auto;flex:none;gap:3px}
+.seg.xs button{width:auto;flex:none;min-width:0;height:21px;padding:0 9px;font-size:10px}
+.amount-shell{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--p-border);border-radius:9px;background:var(--p-surface)}
+.amount-shell:focus-within{border-color:var(--p-brand);box-shadow:0 0 0 3px var(--p-brand-soft)}
+.amount-prefix{font-size:19px;font-weight:700;color:var(--p-muted)}
+.amount-input{flex:1;min-width:0;height:34px;border:0;background:none;outline:none;font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--p-text)}
+.amount-under{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--p-muted);margin-top:1px}
+.amount-under .fee b{color:var(--p-success)}
+.money-btns{display:flex;gap:7px}
+.money-btns .btn{flex:1}
+.details{margin-top:2px}
+.details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--p-muted);padding:4px 0}
+.details summary::-webkit-details-marker{display:none}
+.details summary .ic{width:12px;height:12px}
+.details-body{display:flex;flex-direction:column;gap:5px;padding-top:4px}
+.detail-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--p-muted)}
+.detail-row b{color:var(--p-text2);font-weight:600}
+.money-success{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 4px}
+.money-success .ok{width:44px;height:44px;border-radius:50%;background:var(--p-success-soft);color:var(--p-success);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.money-success .ic{width:22px;height:22px}
+.money-success .money-title{font-size:17px}
+.money-success .btn{margin-top:10px;width:100%}
+.shared-banner{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--p-success-soft);background:var(--p-success-soft);border-radius:8px;margin-bottom:12px}
+.shared-banner .ok{width:28px;height:28px;border-radius:50%;background:var(--p-bg);color:var(--p-success);display:flex;align-items:center;justify-content:center;flex:none}
+.shared-banner .ic{width:14px;height:14px}
+.shared-banner b{font-size:11.5px;color:var(--p-success)}
+.shared-banner span{display:block;font-size:10px;color:var(--p-muted);margin-top:1px}
+.addr-block{background:var(--p-surface);border:1px solid var(--p-border-subtle);border-radius:8px;padding:10px 11px;display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.addr-label{display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)}
+.addr-label .verify{display:inline-flex;align-items:center;gap:3px;letter-spacing:0;text-transform:none;color:var(--p-success)}
+.addr-label .ic{width:11px;height:11px}
+.addr-full{font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--p-text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addr-em{color:var(--p-text);font-weight:500}
+
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.page-head .page-sub{max-width:62ch}
+.page-actions{display:flex;gap:7px;flex:none}
+.profile-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.identity{display:flex;flex-direction:column}
+.identity-top{display:flex;gap:15px;align-items:flex-start}
+.name-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.id-name{font-size:26px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.bio{font-size:12.5px;line-height:1.55;color:var(--p-text2);margin-top:7px;max-width:54ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px}
+.meta{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--p-muted)}
+.meta .ic{width:12px;height:12px}
+.id-share{margin-top:16px}
+.id-label{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted);margin-bottom:6px}
+.key-pill{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 9px;border-radius:7px;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-text2)}
+.key-pill:hover{border-color:var(--p-brand-line);color:var(--p-text)}
+.key-pill .ic{width:13px;height:13px;color:var(--p-muted)}
+.key-pill .mono{font-size:11.5px}
+.note-row{display:flex;gap:9px;align-items:flex-start}
+.note-row .ic{width:15px;height:15px;color:var(--p-muted);margin-top:2px;flex:none}
+.note-row b{font-size:11.5px;font-weight:700}
+.note-row p{font-size:10.5px;line-height:1.5;color:var(--p-muted);margin-top:2px}
+.profile-side{display:flex;flex-direction:column;gap:12px}
+.hat-list{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.hat-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--p-border-subtle)}
+.hat-row:first-child{border-top:0}
+.hat-row .sq-av{width:26px;height:26px;font-size:10px;border-radius:7px}
+.hat-squad{font-size:11.5px;font-weight:600}
+.hat-role{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--p-brand);background:var(--p-brand-soft);border:1px solid var(--p-brand-line);border-radius:4px;padding:1px 6px}
+.wallet-total{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.mini-accts{margin-top:10px}
+.mini-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--p-border-subtle)}
+.mini-row:first-child{border-top:0}
+.acct-dot{width:25px;height:25px;border-radius:6px;background:var(--p-raised);border:1px solid var(--p-border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--p-text2);flex:none}
+.row-title{font-size:11.5px;font-weight:600}
+.row-sub{font-size:10px;color:var(--p-muted);margin-top:1px}
+.bal{text-align:right;flex:none}
+.bal b{display:block;font-size:11.5px;font-weight:700}
+.bal span{display:block;font-size:9.5px;color:var(--p-muted);font-family:var(--font-mono);margin-top:1px}
+.security-link{display:flex;align-items:center;gap:10px;width:100%;padding:11px;border-radius:9px;border:1px solid var(--p-border);background:var(--p-surface);text-align:left}
+.security-link:hover{background:var(--p-hover)}
+.shield-wrap{width:31px;height:31px;border-radius:8px;background:var(--p-brand-soft);border:1px solid var(--p-brand-line);color:var(--p-brand);display:flex;align-items:center;justify-content:center;flex:none}
+.shield-wrap .ic{width:15px;height:15px}
+.security-link b{display:block;font-size:11.5px;font-weight:600}
+.security-link span{display:block;font-size:10px;color:var(--p-muted);margin-top:1px}
+.security-link .chev{margin-left:auto;width:14px;height:14px;color:var(--p-muted)}
+
+.wallet-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.65fr);gap:16px;align-items:start}
+.wallet-main{display:flex;flex-direction:column;gap:12px}
+.wallet-side{display:flex;flex-direction:column;gap:12px}
+.accts{padding:0;overflow:hidden}
+.accts .card-head{padding:14px 15px 11px}
+.account-row{display:flex;align-items:flex-start;gap:10px;padding:12px 15px;border-top:1px solid var(--p-border-subtle)}
+.account-row:hover{background:color-mix(in srgb,var(--p-text) 3%,transparent)}
+.acct-av{width:33px;height:33px;border-radius:8px;background:var(--p-raised);border:1px solid var(--p-border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--p-text2);flex:none}
+.acct-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.acct-name{font-size:12.5px;font-weight:700}
+.acct-addr{display:flex;align-items:center;gap:5px;margin-top:3px}
+.acct-addr .mono{font-size:10.5px;color:var(--p-muted)}
+.acct-chips{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+.chip-note{font-size:9.5px;color:var(--p-muted)}
+.chip-squad{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 6px;border-radius:4px;background:var(--p-surface);border:1px solid var(--p-border-subtle);font-size:9.5px;color:var(--p-text2)}
+.chip-squad .squad-mark{width:14px;height:14px;border-radius:3px;font-size:7.5px}
+.chip-empty{font-size:9.5px;color:var(--p-muted);border:1px solid var(--p-border);border-radius:4px;padding:1px 6px}
+.acct-balance{margin-left:auto;text-align:right;flex:none;padding-left:6px}
+.acct-fiat{display:block;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.acct-token{display:block;font-family:var(--font-mono);font-size:10px;color:var(--p-muted);margin-top:1px}
+.squad-mark{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:var(--p-raised);border:1px solid var(--p-border);color:var(--p-text2);font-weight:700;flex:none}
+.net-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--p-border-subtle)}
+.net-icon{width:31px;height:31px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.net-icon .ic{width:14px;height:14px}
+.net-icon.live{background:var(--p-success-soft);color:var(--p-success)}
+.net-icon.test{background:var(--p-warning-soft);color:var(--p-warning)}
+.testnet-toggle{display:flex;align-items:center;gap:9px;width:100%;padding:9px 0;border-top:1px solid var(--p-border-subtle);text-align:left}
+.testnet-toggle:hover{color:var(--p-text)}
+.testnet-toggle .chev{margin-left:auto;width:14px;height:14px;color:var(--p-muted)}
+.testnet-body{padding-top:2px}
+.test-note{display:flex;gap:7px;align-items:flex-start;padding:8px 9px;border-radius:6px;background:var(--p-warning-soft);color:var(--p-warning);font-size:10.5px;line-height:1.45;margin-bottom:4px}
+.test-note .ic{width:13px;height:13px;margin-top:1px;flex:none}
+.test-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--p-border-subtle);font-size:11px}
+.test-row:last-of-type{border-bottom:0}
+.test-row .mono{font-size:10.5px;color:var(--p-text2)}
+.total-fiat{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:4px}
+.total-meta{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:10.5px;color:var(--p-muted)}
+.gas-card .gas-head{display:flex;gap:9px;align-items:flex-start}
+.gas-icon{width:31px;height:31px;border-radius:8px;background:var(--p-success-soft);color:var(--p-success);display:flex;align-items:center;justify-content:center;flex:none}
+.gas-icon .ic{width:15px;height:15px}
+.gas-list{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.gas-list li{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--p-text2)}
+.gas-list .ic{width:12px;height:12px;color:var(--p-success)}
+
+.backup-status{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--p-surface);border:1px solid var(--p-border);border-radius:9px;margin-bottom:14px}
+.ok-icon{width:31px;height:31px;border-radius:50%;background:var(--p-success-soft);color:var(--p-success);display:flex;align-items:center;justify-content:center;flex:none}
+.ok-icon .ic{width:15px;height:15px}
+.backup-status b{display:block;font-size:12px;font-weight:700}
+.backup-status span{display:block;font-size:10.5px;color:var(--p-muted);margin-top:1px}
+.export-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.export-card{display:flex;flex-direction:column;gap:8px}
+.export-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--p-brand-soft);color:var(--p-brand)}
+.export-icon .ic{width:17px;height:17px}
+.export-icon.danger{background:var(--p-warning-soft);color:var(--p-warning)}
+.export-title{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.export-card .btn{margin-top:auto}
+.scope{display:flex;align-items:flex-start;gap:5px;font-size:10px;line-height:1.45;color:var(--p-muted)}
+.scope .ic{width:12px;height:12px;margin-top:1px;flex:none}
+.select-wrap{position:relative}
+.select{width:100%;height:31px;padding:0 28px 0 9px;border-radius:6px;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-text);font-size:10.5px;appearance:none;outline:none}
+.select:focus{border-color:var(--p-brand)}
+.select-wrap .ic{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--p-muted);pointer-events:none}
+.security-note{display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:11px 13px;border:1px solid var(--p-border);border-radius:8px;font-size:10.5px;line-height:1.55;color:var(--p-muted)}
+.security-note .ic{width:14px;height:14px;margin-top:1px;flex:none}
+
+.commons-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.commons-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.commons-tab{height:26px;padding:0 10px;border-radius:6px;border:1px solid var(--p-border);font-size:10.5px;font-weight:600;color:var(--p-muted)}
+.commons-tab.on{background:var(--p-brand-soft);color:var(--p-brand);border-color:var(--p-brand-line)}
+.claim-banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--p-brand-line);background:var(--p-brand-soft);border-radius:9px;margin-bottom:14px}
+.claim-banner .card-title{color:var(--p-text)}
+.claim-banner .btn{margin-left:auto;flex:none}
+.feed{max-width:760px;display:flex;flex-direction:column;gap:12px}
+.post{background:var(--p-surface);border:1px solid var(--p-border);border-radius:10px;padding:13px 14px}
+.post-head{display:flex;align-items:center;gap:9px}
+.post-time{font-size:9.5px;color:var(--p-muted);font-weight:400;font-family:var(--font-mono);margin-left:4px}
+.post-text{font-size:12.5px;line-height:1.55;color:var(--p-text2);margin:9px 0}
+.art{height:118px;border-radius:7px;overflow:hidden;background:var(--p-art-paper)}
+.art svg{width:100%;height:100%;display:block}
+.post-foot{display:flex;align-items:center;gap:16px;margin-top:10px;font-size:10px;color:var(--p-muted)}
+.post-foot span{display:inline-flex;align-items:center;gap:4px}
+.post-foot .ic{width:12px;height:12px}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.cat-card{background:var(--p-surface);border:1px solid var(--p-border);border-radius:9px;padding:11px;text-align:left}
+.cat-card:hover{border-color:var(--p-brand-line)}
+.cat-art{height:64px;border-radius:6px;overflow:hidden;background:var(--p-art-paper);margin-bottom:8px}
+.cat-art svg{width:100%;height:100%}
+.cat-name{font-size:12px;font-weight:700}
+.cat-meta{font-size:10px;color:var(--p-muted);margin-top:1px}
+
+.rationale{max-width:1000px;display:flex;flex-direction:column;gap:22px}
+.rat-section{display:flex;flex-direction:column;gap:10px}
+.rat-section h2{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.rat-section p{font-size:12px;line-height:1.6;color:var(--p-text2);max-width:78ch}
+.rat-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--p-border);border-radius:9px;overflow:hidden}
+.rat-table th,.rat-table td{padding:9px 12px;border-bottom:1px solid var(--p-border-subtle);font-size:11px;text-align:left;vertical-align:top;line-height:1.45}
+.rat-table th{background:var(--p-surface);color:var(--p-muted);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rat-table tr:last-child td{border-bottom:0}
+.rat-table td.before{color:var(--p-muted)}
+.rat-table td.after{color:var(--p-text2)}
+.rat-table td.after b{color:var(--p-text);font-weight:600}
+.sym-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sym-card{background:var(--p-surface);border:1px solid var(--p-border);border-radius:9px;padding:12px}
+.sym-icon{width:34px;height:34px;border-radius:9px;background:var(--p-brand-soft);border:1px solid var(--p-brand-line);color:var(--p-brand);display:flex;align-items:center;justify-content:center;margin-bottom:7px}
+.sym-icon .ic{width:18px;height:18px}
+.sym-name{font-size:12px;font-weight:700}
+.sym-card p{font-size:10.5px;line-height:1.5;color:var(--p-muted);margin-top:4px}
+.reject-list{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.reject-item{display:flex;gap:7px;align-items:flex-start;font-size:10.5px;line-height:1.5;color:var(--p-text2)}
+.reject-item .ic{width:12px;height:12px;color:var(--p-danger);margin-top:2px;flex:none}
+.research{display:flex;flex-wrap:wrap;gap:6px}
+.research-chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:6px;border:1px solid var(--p-border);background:var(--p-surface);font-size:10px;color:var(--p-text2)}
+.research-chip b{color:var(--p-text);font-weight:600}
+.research-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.research-note{background:var(--p-surface);border:1px solid var(--p-border);border-radius:8px;padding:9px 10px}
+.research-note b{display:block;font-size:10.5px;font-weight:700}
+.research-note span{display:block;font-size:10px;color:var(--p-muted);line-height:1.45;margin-top:2px}
+
+.drawer-scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--p-rail) 50%,transparent);z-index:20;animation:fadeIn 160ms ease}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:392px;background:var(--p-bg);border-left:1px solid var(--p-border);z-index:21;display:flex;flex-direction:column;box-shadow:-24px 0 60px color-mix(in srgb,var(--p-rail) 55%,transparent);animation:slideIn 200ms cubic-bezier(.23,1,.32,1)}
+.drawer-head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--p-border)}
+.drawer-title{font-size:15px;font-weight:700}
+.drawer-sub{font-size:10.5px;color:var(--p-muted);margin-top:2px}
+.drawer-filters{flex:none;display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--p-border)}
+.filter-chip{height:24px;padding:0 8px;border-radius:5px;border:1px solid var(--p-border);font-size:10px;font-weight:600;color:var(--p-muted);white-space:nowrap}
+.filter-chip.on{background:var(--p-brand-soft);color:var(--p-brand);border-color:var(--p-brand-line)}
+.filter-chip:hover{color:var(--p-text)}
+.squad-filter{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 7px;border-radius:5px;border:1px solid var(--p-border);font-size:10px;color:var(--p-text2)}
+.mark-read{font-size:10px;font-weight:600;color:var(--p-brand);margin-left:auto}
+.drawer-list{flex:1;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.catch-card{border:1px solid var(--p-border);border-radius:8px;background:var(--p-surface);padding:10px 11px}
+.catch-top{display:flex;align-items:flex-start;gap:8px}
+.catch-ic{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--p-raised);color:var(--p-text2)}
+.catch-ic .ic{width:13px;height:13px}
+.catch-ic.warn{background:var(--p-warning-soft);color:var(--p-warning)}
+.catch-ic.brand{background:var(--p-brand-soft);color:var(--p-brand)}
+.catch-ic.success{background:var(--p-success-soft);color:var(--p-success)}
+.catch-squad{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p-muted)}
+.catch-title{font-size:11.5px;font-weight:600;line-height:1.35;margin-top:1px}
+.catch-meta{font-size:10px;color:var(--p-muted);margin-top:2px}
+.catch-actions{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.catch-actions .btn{height:24px;padding:0 8px;font-size:10px;border-radius:5px}
+.drawer-foot{flex:none;padding:10px 14px 13px;border-top:1px solid var(--p-border);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drawer-foot .hint{font-size:10px}
+
+.overlay{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:22px}
+.scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--p-rail) 62%,transparent);animation:fadeIn 140ms ease}
+.modal{position:relative;z-index:2;width:520px;max-width:100%;max-height:88%;display:flex;flex-direction:column;background:var(--p-raised);border:1px solid var(--p-border);border-radius:10px;box-shadow:0 30px 80px color-mix(in srgb,var(--p-rail) 60%,transparent);overflow:hidden;animation:popIn 170ms cubic-bezier(.23,1,.32,1)}
+.modal.sm{width:400px}
+.modal-head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 16px;border-bottom:1px solid var(--p-border)}
+.modal-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--p-muted)}
+.modal-title{font-size:17px;font-weight:700;letter-spacing:-.015em;margin-top:2px}
+.modal-body{flex:1;min-height:0;overflow:auto;padding:15px 16px;display:flex;flex-direction:column;gap:12px}
+.modal-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:11px 16px 13px;border-top:1px solid var(--p-border)}
+.modal-foot .left{margin-right:auto}
+.receipt{border:1px solid var(--p-border);border-radius:8px;overflow:hidden}
+.receipt-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:9px 12px;border-top:1px solid var(--p-border-subtle)}
+.receipt-row:first-child{border-top:0}
+.receipt-row > span{font-size:10.5px;color:var(--p-muted);padding-top:2px}
+.receipt-val{text-align:right;display:flex;flex-direction:column;gap:1px}
+.receipt-val b{font-size:11.5px;font-weight:700}
+.receipt-val span{font-size:10px;color:var(--p-muted)}
+.receipt-val .success{color:var(--p-success)}
+.receipt-row.total{background:var(--p-surface)}
+.banner{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border-radius:7px;font-size:10.5px;line-height:1.45}
+.banner .ic{width:14px;height:14px;margin-top:1px;flex:none}
+.banner.warn{background:var(--p-warning-soft);color:var(--p-warning)}
+.banner.info{background:var(--p-brand-soft);color:var(--p-text2);border:1px solid var(--p-brand-line)}
+.fixed-recipient{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--p-border);border-radius:8px;background:var(--p-surface)}
+.fixed-recipient b{display:block;font-size:12px;font-weight:700}
+.fixed-recipient .mono{display:block;font-size:10px;color:var(--p-muted);margin-top:1px}
+.fixed-recipient .chip{margin-left:auto}
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.qr{width:178px;height:178px;padding:10px;border-radius:9px;background:var(--p-art-paper)}
+.qr svg{width:100%;height:100%}
+.qr-cap{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--p-text2)}
+.qr-note{font-size:10px;color:var(--p-muted);text-align:center;line-height:1.5;max-width:42ch}
+.export-scope{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--p-border);border-radius:8px;background:var(--p-surface)}
+.export-scope .export-icon{width:36px;height:36px;flex:none}
+.export-scope h3{font-size:12.5px;font-weight:700}
+.export-scope p{font-size:10.5px;line-height:1.5;color:var(--p-text2);margin-top:3px}
+.pin-boxes{display:flex;gap:6px}
+.pin-digit{width:40px;height:44px;text-align:center;font-size:18px;font-weight:700;font-family:var(--font-mono);background:var(--p-surface);border:1px solid var(--p-border);border-radius:7px;outline:none;color:var(--p-text)}
+.pin-digit:focus{border-color:var(--p-brand);box-shadow:0 0 0 3px var(--p-brand-soft)}
+.countdown{font-size:10.5px;color:var(--p-warning);font-family:var(--font-mono);flex:none}
+.secret-box{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--p-danger-soft);border-radius:8px;background:var(--p-danger-soft)}
+.secret-box .ic{width:15px;height:15px;color:var(--p-danger);flex:none}
+.secret-box .mono{font-size:12px;color:var(--p-text);line-height:1.5;overflow-wrap:anywhere}
+.reveal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.choice{display:flex;align-items:center;gap:10px;width:100%;padding:11px;border:1px solid var(--p-border);border-radius:8px;background:var(--p-surface);text-align:left}
+.choice:hover{border-color:var(--p-brand-line);background:var(--p-hover)}
+.choice .ic{width:17px;height:17px;color:var(--p-brand);flex:none}
+.choice b{display:block;font-size:12px;font-weight:600}
+.choice span span{display:block;font-size:10px;color:var(--p-muted);margin-top:1px}
+
+.palette-layer{align-items:flex-start;padding-top:82px}
+.palette-scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--p-rail) 62%,transparent)}
+.palette{position:relative;z-index:2;width:560px;max-width:100%;max-height:70%;background:var(--p-raised);border:1px solid var(--p-border);border-radius:10px;box-shadow:0 30px 80px color-mix(in srgb,var(--p-rail) 60%,transparent);overflow:hidden;display:flex;flex-direction:column;animation:popIn 150ms ease}
+.palette-search{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--p-border)}
+.palette-search .ic{width:16px;height:16px;color:var(--p-muted)}
+.palette-search input{flex:1;border:0;background:none;outline:none;color:var(--p-text);font-size:13px}
+.palette-search .kbd{font-family:var(--font-mono);font-size:9.5px;border:1px solid var(--p-border);border-radius:4px;padding:1px 5px;color:var(--p-muted)}
+.palette-list{overflow:auto;padding:6px}
+.palette-group{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--p-muted);padding:7px 8px 3px}
+.palette-item{display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;border-radius:6px;text-align:left;color:var(--p-text2)}
+.palette-item:hover{background:var(--p-hover);color:var(--p-text)}
+.palette-item .ic{width:14px;height:14px;color:var(--p-muted)}
+.palette-item .pi-label{font-size:11.5px;font-weight:600}
+.palette-item .pi-meta{margin-left:auto;font-size:9.5px;color:var(--p-muted);font-family:var(--font-mono)}
+
+.overlay.lock{align-items:center;background:color-mix(in srgb,var(--p-rail) 80%,transparent)}
+.lock-card{position:relative;z-index:2;width:340px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;background:var(--p-raised);border:1px solid var(--p-border);border-radius:10px;padding:26px 22px;box-shadow:0 30px 80px color-mix(in srgb,var(--p-rail) 60%,transparent)}
+.rail-home.big{width:46px;height:46px;font-size:21px;border-radius:12px;margin:0 0 6px}
+.lock-card .page-title{font-size:20px}
+.lock-dots{font-family:var(--font-mono);font-size:19px;letter-spacing:7px;color:var(--p-muted);margin:8px 0 4px}
+.lock-card .btn{width:100%}
+
+.toast{position:absolute;left:50%;bottom:18px;transform:translate(-50%,10px);z-index:80;max-width:78%;padding:8px 13px;border-radius:7px;background:var(--p-text);color:var(--p-bg);font-size:11px;font-weight:600;line-height:1.35;box-shadow:0 10px 30px color-mix(in srgb,var(--p-rail) 55%,transparent);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,transform 180ms ease}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+
+/* ===== R4: icon-only spaces with tooltips, layout variants A–E ===== */
+.rail-space{width:44px;height:44px;border-radius:11px;gap:0}
+.rail-space .ic{width:21px;height:21px}
+.rail-space .count{top:2px;right:2px}
+.rail-space .udot{top:8px;right:8px}
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%) translateX(-3px);white-space:nowrap;padding:5px 9px;border-radius:6px;background:var(--p-text);color:var(--p-bg);font-family:var(--font-ui);font-size:11.5px;font-weight:600;line-height:1.2;letter-spacing:0;text-transform:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 120ms ease,transform 120ms ease,visibility 0s linear 120ms;z-index:80;box-shadow:0 6px 18px color-mix(in srgb,var(--p-rail) 55%,transparent)}
+[data-tip]:hover::after,[data-tip]:focus-visible::after,[data-tip].tip-open::after{opacity:1;visibility:visible;transform:translateY(-50%) translateX(0);transition-delay:180ms,180ms,0s}
+[data-tip-pos="bottom"]::after{left:50%;top:calc(100% + 8px);transform:translateX(-50%) translateY(-3px)}
+[data-tip-pos="bottom"]:hover::after,[data-tip-pos="bottom"]:focus-visible::after,[data-tip-pos="bottom"].tip-open::after{transform:translateX(-50%) translateY(0)}
+.top-spaces{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:9px;border:1px solid var(--p-border);background:var(--p-surface);flex:none}
+.top-space{position:relative;width:34px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:var(--p-muted)}
+.top-space .ic{width:17px;height:17px}
+.top-space:hover{background:var(--p-hover);color:var(--p-text)}
+.top-space.is-active{background:var(--p-brand-soft);color:var(--p-brand)}
+.top-space .count{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--p-brand);color:var(--p-on-brand);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid var(--p-bg)}
+.top-space .udot{position:absolute;top:3px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--p-brand);border:1px solid var(--p-bg)}
+.tb-sep{width:1px;height:20px;background:var(--p-border);margin:0 4px;flex:none}
+/* Final: rail wordmark (replaces the old P tile so it can't be confused with the Pacto Core squad avatar) */
+.rail{padding:0 0 12px}
+.rail-wordmark{width:100%;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--p-border);margin-bottom:8px;color:var(--p-text);font-weight:800;font-size:13.5px;letter-spacing:-.025em;background:none}
+.rail-wordmark:hover{color:var(--p-brand)}
+.rail-wordmark::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--p-brand);margin-right:4px;flex:none}
+.lock-mark{font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--p-text);display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.lock-mark::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--p-brand)}
+.alt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.alt-card{border:1px solid var(--p-border);border-radius:9px;background:var(--p-surface);padding:10px 11px;display:flex;flex-direction:column;gap:4px}
+.alt-card b{font-size:11.5px;color:var(--p-text)}
+.alt-card span{font-size:10.5px;line-height:1.5;color:var(--p-text2)}
+.decision-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.decision-item{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--p-border);border-radius:8px;background:var(--p-surface);padding:9px 10px;font-size:11px;line-height:1.5;color:var(--p-text2)}
+.decision-item .ic{width:13px;height:13px;color:var(--p-brand);margin-top:2px;flex:none}
+.decision-item b{color:var(--p-text)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 12 0v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/><path d="M22 21v-2a6 6 0 0 0-4-5.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M3 8V6a2 2 0 0 1 2-2h12"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v1"/><path d="M14 20h1"/><path d="M20 20h.01"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-receive" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 0-20c5.5 0 10 3.5 10 8 0 2.5-2 4-4 4h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12"/><path d="M6 22V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v18"/><path d="M6 12h8"/><path d="M14 8h2a2 2 0 0 1 2 2v6a2 2 0 0 0 4 0V9l-3-3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8.5 14.7A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.4L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 18 3-11 5 4 2-7 2 7 5-4 3 11Z"/><path d="M2 18h20"/></symbol>
+  <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.9 8.6a4 4 0 0 1 4.8-4.8 4 4 0 0 1 6.7 0 4 4 0 0 1 4.8 4.8 4 4 0 0 1 0 6.7 4 4 0 0 1-4.8 4.8 4 4 0 0 1-6.7 0 4 4 0 0 1-4.8-4.8 4 4 0 0 1 0-6.7Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3Z"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+</svg>
+
+<div class="studio">
+  <aside class="studio-panel">
+    <div class="studio-brand">
+      <div class="studio-mark">P</div>
+      <div><div class="studio-name">Pacto</div><div class="studio-sub">Rebrand + Nav Refactor</div></div>
+      <span class="studio-round">FINAL · C</span>
+    </div>
+    <div class="studio-label">Theme <span>default Slate</span></div>
+    <div class="theme-list">
+      <button class="theme-chip is-active" data-act="theme" data-theme="slate"><span class="sw" style="background:#7AA3FF"></span>Slate<span class="th-val">slate</span></button>
+      <button class="theme-chip" data-act="theme" data-theme="fog"><span class="sw" style="background:#0E7490"></span>Harbor Fog<span class="th-val">fog</span></button>
+      <button class="theme-chip" data-act="theme" data-theme="nightwatch"><span class="sw" style="background:#F2B45E"></span>Night Watch<span class="th-val">nightwatch</span></button>
+      <button class="theme-chip" data-act="theme" data-theme="trench"><span class="sw" style="background:#2DE1C2"></span>Trench<span class="th-val">trench</span></button>
+      <button class="theme-chip" data-act="theme" data-theme="brine"><span class="sw" style="background:#FF7A59"></span>Brine<span class="th-val">brine</span></button>
+    </div>
+    <div class="studio-label">Screens <span>12</span></div>
+    <nav class="studio-nav" aria-label="Screens">
+      <button class="nav-item is-active" data-act="go" data-screen="dm"><span class="nav-num">01</span><span class="nav-name">DMs<span>Conversation</span></span><span class="nav-space sp-dm"></span></button>
+      <button class="nav-item" data-act="go" data-screen="squads"><span class="nav-num">02</span><span class="nav-name">Squads<span># announcements</span></span><span class="nav-space sp-sq"></span></button>
+      <button class="nav-item" data-act="go" data-screen="govern"><span class="nav-num">03</span><span class="nav-name">Squads<span>Govern · Proposals</span></span><span class="nav-space sp-sq"></span></button>
+      <button class="nav-item" data-act="go" data-screen="commons"><span class="nav-num">04</span><span class="nav-name">Commons<span>Feed</span></span><span class="nav-space sp-co"></span></button>
+      <button class="nav-item" data-act="go" data-screen="catchup"><span class="nav-num">05</span><span class="nav-name">Catch up<span>Drawer</span></span><span class="nav-space sp-sq"></span></button>
+      <button class="nav-item" data-act="go" data-screen="profile"><span class="nav-num">06</span><span class="nav-name">Profile<span>Identity</span></span><span class="nav-space sp-ac"></span></button>
+      <button class="nav-item" data-act="go" data-screen="wallet"><span class="nav-num">07</span><span class="nav-name">Wallet<span>Accounts</span></span><span class="nav-space sp-ac"></span></button>
+      <button class="nav-item" data-act="go" data-screen="send"><span class="nav-num">08</span><span class="nav-name">Send<span>Modal</span></span><span class="nav-space sp-ac"></span></button>
+      <button class="nav-item" data-act="go" data-screen="receive"><span class="nav-num">09</span><span class="nav-name">Receive<span>Modal</span></span><span class="nav-space sp-ac"></span></button>
+      <button class="nav-item" data-act="go" data-screen="dmwallet"><span class="nav-num">10</span><span class="nav-name">DM wallet<span>Money panel</span></span><span class="nav-space sp-dm"></span></button>
+      <button class="nav-item" data-act="go" data-screen="security"><span class="nav-num">11</span><span class="nav-name">Security &amp; Backup<span>Exports</span></span><span class="nav-space sp-ac"></span></button>
+      <button class="nav-item" data-act="go" data-screen="rationale"><span class="nav-num">12</span><span class="nav-name">Nav rationale<span>Before → After</span></span><span class="nav-space sp-ra"></span></button>
+    </nav>
+    <div class="studio-foot">Fake data only · No real recovery phrase or key is stored. Icons are inline SVG; there are no external images.</div>
+  </aside>
+  <main class="studio-stage" id="stage">
+    <div class="stage-meta"><span>1440 × 900</span><span>·</span><span id="fitLabel">100%</span></div>
+    <div class="frame-hold" id="frameHold">
+      <div class="frame-scaler" id="frameScaler">
+        <div class="app-shell" id="appRoot" data-theme="slate"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const app = document.getElementById('appRoot');
+const RATE = 3400;
+const THEME_NAME = {fog:'Harbor Fog', nightwatch:'Night Watch', slate:'Slate', trench:'Trench', brine:'Brine'};
+const THEME_ORDER = ['fog','nightwatch','slate','trench','brine'];
+
+const SQUADS = {
+  core:{id:'core', name:'Pacto Core', letter:'P', tone:'brand', role:'Captain', mode:'wargame', unread:2},
+  builders:{id:'builders', name:'Builders', letter:'B', tone:'success', role:'Crew', mode:'live', unread:0},
+  pirates:{id:'pirates', name:'Pirates', letter:'Pi', tone:'warn', role:'Crew', mode:'live', unread:0},
+  ops:{id:'ops', name:'Ops', letter:'O', tone:'neutral', role:'Captain', mode:'live', unread:1}
+};
+
+const THREADS = {
+  dexter:{name:'Alice Rivera', initial:'AR', peer:true, online:true, status:'Active now', last:"I'll confirm when it lands.", time:'10:42', unread:false, msgs:[
+    {me:false, text:'gm — did you see the treasury proposal?', time:'10:28'},
+    {me:true, text:'yes. voting today. sending you the dock budget after.', time:'10:31'},
+    {me:false, text:"perfect. I'll confirm when it lands.", time:'10:33'},
+    {me:true, text:'hackathon prize pool is live too, if you want to weigh in.', time:'10:35'},
+    {me:false, text:'on it. Wargame first, right?', time:'10:36'},
+    {me:true, text:'always. Sepolia, five-minute clock.', time:'10:36'}
+  ]},
+  daopunk:{name:'daopunk', initial:'dp', peer:true, online:false, status:'Last seen 2h ago', last:'the channel split is up for review', time:'09:58', unread:true, msgs:[
+    {me:false, text:'the channel split is up for review', time:'09:52'},
+    {me:true, text:"nice — I'll leave comments before the crew call.", time:'09:58'}
+  ]},
+  isis:{name:'Isis', initial:'I', peer:false, online:false, status:'Last seen yesterday', last:'the battle plan is ready for the crew', time:'Yesterday', unread:false, msgs:[
+    {me:false, text:'the battle plan is ready for the crew', time:'Yesterday'},
+    {me:true, text:'send it over — I want the rail notes in there too.', time:'Yesterday'}
+  ]},
+  marcus:{name:'Marcus', initial:'M', peer:true, online:false, status:'Last seen Monday', last:'treasury call at 14:00?', time:'Mon', unread:false, msgs:[
+    {me:false, text:'treasury call at 14:00?', time:'Mon'},
+    {me:true, text:"works. I'll bring the Safe report.", time:'Mon'}
+  ]}
+};
+
+const CHANNELS = {
+  announcements:{name:'announcements', topic:'Updates for the whole Pacto Core crew', members:'24 members'},
+  governance:{name:'governance', topic:'Proposal discussion and vote threads', members:'21 members'},
+  engineering:{name:'engineering', topic:'Build logs, reviews and ship notes', members:'12 members'},
+  treasury:{name:'treasury', topic:'Safe signers and spend tracking', members:'8 members'},
+  general:{name:'general', topic:'The crew, off the clock', members:'24 members'}
+};
+
+const CATCH = [
+  {id:'c1', type:'needs', icon:'check-circle', tone:'brand', squad:'Pacto Core', title:'Vote on #14 Hackathon prize pool', meta:'Wargame · Sepolia · 2m 14s left', actions:['Vote for','Vote against','Open proposal'], go:'govern'},
+  {id:'c2', type:'needs', icon:'users', tone:'warn', squad:'Builders', title:'Accept invite to Builders', meta:'Partner squad · invited by daopunk', actions:['Accept invite'], go:'squads'},
+  {id:'c3', type:'needs', icon:'wallet', tone:'brand', squad:'Ops', title:'Share EVM address with Ops', meta:'Needed before the next payout', actions:['Share address'], go:'wallet'},
+  {id:'c4', type:'needs', icon:'crown', tone:'warn', squad:'Pacto Core', title:'Mint Crew hats for 6 members', meta:'18 of 24 already minted', actions:['Mint hat'], go:'govern'},
+  {id:'c5', type:'mentions', icon:'message', tone:'brand', squad:'Pacto Core', title:'Alice mentioned you in #engineering', meta:'“can you check the wallet panel copy?”', actions:['Open thread'], go:'squads'},
+  {id:'c6', type:'events', icon:'calendar', tone:'success', squad:'Pacto Core', title:'Treasury sync · today 14:00', meta:'Safe signers + budget review', actions:['Add to calendar'], go:'govern'},
+  {id:'c7', type:'mentions', icon:'radio', tone:'brand', squad:'Commons', title:'Isis replied to your broadcast', meta:'“icon-only rail with tooltips feels much lighter”', actions:['Open Commons'], go:'commons'}
+];
+
+const POSTS = {
+  latest:[
+    {name:'Isis', handle:'@isis · Commons', initial:'I', peer:false, time:'2h', cat:'Protocol', art:'protocol', text:'Sepolia rehearsals are open to every squad this week. Bring a proposal, a treasury question, and one bad idea you want to stress-test.', replies:12, boosts:4},
+    {name:'daopunk', handle:'@daopunk · Commons', initial:'dp', peer:true, time:'4h', cat:'Design', art:'design', text:'Icon-only rail, tooltips on hover. Lighter than the old labeled tabs — you stop hunting for words around hour two.', replies:8, boosts:11},
+    {name:'Marcus', handle:'@marcus · Commons', initial:'M', peer:true, time:'6h', cat:'Governance', art:'governance', text:'Quorum is not a suggestion. 18 of 24 already voted on #14; the Wargame clock does not pause for anyone.', replies:5, boosts:2}
+  ],
+  following:[
+    {name:'Isis', handle:'@isis · Commons', initial:'I', peer:false, time:'2h', cat:'Protocol', art:'protocol', text:'Sepolia rehearsals are open to every squad this week. Bring a proposal, a treasury question, and one bad idea you want to stress-test.', replies:12, boosts:4},
+    {name:'Marcus', handle:'@marcus · Commons', initial:'M', peer:true, time:'6h', cat:'Governance', art:'governance', text:'Quorum is not a suggestion. 18 of 24 already voted on #14; the Wargame clock does not pause for anyone.', replies:5, boosts:2}
+  ]
+};
+
+const state = {
+  screen:'dm', space:'dm', theme:'slate', squad:'core', channel:'announcements',
+  governView:'proposals', dmThread:'dexter', dmMoney:false,
+  catchOpen:false, catchFilter:'all', catchCount:5, catchRead:false,
+  menu:false, palette:false, locked:false, modal:null, newSquad:false,
+  sendStep:'form', sendMode:'contact', sendAddr:'', sendAmount:'5.00', sendUnit:'$', sendNet:'arbitrum',
+  receiveNet:'arbitrum', receiveAsset:'ETH',
+  exportKind:null, exportStep:'scope', exportOne:'nostr', pin:['','','','','',''],
+  moneyMode:'home', moneyAmount:'5.00', requestStatus:'none', requestAmount:'10.00', shared:false, lastSent:null,
+  vote14:null, vote13:null, pollVote:null, commonsTab:'latest', testnets:false, partnersOpen:false
+};
+
+let exportTimer = null;
+let revealLeft = 30;
+let toastT = null;
+
+const SCREENS = {
+  dm:{space:'dm'}, squads:{space:'squads'}, govern:{space:'squads'}, commons:{space:'commons'},
+  catchup:{space:'squads'}, profile:{space:'account'}, wallet:{space:'account'},
+  send:{space:'account', modal:'send'}, receive:{space:'account', modal:'receive'},
+  dmwallet:{space:'dm'}, security:{space:'account'}, rationale:{space:'rationale'}
+};
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function icon(n, cls){return '<svg class="ic '+(cls||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+function crumbParts(){
+  const s = state.screen;
+  if(s==='dm'||s==='dmwallet') return ['Pacto','DMs',THREADS[state.dmThread].name];
+  if(s==='squads'||s==='catchup') return [SQUADS[state.squad].name,'#'+state.channel];
+  if(s==='govern') return [SQUADS[state.squad].name,'Govern',cap(state.governView)];
+  if(s==='commons') return ['Commons',cap(state.commonsTab)];
+  if(s==='profile') return ['Account','Profile'];
+  if(s==='wallet') return ['Account','Wallet'];
+  if(s==='send') return ['Account','Wallet','Send'];
+  if(s==='receive') return ['Account','Wallet','Receive'];
+  if(s==='security') return ['Settings','Security & Backup'];
+  if(s==='rationale') return ['About','Nav rationale'];
+  return ['Pacto'];
+}
+
+const SPACES = [
+  {id:'dm', label:'DMs', icon:'message', key:'⌘1', count:3},
+  {id:'squads', label:'Squads', icon:'users', key:'⌘2', count:2},
+  {id:'commons', label:'Commons', icon:'globe', key:'⌘3', dot:true}
+];
+function tip(label, key){ return label + (key ? ' · ' + key : ''); }
+function spaceButtons(cls){
+  return SPACES.map(s=>'<button class="'+cls+' '+(state.space===s.id?'is-active':'')+'" data-act="space" data-space="'+s.id+'" data-tip-pos="bottom"'+' data-tip="'+tip(s.label,s.key)+'" aria-label="'+tip(s.label,s.key)+'">'+icon(s.icon)+(s.count?'<span class="count">'+s.count+'</span>':'')+(s.dot?'<span class="udot"></span>':'')+'</button>').join('');
+}
+function squadButtons(){
+  return Object.values(SQUADS).map(q=>'<button class="rail-squad tone-'+q.tone+(state.space==='squads'&&state.squad===q.id?' is-active':'')+'" data-act="squad" data-id="'+q.id+'" data-tip="'+esc(q.name)+(q.mode==='wargame'?' · Wargame':'')+'" aria-label="'+esc(q.name)+'">'+q.letter+(q.mode==='wargame'?'<span class="sg-war"></span>':'')+(q.unread?'<span class="sg-unread"></span>':'')+'</button>').join('') +
+    '<button class="rail-add" data-act="new-squad" data-tip="New or join squad" aria-label="New or join squad">'+icon('plus')+'</button>';
+}
+function railHTML(){
+  return '<aside class="rail" aria-label="Squads">' +
+    '<button class="rail-wordmark" data-act="go" data-screen="squads" data-tip="Pacto home" aria-label="Pacto home">Pacto</button>' +
+    squadButtons() +
+  '</aside>';
+}
+
+function menuHTML(){
+  return '<div class="menu" role="menu">' +
+    '<div class="menu-user"><span class="avatar">DA</span><div><div class="menu-name">Dexter Adler</div><div class="menu-handle">@dexter · npub1zjx8…s5t</div></div></div>' +
+    '<div class="menu-sep"></div>' +
+    '<button class="menu-row" data-act="go" data-screen="profile">'+icon('user')+'Profile</button>' +
+    '<button class="menu-row" data-act="go" data-screen="wallet">'+icon('wallet')+'Wallet</button>' +
+    '<button class="menu-row" data-act="go" data-screen="security">'+icon('shield')+'Security &amp; Backup</button>' +
+    '<button class="menu-row" data-act="go" data-screen="security">'+icon('settings')+'Settings</button>' +
+    '<div class="menu-sep"></div>' +
+    '<button class="menu-row" data-act="cycle-theme">'+icon('palette')+'Appearance<span class="mkey">'+THEME_NAME[state.theme]+'</span></button>' +
+    '<button class="menu-row" data-act="lock">'+icon('lock')+'Lock<span class="mkey">⌘L</span></button>' +
+  '</div>';
+}
+
+function topLeadHTML(){
+  return '<div class="top-spaces" role="tablist" aria-label="Spaces">'+spaceButtons('top-space')+'</div><span class="tb-sep"></span>';
+}
+
+function topbarHTML(){
+  const parts = crumbParts();
+  const sq = SQUADS[state.squad];
+  const canWar = (state.screen==='squads'||state.screen==='govern'||state.screen==='catchup') && sq.mode==='wargame';
+  const crumb = parts.map((p,i)=> i===parts.length-1 ? '<b>'+esc(p)+'</b>' : '<span>'+esc(p)+'</span><span class="sep">›</span>').join('');
+  return '<header class="topbar">' +
+    '<div class="crumb">'+topLeadHTML()+crumb+(canWar?'<span class="wargame-chip"><span class="dotw"></span>Wargame · Sepolia</span>':'')+'</div>' +
+    '<button class="searchbtn" data-act="palette">'+icon('search')+'<span>Search people, squads, channels, messages…</span><span class="kbd">⌘K</span></button>' +
+    '<div class="top-actions">' +
+      '<button class="icon-btn" data-act="catchup" title="Catch up" aria-label="Catch up">'+icon('bell')+(state.catchCount>0?'<span class="n">'+state.catchCount+'</span>':'')+'</button>' +
+      '<button class="avatar-btn" data-act="menu" title="Account menu" aria-label="Account menu">DA</button>' +
+    '</div>' +
+    (state.menu?menuHTML():'') +
+  '</header>';
+}
+
+function contextHTML(){
+  if(state.space==='dm') return dmContext();
+  if(state.space==='squads') return squadsContext();
+  if(state.space==='commons') return commonsContext();
+  if(state.space==='account') return accountContext();
+  return rationaleContext();
+}
+
+function dmContext(){
+  const reqs = [{n:'Nadia', i:'N'}, {n:'Kite', i:'K'}];
+  return '<aside class="context">' +
+    '<div class="ctx-head"><div class="ctx-title">Messages</div><button class="ctx-primary" data-act="toast" data-msg="New message composer (demo)">'+icon('pencil')+'New message</button></div>' +
+    '<div class="ctx-section"><div class="ctx-label">Requests <span class="pillcount">2</span></div>' +
+      reqs.map(r=>'<div class="req-row"><span class="avatar peer">'+r.i+'</span><div class="fill" style="min-width:0"><div class="dm-name">'+r.n+'</div><div class="dm-last">wants to message you</div></div><div class="req-actions"><button class="mini" data-act="toast" data-msg="Request accepted (demo)">Accept</button><button class="mini ghost" data-act="toast" data-msg="Request declined (demo)" aria-label="Decline">'+icon('x')+'</button></div></div>').join('') +
+    '</div>' +
+    '<div class="ctx-section"><div class="ctx-label">Conversations <span class="pillcount">4</span></div>' +
+      Object.keys(THREADS).map(id=>{const t=THREADS[id];return '<button class="dm-row '+(state.dmThread===id?'is-active':'')+'" data-act="thread" data-id="'+id+'"><span class="avatar '+(t.peer?'peer':'')+'">'+t.initial+'</span><div class="fill" style="min-width:0"><div class="dm-name">'+t.name+'</div><div class="dm-last">'+esc(t.last)+'</div></div><div class="dm-meta"><span class="dm-time">'+t.time+'</span>'+(t.unread?'<span class="dm-unread"></span>':'')+'</div></button>';}).join('') +
+    '</div>' +
+  '</aside>';
+}
+
+function squadsContext(){
+  const sq = SQUADS[state.squad];
+  const gov = [
+    {id:'overview', label:'Overview', icon:'layers'},
+    {id:'proposals', label:'Proposals', icon:'check-circle', badge:'2 open'},
+    {id:'treasury', label:'Treasury', icon:'wallet'},
+    {id:'crew', label:'Crew', icon:'users'}
+  ];
+  const channels = [{id:'announcements'},{id:'governance'},{id:'engineering'},{id:'treasury',unread:true},{id:'general'}];
+  return '<aside class="context">' +
+    '<div class="squad-head"><span class="sq-av tone-'+sq.tone+'">'+sq.letter+'</span><div class="fill" style="min-width:0"><div class="squad-name">'+sq.name+'</div><span class="role-chip">'+icon('crown')+sq.role+'</span></div></div>' +
+    '<div class="seg squad-mode"><button class="'+(sq.mode==='live'?'on':'')+'" data-act="squad-mode" data-mode="live"><span class="dot live"></span>Live</button><button class="'+(sq.mode==='wargame'?'on':'')+'" data-act="squad-mode" data-mode="wargame"><span class="dot test"></span>Wargame</button></div>' +
+    '<div class="ctx-section"><div class="ctx-label">Govern</div>' +
+      gov.map(g=>'<button class="ctx-item '+(state.screen==='govern'&&state.governView===g.id?'is-active':'')+'" data-act="govern" data-view="'+g.id+'">'+icon(g.icon)+'<span>'+g.label+'</span>'+(g.badge?'<span class="count">'+g.badge+'</span>':'')+'</button>').join('') +
+    '</div>' +
+    '<div class="ctx-section"><div class="ctx-label">Channels <button class="mini-icon" data-act="toast" data-msg="Create channel (demo)" title="Create channel" aria-label="Create channel">'+icon('plus')+'</button></div>' +
+      channels.map(ch=>'<button class="ctx-item '+((state.screen==='squads'||state.screen==='catchup')&&state.channel===ch.id?'is-active':'')+'" data-act="channel" data-channel="'+ch.id+'"><span class="hash">#</span><span>'+ch.id+'</span>'+(ch.unread?'<span class="dm-unread" style="margin-left:auto"></span>':'')+'</button>').join('') +
+    '</div>' +
+    '<div class="ctx-section"><div class="partner-head"><button class="ctx-label" data-act="toggle-partners">Partner squads '+icon('chevron-down','chev')+'</button><button class="mini-icon" data-act="toast" data-msg="Pair a partner squad (demo)" title="Pair" aria-label="Pair">'+icon('plus')+'</button></div>' +
+      (state.partnersOpen?'<div class="partner-list"><span class="partner-chip">Builders</span><span class="partner-chip">Ops</span></div>':'<div class="partner-hint">2 paired · collapsed</div>') +
+    '</div>' +
+  '</aside>';
+}
+
+function commonsContext(){
+  const tabs = [{id:'latest',label:'Latest',n:'128',icon:'clock'},{id:'categories',label:'Categories',n:'9',icon:'layers'},{id:'following',label:'Following',n:'14',icon:'users'}];
+  return '<aside class="context">' +
+    '<div class="ctx-head"><div class="ctx-title">Commons</div><button class="ctx-primary" data-act="toast" data-msg="New broadcast composer (demo)">'+icon('radio')+'New broadcast</button></div>' +
+    '<div class="status-card"><div class="status-top"><span class="avatar">DA</span><div class="fill"><div class="dm-name">Dexter Adler</div><div class="dm-last">Your broadcast</div></div><span class="dot idle"></span></div><div class="status-line">No active broadcast</div><button class="btn sm" data-act="toast" data-msg="Go live (demo)">'+icon('radio')+'Go live</button></div>' +
+    '<div class="ctx-section"><div class="ctx-label">Browse</div>' +
+      tabs.map(t=>'<button class="ctx-item '+(state.commonsTab===t.id?'is-active':'')+'" data-act="commons-tab" data-tab="'+t.id+'">'+icon(t.icon)+'<span>'+t.label+'</span><span class="count">'+t.n+'</span></button>').join('') +
+    '</div>' +
+  '</aside>';
+}
+
+function accountContext(){
+  const items = [{id:'profile',label:'Profile',icon:'user'},{id:'wallet',label:'Wallet',icon:'wallet'},{id:'security',label:'Security & Backup',icon:'shield'}];
+  let active = 'profile';
+  if(state.screen==='wallet'||state.screen==='send'||state.screen==='receive') active='wallet';
+  if(state.screen==='security') active='security';
+  return '<aside class="context">' +
+    '<div class="ctx-head"><div class="ctx-title">Account</div></div>' +
+    '<div class="acct-id"><span class="avatar lg">DA</span><div class="fill" style="min-width:0"><div class="squad-name">Dexter Adler</div><div class="dm-last">@dexter · npub1zjx8…s5t</div></div></div>' +
+    '<div class="ctx-section"><div class="ctx-label">Your account</div>' +
+      items.map(i=>'<button class="ctx-item '+(active===i.id?'is-active':'')+'" data-act="go" data-screen="'+i.id+'">'+icon(i.icon)+'<span>'+i.label+'</span></button>').join('') +
+    '</div>' +
+    '<div class="ctx-section"><div class="ctx-label">Preferences</div>' +
+      '<button class="ctx-item" data-act="cycle-theme">'+icon('palette')+'<span>Appearance</span><span class="count">'+THEME_NAME[state.theme]+'</span></button>' +
+      '<button class="ctx-item" data-act="lock">'+icon('lock')+'<span>Lock</span><span class="count">⌘L</span></button>' +
+    '</div>' +
+    '<div class="ctx-note">'+icon('shield')+'Fake data only. No real recovery phrase or key is stored in this prototype.</div>' +
+  '</aside>';
+}
+
+function rationaleContext(){
+  const items = [{id:'r-overview',label:'The decision',icon:'check-circle'},{id:'r-anatomy',label:'Shell anatomy',icon:'layers'},{id:'r-before',label:'Before → After',icon:'arrow-right'},{id:'r-symbols',label:'Symbol choice',icon:'users'},{id:'r-alt',label:'Alternatives considered',icon:'info'},{id:'r-research',label:'Research notes',icon:'globe'}];
+  return '<aside class="context">' +
+    '<div class="ctx-head"><div class="ctx-title">Nav decision</div><span class="badge soft">Layout C</span></div>' +
+    '<div class="ctx-sub" style="padding:0 6px">Final: icons on top, squads everywhere.</div>' +
+    '<div class="ctx-section">' + items.map(i=>'<button class="ctx-item" data-act="scrollto" data-target="'+i.id+'">'+icon(i.icon)+'<span>'+i.label+'</span></button>').join('') + '</div>' +
+    '<div class="ctx-note">'+icon('layers')+'12 screens · 5 themes · one persistent shell (layout C).</div>' +
+  '</aside>';
+}
+
+function channelMain(ch){
+  const c = CHANNELS[ch] || CHANNELS.announcements;
+  return '<div class="screen">' +
+    '<header class="channel-head"><div class="ch-title"><span class="hash">#</span>'+c.name+'</div><div class="ch-topic">'+c.topic+'</div><div class="ch-actions"><button class="chip" data-act="toast" data-msg="Member list (demo)">'+icon('users')+c.members+'</button><button class="icon-btn" data-act="toast" data-msg="Pinned messages (demo)" aria-label="Pinned">'+icon('pin')+'</button><button class="icon-btn" data-act="toast" data-msg="Threads (demo)" aria-label="Threads">'+icon('message')+'</button></div></header>' +
+    '<div class="scroll"><div class="channel-feed">'+channelBody(ch)+'</div></div>' +
+  '</div>';
+}
+
+function channelBody(ch){
+  if(ch==='announcements'){
+    return '<div class="chat-msg"><span class="avatar peer">AR</span><div class="chat-body"><div class="chat-name">Alice Rivera <span class="t">10:28</span></div><div class="chat-text">gm crew — proposal <b>#14</b> is live and the Wargame clock is running. Read it, then vote.</div></div></div>' +
+      proposalCard(true) +
+      '<div class="chat-msg"><span class="avatar">I</span><div class="chat-body"><div class="chat-name">Isis <span class="t">10:31</span></div><div class="chat-text">Voted yes. Funding the prize pool is the easiest call this week.</div></div></div>' +
+      pollCard() +
+      '<div class="chat-msg"><span class="avatar">M</span><div class="chat-body"><div class="chat-name">Marcus <span class="t">10:36</span></div><div class="chat-text">Quorum is at 18 of 24. Six more votes and it passes.</div></div></div>';
+  }
+  if(ch==='governance'){
+    return '<div class="chat-msg"><span class="avatar">M</span><div class="chat-body"><div class="chat-name">Marcus <span class="t">09:40</span></div><div class="chat-text">Reminder: Wargame proposals use a five-minute clock. Real decisions stay on Live.</div></div></div>' + proposalCard(true) +
+      '<div class="chat-msg"><span class="avatar">I</span><div class="chat-body"><div class="chat-name">Isis <span class="t">09:44</span></div><div class="chat-text">I moved the treasury questions into this thread so the announcements stay clean.</div></div></div>';
+  }
+  if(ch==='engineering'){
+    return '<div class="chat-msg"><span class="avatar peer">AR</span><div class="chat-body"><div class="chat-name">Alice Rivera <span class="t">11:02</span></div><div class="chat-text">The wallet panel still shows hex by default. Can we put dollars first and hide the address behind details?</div></div></div>' +
+      '<div class="chat-msg"><span class="avatar">DA</span><div class="chat-body"><div class="chat-name">Dexter Adler <span class="t">11:05</span></div><div class="chat-text">On it. Also moving the rail to one stable shell so the icons stop moving between spaces.</div></div></div>';
+  }
+  if(ch==='treasury'){
+    return '<div class="chat-msg"><span class="avatar">O</span><div class="chat-body"><div class="chat-name">Ops <span class="t">10:10</span></div><div class="chat-text">Safe balance is 4.20 ETH on Arbitrum. The hackathon payout is queued behind #14.</div></div></div>' +
+      '<div class="chat-msg"><span class="avatar">M</span><div class="chat-body"><div class="chat-name">Marcus <span class="t">10:12</span></div><div class="chat-text">Two of three signers are available after 14:00.</div></div></div>';
+  }
+  return '<div class="chat-msg"><span class="avatar">I</span><div class="chat-body"><div class="chat-name">Isis <span class="t">08:55</span></div><div class="chat-text">Morning. The icon-only rail with tooltips is growing on me — less text, same clarity.</div></div></div>' +
+    '<div class="chat-msg"><span class="avatar peer">AR</span><div class="chat-body"><div class="chat-name">Alice Rivera <span class="t">09:01</span></div><div class="chat-text">Same. Now if we could just stop naming every button “+”…</div></div></div>';
+}
+
+function proposalCard(compact){
+  const voted = state.vote14;
+  return '<article class="proposal">' +
+    '<div class="prop-top"><div><div class="eyebrow">Open proposal · #14</div><div class="prop-title">Hackathon prize pool <span class="amount mono">0.50 ETH</span></div><div class="prop-desc">Fund a 0.50 ETH prize pool for the next Pacto hackathon, split across three tracks.</div></div><span class="chip warn">'+icon('clock')+'5-min clock</span></div>' +
+    '<div class="vote-bar"><span class="vote-for" style="width:61%"></span><span class="vote-against" style="width:39%"></span><span class="vote-mark" style="left:75%"></span></div>' +
+    '<div class="vote-legend"><span><span class="legend-dot for"></span>For <b>61%</b></span><span><span class="legend-dot against"></span>Against <b>39%</b></span><span class="needs">Needs 75%</span></div>' +
+    '<div class="quorum-row"><span>'+icon('users')+'Quorum 18 / 24 votes</span><span class="mono">2m 14s left</span></div>' +
+    '<div class="prop-foot"><span class="hint">Wargame · Sepolia · practice only</span>' +
+      (voted ? '<span class="chip '+(voted==='for'?'success':'danger')+'">'+icon('check')+'You voted '+(voted==='for'?'For':'Against')+'</span>' : '<div class="row-gap"><button class="btn xs danger-ghost" data-act="vote" data-vote="against" data-prop="14">Vote against</button><button class="btn xs primary" data-act="vote" data-vote="for" data-prop="14">Vote for</button></div>') +
+    '</div>' +
+  '</article>';
+}
+
+function pollCard(){
+  const opts = [{id:'agents',label:'Agents and tooling',pct:42},{id:'public',label:'Public goods',pct:33},{id:'design',label:'Design and brand',pct:25}];
+  const voted = state.pollVote;
+  return '<article class="poll"><div class="prop-top"><div><div class="eyebrow">Poll · non-binding</div><div class="prop-title">Which track should the hackathon fund first?</div></div><span class="chip">'+icon('clock')+'Ends in 2h</span></div>' +
+    '<div class="poll-opts">' + opts.map(o=>'<button class="poll-opt '+(voted===o.id?'on':'')+'" data-act="poll" data-opt="'+o.id+'"><div class="poll-line"><span>'+o.label+'</span><span class="mono">'+(voted===o.id?o.pct+1:o.pct)+'%</span></div><div class="poll-bar"><span style="width:'+o.pct+'%"></span></div></button>').join('') + '</div>' +
+    '<div class="hint">'+(voted?'Thanks — your vote is recorded (demo).':'One vote · results visible to the crew.')+'</div></article>';
+}
+
+function statGrid(){
+  return '<div class="stat-grid">' +
+    '<div class="stat"><div class="eyebrow">Treasury</div><div class="v">4.20 ETH</div><div class="hint">≈ $14,280 · Arbitrum</div></div>' +
+    '<div class="stat"><div class="eyebrow">Quorum</div><div class="v">75%</div><div class="hint">18 of 24 voted on #14</div></div>' +
+    '<div class="stat"><div class="eyebrow">Crew</div><div class="v">24</div><div class="hint">3 roles · 24 signers</div></div>' +
+  '</div>';
+}
+
+function checklistCard(){
+  const items = [
+    ['Sepolia selected',true,'Wargame network ready'],
+    ['All members share EVM address',true,'24 of 24 linked'],
+    ['Deploy wargame',true,'Contract live on Sepolia'],
+    ['Mint all members a Crew hat',false,'18 of 24 minted']
+  ];
+  return '<section class="card"><div class="card-head"><div><div class="eyebrow">Setup checklist</div><div class="card-title">Wargame readiness</div></div><span class="chip warn">3 of 4 ready</span></div><div class="checklist">' +
+    items.map(it=>'<div class="check-row '+(it[1]?'done':'')+'"><span class="check-box">'+(it[1]?icon('check'):'')+'</span><div class="fill"><div class="check-label">'+it[0]+'</div><div class="check-meta">'+it[2]+'</div></div>'+(it[1]?'<span class="check-state">Done</span>':'<button class="btn xs" data-act="toast" data-msg="Mint Crew hats (demo)">Mint</button>')+'</div>').join('') +
+  '</div></section>';
+}
+
+function governBody(view){
+  if(view==='overview'){
+    return statGrid() + checklistCard() +
+      '<section class="card"><div class="card-head"><div><div class="eyebrow">Recent activity</div><div class="card-title">What the crew is doing</div></div></div><div class="activity">' +
+        '<div class="act-row">'+icon('check-circle')+'<div><b>Dexter</b> voted on #14 Hackathon prize pool</div><span class="act-time">10:31</span></div>' +
+        '<div class="act-row">'+icon('users')+'<div><b>Alice</b> shared an EVM address with Ops</div><span class="act-time">10:22</span></div>' +
+        '<div class="act-row">'+icon('crown')+'<div><b>6 Crew hats</b> still to mint</div><span class="act-time">09:58</span></div>' +
+        '<div class="act-row">'+icon('wallet')+'<div><b>0.50 ETH</b> queued behind proposal #14</div><span class="act-time">09:40</span></div>' +
+      '</div></section>';
+  }
+  if(view==='treasury'){
+    return statGrid() +
+      '<div class="treasury-grid">' +
+        '<section class="card"><div class="card-head"><div><div class="eyebrow">Assets</div><div class="card-title">Squad treasury</div></div><span class="chip live">'+icon('globe')+'Arbitrum</span></div><div class="checklist">' +
+          '<div class="asset-row"><span class="asset-icon brand">'+icon('wallet')+'</span><div class="fill"><div class="asset-name">ETH</div><div class="asset-meta">Native balance</div></div><div class="asset-bal"><b>4.20 ETH</b><span>≈ $14,280</span></div></div>' +
+          '<div class="asset-row"><span class="asset-icon">'+icon('database')+'</span><div class="fill"><div class="asset-name">USDC</div><div class="asset-meta">Stable reserve</div></div><div class="asset-bal"><b>1,250 USDC</b><span>≈ $1,250</span></div></div>' +
+        '</div></section>' +
+        '<section class="card"><div class="card-head"><div><div class="eyebrow">Safe-style</div><div class="card-title">Signers</div></div><span class="badge soft">2 of 3</span></div><div class="checklist">' +
+          '<div class="crew-row"><span class="avatar">DA</span><div class="fill"><div class="crew-name">Dexter Adler</div><div class="crew-role">Captain</div></div><span class="crew-signer">0x69ae…da01</span></div>' +
+          '<div class="crew-row"><span class="avatar peer">AR</span><div class="fill"><div class="crew-name">Alice Rivera</div><div class="crew-role">Quartermaster</div></div><span class="crew-signer">0x2b9c…7e10</span></div>' +
+          '<div class="crew-row"><span class="avatar">I</span><div class="fill"><div class="crew-name">Isis</div><div class="crew-role">Crew</div></div><span class="crew-signer">0x91d4…c3aa</span></div>' +
+        '</div><div class="hint" style="margin-top:8px">Spends require two signatures. Test networks never touch real funds.</div></section>' +
+      '</div>' +
+      '<section class="card"><div class="card-head"><div><div class="eyebrow">Recent</div><div class="card-title">Transactions</div></div></div><div class="checklist">' +
+        '<div class="tx-row"><span class="tx-icon warn">'+icon('clock')+'</span><div class="fill"><div class="tx-name">Hackathon prize pool</div><div class="tx-meta">Queued behind #14 · 0.50 ETH</div></div><span class="tx-amt neg">−0.50 ETH</span></div>' +
+        '<div class="tx-row"><span class="tx-icon brand">'+icon('receive')+'</span><div class="fill"><div class="tx-name">Member dues</div><div class="tx-meta">From 8 crew members</div></div><span class="tx-amt pos">+1.20 ETH</span></div>' +
+        '<div class="tx-row"><span class="tx-icon">'+icon('check-circle')+'</span><div class="fill"><div class="tx-name">Vote recorded · #13</div><div class="tx-meta">Rotate Quartermaster · Wargame</div></div><span class="tx-amt">Gas sponsored</span></div>' +
+      '</div></section>';
+  }
+  if(view==='crew'){
+    const members = [
+      ['DA','Dexter Adler','Captain','0x69ae…da01',true],
+      ['AR','Alice Rivera','Quartermaster','0x2b9c…7e10',true],
+      ['I','Isis','Crew','0x91d4…c3aa',true],
+      ['M','Marcus','Crew','0x7c2f…84b3',true],
+      ['dp','daopunk','Crew','0xb7d2…9f41',true],
+      ['N','Nadia','Crew','0x51c8…a0de',false]
+    ];
+    return statGrid() +
+      '<section class="card"><div class="card-head"><div><div class="eyebrow">Crew</div><div class="card-title">24 members · shared squad signers</div></div><button class="btn sm ghost" data-act="toast" data-msg="Invite member (demo)">'+icon('plus')+'Invite</button></div>' +
+        '<div class="checklist">' + members.map(m=>'<div class="crew-row"><span class="avatar '+(m[0]==='AR'||m[0]==='M'||m[0]==='dp'?'peer':'')+'">'+m[0]+'</span><div class="fill"><div class="crew-name">'+m[1]+'</div><div class="crew-role">'+m[2]+'</div></div><span class="crew-signer">'+m[3]+'</span><span class="crew-status">'+(m[4]?'Linked':'Pending')+'</span></div>').join('') + '</div>' +
+        '<div class="hint" style="margin-top:8px">Each member signs with the same shared squad EVM address. Individual keys stay private.</div>' +
+      '</section>';
+  }
+  return statGrid() + checklistCard() +
+    '<div class="section-head"><span>Open proposals</span><span class="badge soft">2 open</span></div>' +
+    proposalCard(false) +
+    '<div class="also-open"><span class="tc-icon brand">'+icon('check-circle')+'</span><div class="fill"><div class="t">#13 Rotate Quartermaster</div><div class="m">For 72% · needs 75% · closes in 3h · Wargame</div></div><button class="btn sm" data-act="toast" data-msg="Proposal detail (demo)">Review</button></div>';
+}
+
+function governMain(view){
+  const sq = SQUADS[state.squad];
+  const title = view==='overview'?'Overview':view==='proposals'?'Proposals':view==='treasury'?'Treasury':'Crew';
+  return '<div class="screen">' +
+    '<header class="gov-head"><div><div class="eyebrow">Governance · '+(sq.mode==='wargame'?'Wargame · Sepolia':'Live · Arbitrum')+'</div><div class="page-title">'+title+'</div><div class="page-sub">'+sq.name+' · decisions in the main pane, not buried in a channel header.</div></div><div class="gov-head-actions"><span class="chip '+(sq.mode==='wargame'?'warn':'live')+'">'+icon(sq.mode==='wargame'?'flask':'globe')+(sq.mode==='wargame'?'Sepolia · practice':'Arbitrum · live')+'</span><button class="btn sm" data-act="toast" data-msg="New proposal (demo)">'+icon('plus')+'New proposal</button></div></header>' +
+    '<div class="scroll"><div class="gov-body">'+governBody(view)+'</div></div>' +
+  '</div>';
+}
+
+function moneyThreadCards(){
+  let h = '';
+  if(state.lastSent){
+    h += '<div class="thread-card"><span class="tc-icon success">'+icon('check')+'</span><div class="fill"><div class="tc-title">Sent $'+state.lastSent+' to Alice</div><div class="tc-sub"><span class="status-dot confirmed"></span>Confirmed · gas sponsored</div></div></div>';
+  }
+  if(state.requestStatus!=='none'){
+    const st = state.requestStatus;
+    const label = st==='pending'?'Waiting for Alice':st==='cancelled'?'Request cancelled':'Request accepted';
+    h += '<div class="thread-card"><span class="tc-icon '+(st==='pending'?'warn':st==='cancelled'?'danger':'success')+'">'+icon(st==='pending'?'clock':st==='cancelled'?'x':'check')+'</span><div class="fill"><div class="tc-title">Requested $'+state.requestAmount+'</div><div class="tc-sub"><span class="status-dot '+st+'"></span>'+label+'</div></div>'+(st==='pending'?'<button class="btn xs ghost" data-act="cancel-request">Cancel</button>':'')+'</div>';
+  }
+  if(state.shared){
+    h += '<div class="thread-card"><span class="tc-icon success">'+icon('wallet')+'</span><div class="fill"><div class="tc-title">Wallet address shared</div><div class="tc-sub"><span class="status-dot confirmed"></span>Everyday · 0x69ae…da01</div></div><button class="btn xs" data-act="toggle-money">View</button></div>';
+  }
+  return h;
+}
+
+function moneyBody(){
+  const m = state.moneyMode;
+  if(m==='sent'){
+    return '<div class="money-success"><span class="ok">'+icon('check')+'</span><div class="money-title">Sent $'+state.moneyAmount+'</div><p class="hint">Alice will see it in the thread. Gas is sponsored — no ETH needed.</p><button class="btn primary" data-act="money-home">Done</button></div>';
+  }
+  if(m==='send'){
+    const eth = (parseFloat(state.moneyAmount)||0)/RATE;
+    return '<div class="money-form">' +
+      '<div class="peer-card"><span class="avatar peer">AR</span><div class="fill"><div class="dm-name">Alice Rivera</div><div class="dm-last">Everyday · $14.20</div></div><span class="chip">To</span></div>' +
+      '<div class="field"><span class="field-label">Amount</span><div class="amount-shell"><span class="amount-prefix">$</span><input class="amount-input" data-money-amount inputmode="decimal" value="'+state.moneyAmount+'" aria-label="Amount in dollars"></div><div class="amount-under"><span data-money-eth>≈ '+eth.toFixed(5)+' ETH</span><span>No hex unless you expand details.</span></div></div>' +
+      '<div class="gas-line">'+icon('fuel')+'<b>Gas is sponsored</b></div>' +
+      '<div class="money-btns"><button class="btn ghost" data-act="money-home">Cancel</button><button class="btn primary" data-act="money-send">Send $'+state.moneyAmount+'</button></div>' +
+      '<details class="details"><summary>Details '+icon('chevron-down')+'</summary><div class="details-body"><div class="detail-row"><span>Account</span><b>Everyday</b></div><div class="detail-row"><span>Address</span><b class="mono">0x69ae…da01</b></div><div class="detail-row"><span>Network</span><b>Arbitrum</b></div></div></details>' +
+    '</div>';
+  }
+  if(m==='request'){
+    const eth = (parseFloat(state.moneyAmount)||0)/RATE;
+    return '<div class="money-form">' +
+      '<div class="peer-card"><span class="avatar peer">AR</span><div class="fill"><div class="dm-name">Request from Alice</div><div class="dm-last">Alice sees the request in your thread</div></div></div>' +
+      '<div class="field"><span class="field-label">Amount</span><div class="amount-shell"><span class="amount-prefix">$</span><input class="amount-input" data-money-amount inputmode="decimal" value="'+state.moneyAmount+'" aria-label="Request amount in dollars"></div><div class="amount-under"><span>≈ '+eth.toFixed(5)+' ETH</span><span>Dollars first</span></div></div>' +
+      '<div class="money-btns"><button class="btn ghost" data-act="money-home">Cancel</button><button class="btn primary" data-act="money-request">Send request</button></div>' +
+      '<div class="money-note">'+icon('info')+'A request is not a charge. Alice chooses whether to pay.</div>' +
+    '</div>';
+  }
+  if(m==='shared'){
+    return '<div class="shared-banner"><span class="ok">'+icon('check')+'</span><div><b>Wallet address shared</b><span>Everyday · Alice can now send you funds</span></div></div>' +
+      '<div class="peer-card"><span class="avatar peer">AR</span><div class="fill"><div class="dm-name">Alice Rivera</div><div class="dm-last">Pacto ID verified</div></div></div>' +
+      '<div class="addr-block"><div class="addr-label"><span>Everyday address</span><span class="verify">'+icon('check')+'Verified</span></div><div class="addr-full mono">0x69ae4f2c9b7d1a35e8c04b6f92d7a11c3e5bda01</div><div class="row-gap"><button class="btn xs" data-act="copy" data-copy="0x69ae4f2c9b7d1a35e8c04b6f92d7a11c3e5bda01">'+icon('copy')+'Copy</button><button class="btn xs ghost" data-act="toast" data-msg="Share sheet (demo)">'+icon('share')+'Share</button></div></div>' +
+      '<button class="btn danger block" data-act="stop-share">Stop sharing</button>' +
+      '<div class="money-note">'+icon('lock')+'No funds move when you share an address. Keys never leave your device.</div>';
+  }
+  return '<div class="money-home">' +
+    '<div class="peer-card"><span class="avatar peer">AR</span><div class="fill"><div class="dm-name">Alice Rivera</div><div class="dm-last">Friend · Pacto ID verified</div></div></div>' +
+    '<div class="money-actions">' +
+      '<button class="money-action primary" data-act="money-mode" data-mode="send">'+icon('send')+'<span><b>Send money</b><span>Amount in dollars, first</span></span></button>' +
+      '<button class="money-action" data-act="money-mode" data-mode="request">'+icon('receive')+'<span><b>Request</b><span>Ask Alice for a payment</span></span></button>' +
+      '<button class="money-action" data-act="money-mode" data-mode="shared">'+icon('share')+'<span><b>Share my wallet address</b><span>Let Alice send you funds</span></span></button>' +
+    '</div>' +
+    (state.requestStatus==='pending'?'<div class="pending-banner"><span class="dot pending"></span>Request pending · $'+state.requestAmount+'<button class="mini" data-act="cancel-request">Cancel</button></div>':'') +
+    '<div class="money-note">'+icon('shield')+'Only the Everyday account is shared. Other accounts, keys and the recovery phrase stay private.</div>' +
+  '</div>';
+}
+
+function moneyPanel(){
+  return '<aside class="money"><header class="money-head"><div><div class="eyebrow">Money</div><div class="money-title">With Alice Rivera</div></div><button class="icon-btn" data-act="toggle-money" aria-label="Close money panel">'+icon('x')+'</button></header><div class="money-body">'+moneyBody()+'</div></aside>';
+}
+
+function dmMain(withMoney){
+  const t = THREADS[state.dmThread];
+  return '<div class="dm-wrap"><section class="dm-chat">' +
+    '<header class="chat-head"><span class="avatar '+(t.peer?'peer':'')+'">'+t.initial+'</span><div class="fill" style="min-width:0"><div class="chat-name">'+t.name+(t.online?' <span class="dot live"></span>':'')+'</div><div class="chat-sub">'+t.status+'</div></div><div class="chat-actions">' +
+      (state.dmThread==='dexter'?'<button class="btn sm" data-act="toggle-money">'+icon('wallet')+(withMoney?'Hide money':'Money')+'</button>':'') +
+      '<button class="icon-btn" data-act="toast" data-msg="Conversation options (demo)" aria-label="Conversation options">'+icon('more')+'</button></div></header>' +
+    '<div class="messages scroll" id="msgScroll"><div class="date-divider">Today</div>' +
+      t.msgs.map(m=>'<div class="msg '+(m.me?'me':'them')+'"><div class="bubble">'+esc(m.text)+'</div><span class="mtime">'+m.time+'</span></div>').join('') +
+      (state.dmThread==='dexter'?moneyThreadCards():'') +
+    '</div>' +
+    '<form class="composer" data-composer><input class="input" type="text" placeholder="Message '+t.name+'…" aria-label="Message '+t.name+'" autocomplete="off"><button class="submit" type="submit" aria-label="Send message">'+icon('send')+'</button></form>' +
+  '</section>' + (withMoney&&state.dmThread==='dexter'?moneyPanel():'') + '</div>';
+}
+
+function hatRow(letter, squad, role, tone){
+  return '<div class="hat-row"><span class="sq-av tone-'+tone+'">'+letter+'</span><span class="hat-squad">'+squad+'</span><span class="hat-role">'+role+'</span></div>';
+}
+
+function profileMain(){
+  return '<div class="screen"><div class="scroll">' +
+    '<div class="page-head"><div><div class="eyebrow">Identity</div><div class="page-title">Profile</div><div class="page-sub">Identity first, wallet second. Your Pacto ID stays visible while everything else stays private.</div></div><div class="page-actions"><button class="btn sm" data-act="toast" data-msg="Edit profile (demo)">'+icon('pencil')+'Edit profile</button></div></div>' +
+    '<div class="profile-grid">' +
+      '<section class="card identity"><div class="identity-top"><span class="avatar xl">DA</span><div class="fill"><div class="name-row"><span class="id-name">Dexter Adler</span><span class="badge brand">'+icon('badge-check')+'@dexter</span></div><p class="bio">Organizer with the Pirates. Building tools for crews that decide together.</p><div class="meta-row"><span class="meta">'+icon('users')+'Pirates · Crew</span><span class="meta">'+icon('crown')+'Ops · Captain</span></div></div></div>' +
+        '<div class="id-share"><div class="id-label">Your Pacto ID</div><div class="row-gap"><button class="key-pill" data-act="copy" data-copy="npub1zjx8…s5t">'+icon('key')+'<span class="mono">npub1zjx8…s5t</span>'+icon('copy')+'</button><button class="btn sm" data-act="qr-profile">'+icon('qr')+'Show QR</button><button class="btn sm ghost" data-act="copy" data-copy="npub1zjx8…s5t">'+icon('share')+'Share</button></div></div>' +
+        '<hr class="divider"><div class="note-row">'+icon('eye')+'<div><b>What others see</b><p>Name, username, bio and squads. Balances and addresses stay private until you share them in a DM.</p></div></div>' +
+      '</section>' +
+      '<div class="profile-side">' +
+        '<section class="card"><div class="card-head"><div><div class="eyebrow">Hats</div><div class="card-title">Your roles per squad</div></div><span class="badge soft">3</span></div><div class="hat-list">' +
+          hatRow('P','Pacto Core','Captain','brand') + hatRow('Pi','Pirates','Crew','warn') + hatRow('O','Ops','Captain','neutral') +
+        '</div></section>' +
+        '<section class="card"><div class="card-head"><div><div class="eyebrow">Wallet</div><div class="wallet-total">≈ $14.20</div><div class="muted-line">0.0042 ETH · Arbitrum</div></div><button class="link-btn" data-act="go" data-screen="wallet">Manage '+icon('chevron-right')+'</button></div><div class="mini-accts">' +
+          '<div class="mini-row"><span class="acct-dot">E</span><div class="fill"><div class="row-title">Everyday</div><div class="row-sub mono">0x69ae…da01</div></div><div class="bal"><b>$14.20</b><span>0.0042 ETH</span></div></div>' +
+          '<div class="mini-row"><span class="acct-dot">O</span><div class="fill"><div class="row-title">Ops treasury</div><div class="row-sub mono">0x2b9c…7e10</div></div><div class="bal"><b>$0.00</b><span>0 ETH</span></div></div>' +
+        '</div><div class="row-gap mt10"><button class="btn primary block" data-act="go" data-screen="send">'+icon('send')+'Send</button><button class="btn block" data-act="go" data-screen="receive">'+icon('receive')+'Receive</button></div><div class="gas-line">'+icon('fuel')+'<b>Gas is sponsored</b><span class="muted">No ETH needed</span></div></section>' +
+        '<button class="security-link" data-act="go" data-screen="security"><span class="shield-wrap">'+icon('shield')+'</span><div><b>Security &amp; Backup</b><span>Recovery phrase, keys, and last backup</span></div>'+icon('chevron-right','chev')+'</button>' +
+      '</div>' +
+    '</div>' +
+  '</div></div>';
+}
+
+function accountRow(letter, name, primary, addr, fiat, token, squads){
+  return '<div class="account-row"><span class="acct-av">'+letter+'</span><div class="fill" style="min-width:0"><div class="acct-title-row"><span class="acct-name">'+name+'</span>'+(primary?'<span class="badge brand">'+icon('check')+'Primary</span>':'')+'</div><div class="acct-addr"><span class="mono">'+addr+'</span><button class="icon-btn" data-act="copy" data-copy="'+addr+'" aria-label="Copy address" style="width:20px;height:20px">'+icon('copy')+'</button></div><div class="acct-chips"><span class="chip-note">Used by</span>'+(squads.length?squads.map(s=>'<span class="chip-squad"><span class="squad-mark">'+s.charAt(0)+'</span>'+s+'</span>').join(''):'<span class="chip-empty">Not used by any squad yet</span>')+'</div></div><div class="acct-balance"><span class="acct-fiat">'+fiat+'</span><span class="acct-token">'+token+'</span></div></div>';
+}
+
+function walletMain(){
+  return '<div class="screen"><div class="scroll">' +
+    '<div class="page-head"><div><div class="eyebrow">Account / Wallet</div><div class="page-title">Wallet</div><div class="page-sub">3 accounts from one recovery phrase. Same identity, separate addresses.</div></div><div class="page-actions"><button class="btn primary" data-act="go" data-screen="send">'+icon('send')+'Send</button><button class="btn" data-act="go" data-screen="receive">'+icon('receive')+'Receive</button></div></div>' +
+    '<div class="wallet-grid"><div class="wallet-main">' +
+      '<section class="card accts"><div class="card-head"><div><div class="eyebrow">Accounts</div><div class="card-title">3 accounts</div></div><button class="btn sm ghost" data-act="toast" data-msg="Add account (demo)">'+icon('plus')+'Add account</button></div>' +
+        accountRow('E','Everyday',true,'0x69ae…da01','$14.20','0.0042 ETH',['Pirates','Ops']) +
+        accountRow('O','Ops treasury',false,'0x2b9c…7e10','$0.00','0 ETH',['Ops']) +
+        accountRow('S','Savings',false,'0x91d4…c3aa','$0.00','0 ETH',[]) +
+      '</section>' +
+      '<section class="card"><div class="card-head"><div><div class="eyebrow">Networks</div><div class="card-title">Where your accounts live</div></div></div>' +
+        '<div class="net-row"><span class="net-icon live">'+icon('globe')+'</span><div class="fill"><div class="row-title">Arbitrum</div><div class="row-sub">Live governance · balances above</div></div><span class="chip live">Live</span></div>' +
+        '<button class="testnet-toggle" data-act="toggle-testnets"><span class="net-icon test">'+icon('flask')+'</span><div class="fill" style="text-align:left"><div class="row-title">Test networks</div><div class="row-sub">Sepolia · Wargame practice</div></div><span class="chip warn">Test funds</span>'+icon('chevron-down','chev')+'</button>' +
+        (state.testnets?'<div class="testnet-body"><div class="test-note">'+icon('flask')+'Test funds — no real value. Used for Wargame practice on Sepolia.</div><div class="test-row"><span>Everyday</span><span class="mono">0.50 test ETH</span></div><div class="test-row"><span>Ops treasury</span><span class="mono">0.05 test ETH</span></div><p class="hint">No fiat value is shown for test networks.</p></div>':'') +
+      '</section>' +
+    '</div><aside class="wallet-side">' +
+      '<section class="card"><div class="eyebrow">Total on Arbitrum</div><div class="total-fiat">≈ $14.20</div><div class="muted-line">0.0042 ETH</div><div class="total-meta"><span class="dot live"></span>Across 3 accounts</div></section>' +
+      '<section class="card gas-card"><div class="gas-head"><span class="gas-icon">'+icon('fuel')+'</span><div><div class="card-title">Gas is sponsored</div><div class="hint">You do not need ETH for eligible actions.</div></div></div><ul class="gas-list"><li>'+icon('check')+'Votes, proposals and squad actions</li><li>'+icon('check')+'Sending from this account</li><li>'+icon('check')+'Sharing a wallet in DMs</li></ul></section>' +
+    '</aside></div>' +
+  '</div></div>';
+}
+
+function securityMain(){
+  return '<div class="screen"><div class="scroll">' +
+    '<div class="page-head"><div><div class="eyebrow">Settings</div><div class="page-title">Security &amp; Backup</div><div class="page-sub">One home for every secret you can export — and a plain explanation of what each one controls.</div></div></div>' +
+    '<div class="backup-status"><span class="ok-icon">'+icon('check')+'</span><div class="fill"><b>Backup verified</b><span>Last backed up Nov 28, 2026 · covers your identity and all 3 accounts</span></div><span class="badge success">Verified</span></div>' +
+    '<div class="export-grid">' +
+      '<article class="card export-card"><span class="export-icon">'+icon('key')+'</span><div class="export-title">Recovery phrase <span class="badge brand">Recommended</span></div><p class="hint">Restores your Pacto identity and every account you create.</p><div class="scope">'+icon('shield')+'Controls everything — identity and all funds.</div><button class="btn block" data-act="export" data-kind="phrase">Export phrase</button></article>' +
+      '<article class="card export-card"><span class="export-icon">'+icon('key')+'</span><div class="export-title">One key</div><p class="hint">Export the Nostr key for your identity, or one EVM account.</p><div class="select-wrap"><select class="select" data-one-key aria-label="Choose a key"><option value="nostr">Nostr key — identity only</option><option value="a1">Everyday — this account funds</option><option value="a2">Ops treasury — this account funds</option><option value="a3">Savings — this account funds</option></select>'+icon('chevron-down')+'</div><div class="scope">'+icon('lock')+'Identity only, or one account — never everything.</div><button class="btn block" data-act="export" data-kind="one">Export key</button></article>' +
+      '<article class="card export-card"><span class="export-icon danger">'+icon('layers')+'</span><div class="export-title">Everything at once <span class="badge warn">Highest risk</span></div><p class="hint">Recovery phrase plus every account key. Use only when migrating.</p><div class="scope">'+icon('alert')+'Controls everything, in one place.</div><button class="btn danger block" data-act="export" data-kind="all">Export everything</button></article>' +
+    '</div>' +
+    '<div class="security-note">'+icon('lock')+'<span>Every export asks for your 6-digit PIN, then hides the secret after 30 seconds. Pacto never reveals more than the scope you choose — “Everything” is a deliberate, separate action.</span></div>' +
+  '</div></div>';
+}
+
+function artTile(kind){
+  const base = '<rect width="240" height="120" fill="var(--p-art-paper)"/>';
+  const layers = {
+    protocol:'<g stroke="var(--p-art-ink)" stroke-width="1.4" fill="none" opacity=".65"><path d="M0 30h240M0 60h240M0 90h240M40 0v120M100 0v120M160 0v120M220 0v120"/></g><circle cx="160" cy="42" r="30" fill="none" stroke="var(--p-art-accent)" stroke-width="4"/><circle cx="160" cy="42" r="10" fill="var(--p-art-accent)"/>',
+    design:'<circle cx="86" cy="58" r="38" fill="var(--p-art-accent)"/><circle cx="132" cy="58" r="38" fill="none" stroke="var(--p-art-ink)" stroke-width="3"/><rect x="168" y="24" width="46" height="70" rx="4" fill="var(--p-art-ink)"/>',
+    governance:'<g fill="var(--p-art-ink)"><rect x="24" y="72" width="34" height="30"/><rect x="66" y="52" width="34" height="50"/><rect x="108" y="32" width="34" height="70"/></g><circle cx="196" cy="40" r="18" fill="var(--p-art-accent)"/><path d="M24 24h150" stroke="var(--p-art-accent)" stroke-width="3"/>',
+    culture:'<path d="M0 86c30-34 60-34 90 0s60 34 90 0 40-20 60-8v42H0z" fill="var(--p-art-ink)" opacity=".85"/><circle cx="196" cy="34" r="14" fill="var(--p-art-accent)"/><path d="M20 30h90M20 44h56" stroke="var(--p-art-ink)" stroke-width="3"/>'
+  };
+  return '<svg viewBox="0 0 240 120" role="img" aria-label="Abstract category art" preserveAspectRatio="xMidYMid slice">'+base+(layers[kind]||layers.protocol)+'</svg>';
+}
+
+function postCard(p){
+  return '<article class="post"><div class="post-head"><span class="avatar '+(p.peer?'peer':'')+'">'+p.initial+'</span><div class="fill"><div class="dm-name">'+p.name+'<span class="post-time">'+p.time+'</span></div><div class="dm-last">'+p.handle+'</div></div><span class="chip">'+p.cat+'</span></div><p class="post-text">'+esc(p.text)+'</p><div class="art">'+artTile(p.art)+'</div><div class="post-foot"><span>'+icon('message')+p.replies+'</span><span>'+icon('repeat')+p.boosts+'</span><span>'+icon('heart')+'Save</span></div></article>';
+}
+
+function commonsMain(){
+  let feed = '';
+  if(state.commonsTab==='categories'){
+    const cats = [{name:'Protocol',n:'36 broadcasts',art:'protocol'},{name:'Design',n:'24 broadcasts',art:'design'},{name:'Governance',n:'41 broadcasts',art:'governance'},{name:'Culture',n:'27 broadcasts',art:'culture'}];
+    feed = '<div class="cat-grid">' + cats.map(c=>'<button class="cat-card" data-act="toast" data-msg="Category feed (demo)"><div class="cat-art">'+artTile(c.art)+'</div><div class="cat-name">'+c.name+'</div><div class="cat-meta">'+c.n+'</div></button>').join('') + '</div>' + POSTS.latest.slice(0,2).map(postCard).join('');
+  } else {
+    const list = state.commonsTab==='following' ? POSTS.following : POSTS.latest;
+    feed = list.map(postCard).join('');
+  }
+  return '<div class="screen"><div class="scroll">' +
+    '<div class="commons-top"><div><div class="eyebrow">Public square</div><div class="page-title">Commons</div><div class="page-sub">Broadcasts from across Pacto. Read everyone, follow who matters.</div></div></div>' +
+    '<div class="commons-tabs"><button class="commons-tab '+(state.commonsTab==='latest'?'on':'')+'" data-act="commons-tab" data-tab="latest">Latest</button><button class="commons-tab '+(state.commonsTab==='categories'?'on':'')+'" data-act="commons-tab" data-tab="categories">Categories</button><button class="commons-tab '+(state.commonsTab==='following'?'on':'')+'" data-act="commons-tab" data-tab="following">Following</button></div>' +
+    '<div class="claim-banner"><div class="fill"><div class="eyebrow">Pacto Early Adopter</div><div class="card-title">Claim your username</div><p class="hint">One name across DMs, squads and broadcasts. @dexter is available.</p></div><button class="btn primary sm" data-act="toast" data-msg="Username claim (demo)">Claim @dexter</button></div>' +
+    '<div class="feed">'+feed+'</div>' +
+  '</div></div>';
+}
+
+
+function rationaleMain(){
+  const rows = [
+    ['Squads / DMs / Commons text segmented control','Icon-only space switcher at the left of the top bar (DMs bubble, Squads silhouettes, Commons globe), each with a tooltip and ⌘1/⌘2/⌘3'],
+    ['“+” means Start DM in DMs and Organize Squad in Squads','One “+” in the rail = New or join squad; DMs gets its own “New message” in the Messages header'],
+    ['Inbox, History, Search, Settings and Lock crammed into the left rail','Search + History live in the ⌘K palette; Settings and Lock move to the avatar menu'],
+    ['Bell opens a full-page Catch up that replaces the app','Catch up is a right-side drawer over the current screen, with inline actions'],
+    ['Governance sub-tabs (Status / Governance / Treasury / Crew) buried in a channel header','Pinned Govern section in the squad sidebar; governance views render in the main pane'],
+    ['Live / Wargame toggle buried in a channel header','Squad-owned segmented switch in the squad header, plus an amber Wargame chip in the top bar'],
+    ['Squad avatars share the rail with utilities','The rail is only squads: avatars with active pill, unread dot and an amber Wargame tick, then one “+” (New or join squad)'],
+    ['Profile button at the end of the top bar','Avatar menu: Profile, Wallet, Security & Backup, Settings, Appearance and Lock'],
+    ['The whole rail swaps when the context changes','The left rail never changes: squad avatars and one “+” in every space. Only the 240px context sidebar changes per space'],
+    ['Balance pill “≈ $14.20” in the top bar','Removed as too crypto-forward; Wallet lives in the avatar menu and in the ⌘K palette']
+  ];
+  return '<div class="screen"><div class="scroll"><div class="rationale">' +
+    '<section class="rat-section" id="r-overview"><div class="eyebrow">Decision · layout C</div><h2>Nav rationale</h2><p>The old app spent one left rail on five jobs, and the “+” meant two different things depending on the tab. The decision is <b>layout C: icons on top, squads everywhere</b>. The three spaces become an icon-only switcher at the left of a slim top bar, and the left rail is reserved for squads in every space. Search, history and inbox move into ⌘K and the Catch up drawer; Settings and Lock move into the avatar menu; the balance pill is removed.</p>' +
+      '<div class="decision-list">' +
+        '<div class="decision-item">'+icon('check-circle')+'<span><b>Space switcher.</b> DMs (bubble), Squads (two silhouettes), Commons (globe): icon-only, tooltip with name and ⌘1/⌘2/⌘3, aria-label.</span></div>' +
+        '<div class="decision-item">'+icon('check-circle')+'<span><b>Squad rail in every space.</b> Squad avatars plus one “+” that only means New or join squad. Nothing else lives in the rail.</span></div>' +
+        '<div class="decision-item">'+icon('check-circle')+'<span><b>Top bar.</b> Breadcrumb, Wargame chip, centered ⌘K search, Catch up bell, avatar menu (Profile, Wallet, Security &amp; Backup, Settings, Appearance, Lock). No balance pill.</span></div>' +
+        '<div class="decision-item">'+icon('check-circle')+'<span><b>Context sidebar (240px).</b> The only part that changes per space. Squads: Govern (Overview, Proposals, Treasury, Crew) above Channels; Live/Wargame in the squad header.</span></div>' +
+        '<div class="decision-item">'+icon('check-circle')+'<span><b>Catch up</b> is a right-side drawer with actions in place (Vote, Accept invite, Share address, Mint hat).</span></div>' +
+        '<div class="decision-item">'+icon('check-circle')+'<span><b>Brand.</b> Five themes on shared tokens, Slate default, Manrope + DM Mono. The rail top carries a Pacto wordmark, not a “P” tile (see “Wordmark”).</span></div>' +
+      '</div>' +
+    '</section>' +
+    '<section class="rat-section" id="r-anatomy"><h2>Shell anatomy</h2><table class="rat-table"><thead><tr><th>Region</th><th>Size</th><th>Contents</th></tr></thead><tbody>' +
+      '<tr><td><b>Squad rail</b></td><td>64px wide, full height</td><td class="after">Pacto wordmark (44px header, aligned with the top bar, links home), squad avatars (40px), one “+”. Same in every space.</td></tr>' +
+      '<tr><td><b>Top bar</b></td><td>44px high</td><td class="after">Space switcher (3 icons), breadcrumb + Wargame chip, ⌘K search (centered, 380px), Catch up bell, avatar menu.</td></tr>' +
+      '<tr><td><b>Context sidebar</b></td><td>240px wide</td><td class="after">DMs: Messages (New message, Requests, Conversations). Squads: squad header with Hat role and Live/Wargame, Govern, Channels, Partner squads. Commons: New broadcast, status, Browse.</td></tr>' +
+      '<tr><td><b>Main pane</b></td><td>Fluid</td><td class="after">Conversation, governance views, feed, Profile, Wallet, Settings. Governance renders here, not in a channel header.</td></tr>' +
+      '<tr><td><b>Catch up drawer</b></td><td>392px, right</td><td class="after">Filters, per-squad filter, Mark all read, inline actions, Open full view.</td></tr>' +
+    '</tbody></table>' +
+    '<p><b>Wordmark.</b> The old rail started with a solid “P” tile directly above the Pacto Core squad avatar, which is also a “P”. The tile is replaced by the word “Pacto” (Manrope 800 with a small brand-colored mark) in a header cell that lines up with the top bar. It reads as the product, not as a squad, and needs no invented logo. Squad avatars keep their letters.</p>' +
+    '</section>' +
+    '<section class="rat-section" id="r-before"><h2>Before → After</h2><table class="rat-table"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody>' +
+      rows.map(r=>'<tr><td class="before">'+r[0]+'</td><td class="after"><b>'+r[1].split(';')[0]+'</b></td></tr>').join('') +
+    '</tbody></table></section>' +
+    '<section class="rat-section" id="r-symbols"><h2>Symbol choice</h2><p>The three space icons are the most legible universal metaphors. They are now icon-only, with no labels under the icons. Each icon shows a tooltip on hover and keyboard focus with its name and shortcut (for example “DMs · ⌘1”), and carries the same text as its aria-label. ⌘1/⌘2/⌘3 switch spaces directly.</p>' +
+      '<div class="sym-grid">' +
+        '<div class="sym-card"><div class="sym-icon">'+icon('message')+'</div><div class="sym-name">DMs · speech bubble</div><p>A one-to-one conversation. Rejected: two overlapping bubbles — reads as a group chat or a notifications pile.</p></div>' +
+        '<div class="sym-card"><div class="sym-icon">'+icon('users')+'</div><div class="sym-name">Squads · two silhouettes</div><p>A crew of people, not a place. Rejected: shield or flag (too state-like) and the ship’s wheel (too thematic, and it collides with the Settings gear).</p></div>' +
+        '<div class="sym-card"><div class="sym-icon">'+icon('globe')+'</div><div class="sym-name">Commons · globe</div><p>A public square open to everyone. Rejected: megaphone or broadcast tower — reads as an announcements feature, not a public feed.</p></div>' +
+      '</div>' +
+      '<div class="reject-list"><div class="reject-item">'+icon('x')+'<span><b>Two overlapping bubbles</b> for DMs — ambiguous at 20px, and it duplicates the unread badge language.</span></div><div class="reject-item">'+icon('x')+'<span><b>Ship’s wheel</b> for Squads — charming once, unreadable at rail size, and confusable with Settings.</span></div><div class="reject-item">'+icon('x')+'<span><b>Broadcast tower</b> for Commons — implies a feature (announcements), not a space (public square).</span></div></div>' +
+    '</section>' +
+    '<section class="rat-section" id="r-alt"><h2>Alternatives considered</h2><p>Layout C was chosen from five prototypes. The others are not carried forward.</p>' +
+      '<div class="alt-grid">' +
+        '<div class="alt-card"><b>A · icons in rail, squads everywhere</b><span>Most Discord-like, but one rail carried both jobs and was the busiest. Rejected: it keeps the crowding we set out to remove.</span></div>' +
+        '<div class="alt-card"><b>B · icons in rail, squads only in Squads</b><span>Calmer in DMs and Commons, but switching squads from a DM takes a step and the rail changes between spaces.</span></div>' +
+        '<div class="alt-card"><b>D · icons on top, rail only in Squads</b><span>Lightest outside Squads, but the layout shifts when you enter or leave Squads.</span></div>' +
+        '<div class="alt-card"><b>E · icons on top, squad strip in sidebar</b><span>No global rail at all and the most consistent chrome, but squads are one click away only inside Squads.</span></div>' +
+      '</div>' +
+    '</section>' +
+    '<section class="rat-section" id="r-research"><h2>Research notes</h2><p>Stable rail, per-space sidebar, and a command palette are the shared pattern across the apps our users already live in.</p><div class="research"><span class="research-chip"><b>Discord</b> stable server rail</span><span class="research-chip"><b>Slack</b> workspace + context sidebar</span><span class="research-chip"><b>Element</b> per-space room list</span><span class="research-chip"><b>Telegram</b> icon-led navigation</span><span class="research-chip"><b>Linear</b> one rail · ⌘K</span><span class="research-chip"><b>Buzz</b> Nostr · Discord-style</span></div>' +
+      '<div class="research-notes"><div class="research-note"><b>Discord</b><span>Rail never moves; the sidebar carries the current server. Utility actions live in the top bar.</span></div><div class="research-note"><b>Slack</b><span>Workspace rail plus context sidebar, with ⌘K replacing a dedicated Search tab.</span></div><div class="research-note"><b>Element</b><span>Room lists change per space while the chrome stays put — the model we copied.</span></div><div class="research-note"><b>Linear</b><span>Single calm rail and a command palette; density without clutter is possible.</span></div><div class="research-note"><b>Telegram</b><span>Icon-led navigation with minimal top chrome; labels help first-run discovery.</span></div><div class="research-note"><b>Buzz</b><span>Block’s Nostr-based, Discord-style app validates a stable rail for squads plus DMs.</span></div></div>' +
+    '</section>' +
+  '</div></div></div>';
+}
+
+function mainHTML(){
+  const s = state.screen;
+  let content = '';
+  if(s==='dm'||s==='dmwallet') content = dmMain(s==='dmwallet');
+  else if(s==='squads'||s==='catchup') content = channelMain(state.channel);
+  else if(s==='govern') content = governMain(state.governView);
+  else if(s==='commons') content = commonsMain();
+  else if(s==='profile') content = profileMain();
+  else if(s==='wallet'||s==='send'||s==='receive') content = walletMain();
+  else if(s==='security') content = securityMain();
+  else if(s==='rationale') content = rationaleMain();
+  return '<main class="main">'+content+(state.catchOpen?drawerHTML():'')+'</main>';
+}
+
+function catchCards(){
+  let items = CATCH;
+  if(state.catchFilter!=='all') items = items.filter(c=>c.type===state.catchFilter);
+  if(!items.length) return '<div class="hint" style="padding:12px 4px">Nothing here right now.</div>';
+  return items.map(c=>'<article class="catch-card"><div class="catch-top"><span class="catch-ic '+c.tone+'">'+icon(c.icon)+'</span><div class="fill" style="min-width:0"><div class="catch-squad">'+c.squad+'</div><div class="catch-title">'+c.title+'</div><div class="catch-meta">'+c.meta+'</div></div></div><div class="catch-actions">'+c.actions.map(a=>'<button class="btn '+(a.indexOf('Vote for')===0||a.indexOf('Accept')===0||a.indexOf('Share')===0?'primary':'')+'" data-act="catch-action" data-kind="'+a+'" data-go="'+c.go+'">'+a+'</button>').join('')+'</div></article>').join('');
+}
+
+function drawerHTML(){
+  const filters = [{id:'all',label:'All'},{id:'needs',label:'Needs action'},{id:'mentions',label:'Mentions'},{id:'events',label:'Events'}];
+  return '<div class="drawer-scrim" data-act="close-catch"></div><aside class="drawer" aria-label="Catch up">' +
+    '<div class="drawer-head"><div><div class="drawer-title">Catch up</div><div class="drawer-sub">'+(state.catchRead?'You are all caught up.':'5 things need you · 2 mentions')+'</div></div><button class="icon-btn" data-act="close-catch" aria-label="Close catch up">'+icon('x')+'</button></div>' +
+    '<div class="drawer-filters">' + filters.map(f=>'<button class="filter-chip '+(state.catchFilter===f.id?'on':'')+'" data-act="catch-filter" data-filter="'+f.id+'">'+f.label+'</button>').join('') +
+      '<button class="filter-chip" data-act="toast" data-msg="Squad filter (demo)">All squads '+icon('chevron-down')+'</button>' + '<button class="mark-read" data-act="mark-read">Mark all read</button>' +
+    '</div>' +
+    '<div class="drawer-list">'+catchCards()+'</div>' +
+    '<div class="drawer-foot"><span class="hint">Inline actions are demo-only.</span><button class="btn sm" data-act="catch-full">Open full view</button></div>' +
+  '</aside>';
+}
+
+function paletteHTML(){
+  const groups = [
+    {label:'Recent', items:[
+      {label:'Alice Rivera', meta:'DM', icon:'message', screen:'dm'},
+      {label:'# governance', meta:'Pacto Core', icon:'layers', screen:'squads', channel:'governance'},
+      {label:'#14 Hackathon prize pool', meta:'Proposal', icon:'check-circle', screen:'govern'},
+      {label:'Wallet', meta:'Account', icon:'wallet', screen:'wallet'}
+    ]},
+    {label:'Jump to', items:[
+      {label:'Squads', meta:'⌘2', icon:'users', screen:'squads'},
+      {label:'Commons', meta:'⌘3', icon:'globe', screen:'commons'},
+      {label:'Wallet', meta:'Account', icon:'wallet', screen:'wallet'},
+      {label:'Profile', meta:'Account', icon:'user', screen:'profile'},
+      {label:'Security & Backup', meta:'Settings', icon:'shield', screen:'security'},
+      {label:'Nav rationale', meta:'About', icon:'info', screen:'rationale'}
+    ]}
+  ];
+  return '<div class="overlay palette-layer"><div class="palette-scrim" data-act="close-palette"></div><div class="palette">' +
+    '<div class="palette-search">'+icon('search')+'<input data-palette-input placeholder="Search people, squads, channels, messages…" aria-label="Search"><span class="kbd">esc</span></div>' +
+    '<div class="palette-list">' + groups.map(g=>'<div class="palette-group">'+g.label+'</div>'+g.items.map(it=>'<button class="palette-item" data-act="palette-go" data-screen="'+it.screen+'"'+(it.channel?' data-channel="'+it.channel+'"':'')+' data-search="'+it.label+' '+it.meta+'">'+icon(it.icon)+'<span class="pi-label">'+it.label+'</span><span class="pi-meta">'+it.meta+'</span></button>').join('')).join('') + '</div>' +
+  '</div></div>';
+}
+
+function sendCalc(){
+  const n = parseFloat(state.sendAmount)||0;
+  const isTest = state.sendNet==='sepolia';
+  const eth = state.sendUnit==='$' ? n/RATE : n;
+  const usd = state.sendUnit==='$' ? n : n*RATE;
+  return {
+    n, isTest, eth, usd, net:isTest?'Sepolia':'Arbitrum', unit:isTest?'test ETH':'ETH',
+    amountMain: state.sendUnit==='$' ? '$'+n.toFixed(2) : n.toFixed(5)+' ETH',
+    amountEth: eth.toFixed(5)+' ETH', amountUsd: '$'+usd.toFixed(2)
+  };
+}
+
+function recipient(){
+  if(state.sendMode==='address') return {name:'Address', addr: state.sendAddr || '0xb7d2…9f41'};
+  return {name:'Alice Rivera', addr:'0xb7d2…9f41'};
+}
+
+function sendModalHTML(){
+  const c = sendCalc();
+  const r = recipient();
+  const head = '<div class="modal-head"><div><div class="modal-eyebrow">'+(c.isTest?'Practice send · Sepolia':'Send · Arbitrum')+'</div><div class="modal-title">'+(state.sendStep==='review'?'Review send':state.sendStep==='success'?'Sent':'Send')+'</div></div><button class="icon-btn" data-act="close" aria-label="Close">'+icon('x')+'</button></div>';
+  let body = '', foot = '';
+  if(state.sendStep==='success'){
+    body = '<div class="modal-body"><div class="money-success"><span class="ok">'+icon('check')+'</span><div class="modal-title" style="font-size:19px">'+(c.isTest?'Test send complete':'Sent')+'</div><p class="hint">'+c.amountMain+' to '+r.name+'. '+(c.isTest?'Practice funds only — no real value moved.':'Alice can confirm when it lands.')+'</p><div class="qr-cap" style="margin-top:2px"><span class="dot '+(c.isTest?'test':'live')+'"></span>'+c.net+' · '+(c.isTest?'practice':'gas sponsored')+'</div></div></div>';
+    foot = '<div class="modal-foot"><button class="btn ghost" data-act="send-again">Send another</button><button class="btn primary" data-act="close">Done</button></div>';
+  } else if(state.sendStep==='review'){
+    body = '<div class="modal-body"><div class="receipt">' +
+      '<div class="receipt-row"><span>To</span><div class="receipt-val"><b>'+r.name+'</b><span class="mono">'+r.addr+'</span></div></div>' +
+      '<div class="receipt-row"><span>From</span><div class="receipt-val"><b>Everyday</b><span class="mono">0x69ae…da01</span></div></div>' +
+      '<div class="receipt-row"><span>Amount</span><div class="receipt-val"><b>'+c.amountMain+'</b><span>'+(c.isTest?'Test ETH — no fiat value':c.amountEth+' · '+c.amountUsd)+'</span></div></div>' +
+      '<div class="receipt-row"><span>Network</span><div class="receipt-val"><b>'+c.net+'</b><span class="'+(c.isTest?'':'success')+'">'+(c.isTest?'Practice · test funds':'Live · real funds')+'</span></div></div>' +
+      '<div class="receipt-row"><span>Fee</span><div class="receipt-val"><b class="success">'+(c.isTest?'Test gas · sponsored':'Sponsored')+'</b><span>'+(c.isTest?'No test ETH needed':'Paid by Pacto')+'</span></div></div>' +
+      '<div class="receipt-row total"><span>Total</span><div class="receipt-val"><b>'+c.amountMain+'</b>'+(c.isTest?'<span>test funds</span>':'<span>'+c.amountUsd+'</span>')+'</div></div>' +
+    '</div><div class="banner info">'+icon('check')+'<span>'+(c.isTest?'Test ETH leaves Everyday and arrives in '+r.name+'’s wallet. Nothing of value moves.':c.amountMain+' leaves Everyday and arrives in '+r.name+'’s wallet. Sending is gas-sponsored.')+'</span></div></div>';
+    foot = '<div class="modal-foot"><button class="btn ghost left" data-act="send-back">Back</button><button class="btn primary" data-act="send-confirm">'+(c.isTest?'Confirm practice send':'Confirm send')+'</button></div>';
+  } else {
+    body = '<div class="modal-body">' +
+      (c.isTest?'<div class="banner warn">'+icon('flask')+'<span><b>Practice send on Sepolia.</b> Test funds only — no real value moves.</span></div>':'') +
+      '<div class="field"><div class="field-top"><span class="field-label">To</span><div class="seg xs"><button class="'+(state.sendMode==='contact'?'on':'')+'" data-act="send-mode" data-mode="contact">Contact</button><button class="'+(state.sendMode==='address'?'on':'')+'" data-act="send-mode" data-mode="address">Address</button></div></div>' +
+        (state.sendMode==='address'
+          ? '<input class="input" data-addr-input value="'+esc(state.sendAddr)+'" placeholder="Paste a 0x address…" aria-label="Recipient address">'
+          : '<div class="fixed-recipient"><span class="avatar peer">AR</span><div><b>Alice Rivera</b><span class="mono">0xb7d2…9f41</span></div><span class="chip">Pacto ID</span></div>') +
+      '</div>' +
+      '<div class="field"><div class="field-top"><span class="field-label">Amount</span><div class="seg xs"><button class="'+(state.sendUnit==='$'?'on':'')+'" data-act="send-unit" data-unit="$">$</button><button class="'+(state.sendUnit==='eth'?'on':'')+'" data-act="send-unit" data-unit="eth">ETH</button></div></div><div class="amount-shell"><span class="amount-prefix">'+(state.sendUnit==='$'?'$':'Ξ')+'</span><input class="amount-input" data-send-amount inputmode="decimal" value="'+esc(state.sendAmount)+'" aria-label="Amount"><span class="chip">'+(state.sendUnit==='$'?'USD':'ETH')+'</span></div><div class="amount-under"><span>'+(c.isTest?'Test ETH — no fiat value':(state.sendUnit==='$'?'≈ '+c.amountEth:c.amountUsd))+'</span><span class="fee">Fee <b>'+(c.isTest?'test gas · sponsored':'sponsored')+'</b></span></div></div>' +
+      '<div class="field"><span class="field-label">Network</span><div class="seg"><button class="'+(state.sendNet==='arbitrum'?'on':'')+'" data-act="send-net" data-net="arbitrum"><span class="dot live"></span>Arbitrum · live</button><button class="'+(state.sendNet==='sepolia'?'on':'')+'" data-act="send-net" data-net="sepolia"><span class="dot test"></span>Sepolia · test</button></div></div>' +
+      '<div class="fixed-recipient"><span class="acct-av">E</span><div><b>Everyday</b><span class="mono">0x69ae…da01 · $14.20</span></div><span class="badge soft" style="margin-left:auto">From</span></div>' +
+      '<div class="gas-line">'+icon('fuel')+'<b>Gas is sponsored</b><span class="muted">No ETH needed for this send</span></div>' +
+    '</div>';
+    foot = '<div class="modal-foot"><button class="btn ghost left" data-act="close">Cancel</button><button class="btn primary" data-act="send-review" '+((parseFloat(state.sendAmount)||0)<=0?'disabled':'')+'>Review send</button></div>';
+  }
+  return '<div class="overlay"><div class="scrim" data-act="close"></div><div class="modal">'+head+body+foot+'</div></div>';
+}
+
+function receiveModalHTML(){
+  const isTest = state.receiveNet==='sepolia';
+  const net = isTest?'Sepolia':'Arbitrum';
+  const addr = '0x69ae4f2c9b7d1a35e8c04b6f92d7a11c3e5bda01';
+  return '<div class="overlay"><div class="scrim" data-act="close"></div><div class="modal">' +
+    '<div class="modal-head"><div><div class="modal-eyebrow">Receive · '+net+'</div><div class="modal-title">Receive '+state.receiveAsset+'</div></div><button class="icon-btn" data-act="close" aria-label="Close">'+icon('x')+'</button></div>' +
+    '<div class="modal-body">' +
+      (isTest?'<div class="banner warn">'+icon('flask')+'<span><b>Test network.</b> Sepolia test funds only — no real value.</span></div>':'') +
+      '<div class="field"><span class="field-label">Network</span><div class="seg"><button class="'+(state.receiveNet==='arbitrum'?'on':'')+'" data-act="receive-net" data-net="arbitrum">Arbitrum</button><button class="'+(state.receiveNet==='sepolia'?'on':'')+'" data-act="receive-net" data-net="sepolia">Sepolia</button></div></div>' +
+      '<div class="field"><span class="field-label">Asset</span><div class="seg"><button class="'+(state.receiveAsset==='ETH'?'on':'')+'" data-act="receive-asset" data-asset="ETH">ETH</button><button class="'+(state.receiveAsset==='USDC'?'on':'')+'" data-act="receive-asset" data-asset="USDC">USDC</button></div></div>' +
+      '<div class="qr-wrap"><div class="qr">'+qrSvg(addr+state.receiveNet+state.receiveAsset)+'</div><div class="qr-cap"><span class="dot '+(isTest?'test':'live')+'"></span>'+net+' · '+state.receiveAsset+'</div></div>' +
+      '<div class="addr-block"><div class="addr-label"><span>Your address</span><span class="verify">'+icon('check')+'Verified</span></div><div class="addr-full mono">'+addr+'</div><div class="row-gap"><button class="btn sm" data-act="copy" data-copy="'+addr+'">'+icon('copy')+'Copy</button><button class="btn sm ghost" data-act="toast" data-msg="Share sheet (demo)">'+icon('share')+'Share</button></div></div>' +
+      '<p class="qr-note">Only send '+state.receiveAsset+' on '+net+' to this address. Sending from another network can lose funds.</p>' +
+    '</div>' +
+    '<div class="modal-foot"><button class="btn primary" data-act="close">Done</button></div>' +
+  '</div></div>';
+}
+
+function qrModalHTML(){
+  const npub = 'npub1zjx8…s5t';
+  return '<div class="overlay"><div class="scrim" data-act="close"></div><div class="modal sm"><div class="modal-head"><div><div class="modal-eyebrow">Your identity</div><div class="modal-title">Pacto ID</div></div><button class="icon-btn" data-act="close" aria-label="Close">'+icon('x')+'</button></div><div class="modal-body"><div class="qr-wrap"><div class="qr">'+qrSvg(npub)+'</div><div class="qr-cap"><span class="dot live"></span>npub · your Pacto ID</div></div><div class="addr-block"><div class="addr-label"><span>Pacto ID</span><span class="verify">'+icon('check')+'Verified</span></div><div class="addr-full mono">'+npub+'</div><div class="row-gap"><button class="btn sm" data-act="copy" data-copy="'+npub+'">'+icon('copy')+'Copy</button><button class="btn sm ghost" data-act="toast" data-msg="Share sheet (demo)">'+icon('share')+'Share</button></div></div><p class="qr-note">Anyone with this ID can message you. It cannot move funds or see balances.</p></div><div class="modal-foot"><button class="btn primary" data-act="close">Done</button></div></div></div>';
+}
+
+function exportMeta(kind, one){
+  if(kind==='phrase') return {title:'Recovery phrase', label:'recovery phrase', icon:'key', cls:'', text:'Restores your Pacto identity and every account you create. It is the master secret for everything.'};
+  if(kind==='all') return {title:'Everything at once', label:'full backup', icon:'layers', cls:'danger', text:'Your recovery phrase plus the key for every account. Only use this to migrate the whole wallet.'};
+  if(one==='nostr') return {title:'Nostr identity key', label:'identity key', icon:'key', cls:'warn', text:'Proves your messaging identity. It can sign posts and DMs, but it cannot move funds.'};
+  return {title:'Account key', label:'account key', icon:'key', cls:'warn', text:'Controls one account only. It cannot touch your other accounts or your identity.'};
+}
+
+function maskedSecret(){
+  if(state.exportKind==='phrase') return '•••••• •••••• •••••• •••••• •••••• ••••••';
+  if(state.exportKind==='all') return 'Phrase: •••••• •••••• •••••• … · Keys: 0x•••• …';
+  if(state.exportOne==='nostr') return 'npub1••••••••••••••••••••';
+  return '0x••••••••••••••••••••';
+}
+
+function exportModalHTML(){
+  const meta = exportMeta(state.exportKind, state.exportOne);
+  const head = '<div class="modal-head"><div><div class="modal-eyebrow">Security &amp; Backup</div><div class="modal-title">'+(state.exportStep==='reveal'?'Your secret is visible':state.exportStep==='pin'?'Confirm your PIN':'Export '+meta.label)+'</div></div><button class="icon-btn" data-act="close" aria-label="Close">'+icon('x')+'</button></div>';
+  let body = '', foot = '';
+  if(state.exportStep==='pin'){
+    const pins = [0,1,2,3,4,5].map(i=>'<input class="pin-digit" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" data-pin-digit data-idx="'+i+'" value="'+(state.pin[i]||'')+'" aria-label="PIN digit '+(i+1)+'">').join('');
+    body = '<div class="modal-body"><div class="export-scope"><span class="export-icon">'+icon('lock')+'</span><div><h3>Confirm it is you</h3><p>Enter your 6-digit Pacto PIN to reveal your '+meta.label+'.</p></div></div><div class="field"><span class="field-label">6-digit PIN</span><div class="pin-boxes">'+pins+'</div><p class="hint" style="margin-top:6px">This demo accepts any 6 digits. No PIN is stored.</p></div><div class="scope">'+icon('shield')+'Only the scope you chose is shown, and it hides automatically.</div></div>';
+    foot = '<div class="modal-foot"><button class="btn ghost left" data-act="export-back">Back</button><button class="btn primary" data-act="export-reveal" disabled>Reveal secret</button></div>';
+  } else if(state.exportStep==='reveal'){
+    body = '<div class="modal-body"><div class="reveal-head"><span class="field-label">'+meta.title+'</span><span class="countdown" data-countdown>Hides in 30s</span></div><div class="secret-box">'+icon('lock')+'<span class="mono">'+maskedSecret()+'</span></div><div class="banner info">'+icon('info')+'<span><b>Demo placeholder.</b> No real recovery phrase or key is stored in this prototype.</span></div><div class="row-gap"><button class="btn sm" data-act="copy" data-copy="demo placeholder">'+icon('copy')+'Copy</button><button class="btn sm ghost" data-act="export-hide">Hide now</button></div></div>';
+    foot = '<div class="modal-foot"><button class="btn ghost left" data-act="export-hide">Hide</button><button class="btn primary" data-act="close">Done</button></div>';
+  } else {
+    body = '<div class="modal-body">' + (state.exportKind==='all'?'<div class="banner warn">'+icon('alert')+'<span><b>Highest risk.</b> Anyone with this export can take every account and impersonate your identity.</span></div>':'') +
+      '<div class="export-scope"><span class="export-icon '+meta.cls+'">'+icon(meta.icon)+'</span><div><h3>'+meta.title+'</h3><p>'+meta.text+'</p></div></div>' +
+      '<div class="scope">'+icon('shield')+'Pacto asks for your 6-digit PIN next, then hides the secret after 30 seconds.</div></div>';
+    foot = '<div class="modal-foot"><button class="btn ghost left" data-act="close">Cancel</button><button class="btn primary" data-act="export-continue">Continue</button></div>';
+  }
+  return '<div class="overlay"><div class="scrim" data-act="close"></div><div class="modal">'+head+body+foot+'</div></div>';
+}
+
+function newSquadHTML(){
+  return '<div class="overlay"><div class="scrim" data-act="close-new-squad"></div><div class="modal sm"><div class="modal-head"><div><div class="modal-eyebrow">Squads</div><div class="modal-title">New or join squad</div></div><button class="icon-btn" data-act="close-new-squad" aria-label="Close">'+icon('x')+'</button></div><div class="modal-body"><button class="choice" data-act="squad-done" data-msg="New squad flow (demo)">'+icon('plus')+'<span><b>New squad</b><span>Start a crew, invite your people, set up governance.</span></span></button><button class="choice" data-act="squad-done" data-msg="Join with invite (demo)">'+icon('link')+'<span><b>Join with an invite</b><span>Paste an invite from a squad you have been asked to join.</span></span></button><div class="hint">This prototype focuses on Pacto Core. The flow is shown for shape only.</div></div><div class="modal-foot"><button class="btn ghost" data-act="close-new-squad">Cancel</button></div></div></div>';
+}
+
+function lockHTML(){
+  return '<div class="overlay lock"><div class="lock-card"><div class="lock-mark">Pacto</div><div class="page-title">Pacto is locked</div><p class="hint">Your session is protected. Unlock to return to the app.</p><div class="lock-dots">••••••</div><button class="btn primary" data-act="unlock">Unlock with PIN</button><button class="btn ghost" data-act="unlock">Use Touch ID</button></div></div>';
+}
+
+function overlaysHTML(){
+  let h = '';
+  if(state.palette) h += paletteHTML();
+  if(state.modal==='send') h += sendModalHTML();
+  if(state.modal==='receive') h += receiveModalHTML();
+  if(state.modal==='export') h += exportModalHTML();
+  if(state.modal==='qr') h += qrModalHTML();
+  if(state.newSquad) h += newSquadHTML();
+  if(state.locked) h += lockHTML();
+  h += '<div class="toast" id="toast"></div>';
+  return h;
+}
+
+function qrSvg(seed){
+  const N = 25;
+  let h = 2166136261 >>> 0;
+  for(let i=0;i<seed.length;i++){ h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  const rnd = ()=>{ h ^= h<<13; h >>>= 0; h ^= h>>17; h ^= h<<5; h >>>= 0; return h/4294967296; };
+  const finder = (x,y)=> '<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="var(--p-art-ink)"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="var(--p-art-paper)"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="var(--p-art-ink)"/>';
+  const isFinder = (x,y)=> (x<7&&y<7)||(x>=N-7&&y<7)||(x<7&&y>=N-7);
+  let cells = '';
+  for(let y=0;y<N;y++){
+    for(let x=0;x<N;x++){
+      if(isFinder(x,y)) continue;
+      if(rnd()>0.52) cells += '<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
+    }
+  }
+  return '<svg viewBox="0 0 '+N+' '+N+'" shape-rendering="crispEdges" role="img" aria-label="Placeholder QR pattern"><rect width="'+N+'" height="'+N+'" fill="var(--p-art-paper)"/><g fill="var(--p-art-ink)">'+cells+'</g>'+finder(0,0)+finder(N-7,0)+finder(0,N-7)+'</svg>';
+}
+
+function render(){
+  app.dataset.theme = state.theme;
+  app.style.colorScheme = state.theme==='fog' ? 'light' : 'dark';
+  app.innerHTML = railHTML() + '<div class="app-main">' + topbarHTML() + '<div class="app-body">' + contextHTML() + mainHTML() + '</div></div>' + overlaysHTML();
+  renderChrome();
+  const ms = document.getElementById('msgScroll');
+  if(ms) ms.scrollTop = ms.scrollHeight;
+}
+
+function renderChrome(){
+  document.querySelectorAll('.studio-nav .nav-item').forEach(b=>b.classList.toggle('is-active', b.getAttribute('data-screen')===state.screen));
+  document.querySelectorAll('.theme-chip').forEach(b=>b.classList.toggle('is-active', b.getAttribute('data-theme')===state.theme));
+}
+
+function go(id){
+  const def = SCREENS[id];
+  if(!def) return;
+  state.screen = id;
+  state.space = def.space;
+  state.catchOpen = id==='catchup';
+  state.menu = false;
+  state.palette = false;
+  state.modal = def.modal || null;
+  state.locked = false;
+  state.newSquad = false;
+  if(id==='squads') state.channel = 'announcements';
+  if(id==='govern') state.governView = 'proposals';
+  if(id==='commons') state.commonsTab = 'latest';
+  if(id==='dm') state.dmMoney = false;
+  if(id==='dmwallet'){ state.dmMoney = true; state.dmThread = 'dexter'; }
+  if(id==='send'){ state.sendStep = 'form'; state.sendMode = 'contact'; }
+  closeExportTimer();
+  render();
+}
+
+function openGovern(view){
+  state.screen = 'govern';
+  state.space = 'squads';
+  state.governView = view;
+  state.catchOpen = false;
+  state.menu = false;
+  state.modal = null;
+  render();
+}
+
+function spaceGo(space){
+  state.menu = false;
+  state.catchOpen = false;
+  state.space = space;
+  if(space==='dm'){ state.screen='dm'; state.dmMoney=false; }
+  if(space==='squads'){ state.screen='squads'; state.channel='announcements'; }
+  if(space==='commons'){ state.screen='commons'; state.commonsTab='latest'; }
+  render();
+}
+
+function setTheme(id){
+  state.theme = id;
+  render();
+}
+
+function cycleTheme(){
+  const i = THEME_ORDER.indexOf(state.theme);
+  setTheme(THEME_ORDER[(i+1)%THEME_ORDER.length]);
+  toast('Theme: '+THEME_NAME[state.theme]);
+}
+
+function closeExportTimer(){
+  if(exportTimer){ clearInterval(exportTimer); exportTimer = null; }
+}
+
+function startExportTimer(){
+  clearExportTimer();
+  revealLeft = 30;
+  const paint = ()=>{ const el = document.querySelector('[data-countdown]'); if(el) el.textContent = 'Hides in '+revealLeft+'s'; };
+  paint();
+  exportTimer = setInterval(()=>{
+    revealLeft -= 1;
+    if(revealLeft <= 0){
+      clearExportTimer();
+      state.exportStep = 'scope';
+      state.modal = 'export';
+      render();
+      toast('Secret hidden after 30 seconds.');
+      return;
+    }
+    paint();
+  }, 1000);
+}
+
+function closeModal(){
+  const was = state.modal;
+  closeExportTimer();
+  state.modal = null;
+  if(was==='send'||was==='receive'){ state.screen='wallet'; state.space='account'; }
+  render();
+}
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+function updateSendDerived(){
+  const c = sendCalc();
+  document.querySelectorAll('[data-send-total]').forEach(el=>el.textContent = c.amountMain);
+}
+
+function updateMoneyDerived(){
+  const eth = (parseFloat(state.moneyAmount)||0)/RATE;
+  const el = document.querySelector('[data-money-eth]');
+  if(el) el.textContent = '≈ '+eth.toFixed(5)+' ETH';
+}
+
+function filterPalette(q){
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('.palette [data-search]').forEach(el=>{
+    el.classList.toggle('is-hidden', !!q && el.getAttribute('data-search').toLowerCase().indexOf(q)===-1);
+  });
+}
+
+function fit(){
+  const stage = document.getElementById('stage');
+  const hold = document.getElementById('frameHold');
+  const scaler = document.getElementById('frameScaler');
+  if(!stage || !hold || !scaler) return;
+  const availW = Math.max(200, stage.clientWidth - 64);
+  const availH = Math.max(200, stage.clientHeight - 64);
+  const s = Math.min(availW/1440, availH/900, 1);
+  scaler.style.transform = 'scale('+s+')';
+  hold.style.width = (1440*s)+'px';
+  hold.style.height = (900*s)+'px';
+  const lbl = document.getElementById('fitLabel');
+  if(lbl) lbl.textContent = Math.round(s*100)+'%';
+}
+
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if(!el){
+    if(state.menu){ state.menu = false; render(); }
+    return;
+  }
+  const act = el.getAttribute('data-act');
+  switch(act){
+    case 'go': go(el.getAttribute('data-screen')); break;
+    case 'space': spaceGo(el.getAttribute('data-space')); break;
+    case 'theme': setTheme(el.getAttribute('data-theme')); break;
+    case 'cycle-theme': cycleTheme(); break;
+    case 'squad': state.squad = el.getAttribute('data-id'); state.screen='squads'; state.space='squads'; state.channel='announcements'; state.menu=false; state.catchOpen=false; render(); break;
+    case 'new-squad': state.newSquad = true; state.menu=false; render(); break;
+    case 'close-new-squad': state.newSquad=false; render(); break;
+    case 'squad-done': { const msg = el.getAttribute('data-msg'); state.newSquad=false; render(); toast(msg); break; }
+    case 'catchup': {
+      state.catchOpen = !state.catchOpen;
+      state.menu = false;
+      if(state.catchOpen && !['squads','govern','catchup'].includes(state.screen)){ state.screen='squads'; state.space='squads'; state.channel='announcements'; }
+      render();
+      break;
+    }
+    case 'close-catch': state.catchOpen=false; if(state.screen==='catchup'){ state.screen='squads'; } render(); break;
+    case 'menu': state.menu = !state.menu; render(); break;
+    case 'lock': state.menu=false; state.locked=true; render(); break;
+    case 'unlock': state.locked=false; render(); toast('Unlocked'); break;
+    case 'palette': state.palette=true; state.menu=false; render(); setTimeout(()=>{ const i=document.querySelector('[data-palette-input]'); if(i) i.focus(); }, 30); break;
+    case 'close-palette': state.palette=false; render(); break;
+    case 'palette-go': {
+      const ch = el.getAttribute('data-channel');
+      if(ch){ state.channel = ch; go('squads'); }
+      else go(el.getAttribute('data-screen'));
+      state.palette=false;
+      break;
+    }
+    case 'govern': openGovern(el.getAttribute('data-view')); break;
+    case 'channel': state.channel = el.getAttribute('data-channel'); state.screen='squads'; state.space='squads'; state.catchOpen=false; state.menu=false; render(); break;
+    case 'thread': state.dmThread = el.getAttribute('data-id'); state.screen='dm'; state.space='dm'; state.dmMoney=false; state.menu=false; state.catchOpen=false; render(); break;
+    case 'toggle-money': {
+      if(state.dmThread!=='dexter'){ state.dmThread='dexter'; }
+      const on = !state.dmMoney;
+      state.dmMoney = on;
+      state.screen = on ? 'dmwallet' : 'dm';
+      state.space = 'dm';
+      state.menu=false;
+      state.catchOpen=false;
+      render();
+      break;
+    }
+    case 'money-mode': state.moneyMode = el.getAttribute('data-mode'); render(); break;
+    case 'money-home': state.moneyMode='home'; render(); break;
+    case 'money-send': {
+      state.lastSent = (parseFloat(state.moneyAmount)||0).toFixed(2);
+      state.moneyMode = 'sent';
+      render();
+      toast('Sent $'+state.lastSent+' to Alice (demo)');
+      break;
+    }
+    case 'money-request': {
+      state.requestAmount = (parseFloat(state.moneyAmount)||0).toFixed(2);
+      state.requestStatus = 'pending';
+      state.moneyMode = 'home';
+      render();
+      toast('Request sent');
+      break;
+    }
+    case 'cancel-request': state.requestStatus='cancelled'; render(); toast('Request cancelled'); break;
+    case 'stop-share': state.shared=false; state.moneyMode='home'; render(); toast('Stopped sharing your address'); break;
+    case 'toggle-testnets': state.testnets = !state.testnets; render(); break;
+    case 'vote': {
+      const prop = el.getAttribute('data-prop');
+      const v = el.getAttribute('data-vote');
+      if(prop==='13') state.vote13 = v; else state.vote14 = v;
+      render();
+      toast('Vote recorded (demo)');
+      break;
+    }
+    case 'poll': state.pollVote = el.getAttribute('data-opt'); render(); break;
+    case 'commons-tab': state.commonsTab = el.getAttribute('data-tab'); render(); break;
+    case 'catch-filter': state.catchFilter = el.getAttribute('data-filter'); render(); break;
+    case 'mark-read': state.catchCount = 0; state.catchRead = true; render(); toast('All caught up'); break;
+    case 'catch-action': {
+      const kind = el.getAttribute('data-kind');
+      const target = el.getAttribute('data-go');
+      toast(kind+' (demo)');
+      if(kind==='Open proposal'||kind==='Mint hat'){ state.catchOpen=false; openGovern('proposals'); }
+      else if(kind==='Open thread'){ state.catchOpen=false; go('squads'); }
+      else if(kind==='Open Commons'){ state.catchOpen=false; go('commons'); }
+      else if(kind==='Accept invite'){ state.catchOpen=false; go('squads'); }
+      else if(kind==='Share address'){ state.catchOpen=false; go('wallet'); }
+      else { render(); }
+      break;
+    }
+    case 'catch-full': state.catchOpen=false; openGovern('overview'); break;
+    case 'toggle-partners': state.partnersOpen = !state.partnersOpen; render(); break;
+    case 'squad-mode': SQUADS[state.squad].mode = el.getAttribute('data-mode'); render(); toast('Squad mode: '+cap(el.getAttribute('data-mode'))); break;
+    case 'copy': {
+      const val = el.getAttribute('data-copy') || '';
+      try { if(navigator.clipboard) navigator.clipboard.writeText(val); } catch(err) {}
+      toast('Copied (demo)');
+      break;
+    }
+    case 'qr-profile': state.modal='qr'; render(); break;
+    case 'send-mode': state.sendMode = el.getAttribute('data-mode'); render(); break;
+    case 'send-unit': {
+      const unit = el.getAttribute('data-unit');
+      const n = parseFloat(state.sendAmount)||0;
+      if(unit==='eth' && state.sendUnit==='$') state.sendAmount = (n/RATE).toFixed(5);
+      if(unit==='$' && state.sendUnit==='eth') state.sendAmount = (n*RATE).toFixed(2);
+      state.sendUnit = unit;
+      render();
+      break;
+    }
+    case 'send-net': state.sendNet = el.getAttribute('data-net'); render(); break;
+    case 'send-review': state.sendStep='review'; render(); break;
+    case 'send-back': state.sendStep='form'; render(); break;
+    case 'send-confirm': state.sendStep='success'; render(); break;
+    case 'send-again': state.sendStep='form'; state.sendAmount = '5.00'; state.sendUnit='$'; render(); break;
+    case 'receive-net': state.receiveNet = el.getAttribute('data-net'); render(); break;
+    case 'receive-asset': state.receiveAsset = el.getAttribute('data-asset'); render(); break;
+    case 'export': {
+      const sel = document.querySelector('[data-one-key]');
+      if(sel) state.exportOne = sel.value;
+      state.exportKind = el.getAttribute('data-kind');
+      state.exportStep = 'scope';
+      state.modal = 'export';
+      state.pin = ['','','','','',''];
+      closeExportTimer();
+      render();
+      break;
+    }
+    case 'export-continue': state.exportStep='pin'; render(); setTimeout(()=>{ const p=document.querySelector('[data-pin-digit]'); if(p) p.focus(); },30); break;
+    case 'export-reveal': state.exportStep='reveal'; render(); startExportTimer(); break;
+    case 'export-back': state.exportStep='scope'; closeExportTimer(); render(); break;
+    case 'export-hide': state.exportStep='scope'; closeExportTimer(); render(); break;
+    case 'close': closeModal(); break;
+    case 'scrollto': {
+      const t = document.getElementById(el.getAttribute('data-target'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+      break;
+    }
+    case 'toast': toast(el.getAttribute('data-msg')); break;
+    default: break;
+  }
+});
+
+document.addEventListener('input', function(e){
+  const t = e.target;
+  if(t.matches('[data-pin-digit]')){
+    const i = parseInt(t.getAttribute('data-idx'),10);
+    state.pin[i] = t.value.replace(/[^0-9]/g,'').slice(-1);
+    t.value = state.pin[i];
+    if(t.value && i<5){ const n = document.querySelector('[data-pin-digit][data-idx="'+(i+1)+'"]'); if(n) n.focus(); }
+    const done = state.pin.every(p=>p);
+    const btn = document.querySelector('[data-act="export-reveal"]');
+    if(btn) btn.disabled = !done;
+  }
+  if(t.matches('[data-send-amount]')){ state.sendAmount = t.value; updateSendDerived(); }
+  if(t.matches('[data-money-amount]')){ state.moneyAmount = t.value; updateMoneyDerived(); }
+  if(t.matches('[data-addr-input]')){ state.sendAddr = t.value; }
+  if(t.matches('[data-palette-input]')){ filterPalette(t.value); }
+});
+
+document.addEventListener('submit', function(e){
+  if(e.target.matches('[data-composer]')){
+    e.preventDefault();
+    const inp = e.target.querySelector('input');
+    const v = inp.value.trim();
+    if(v){
+      const t = THREADS[state.dmThread];
+      t.msgs.push({me:true, text:v, time:new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})});
+      render();
+    }
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  const mod = e.metaKey || e.ctrlKey;
+  if(mod && e.key.toLowerCase()==='k'){ e.preventDefault(); state.palette=true; state.menu=false; render(); setTimeout(()=>{ const i=document.querySelector('[data-palette-input]'); if(i) i.focus(); },30); return; }
+  if(mod && e.key==='1'){ e.preventDefault(); spaceGo('dm'); return; }
+  if(mod && e.key==='2'){ e.preventDefault(); spaceGo('squads'); return; }
+  if(mod && e.key==='3'){ e.preventDefault(); spaceGo('commons'); return; }
+  if(mod && e.key.toLowerCase()==='l'){ e.preventDefault(); state.locked=true; render(); return; }
+  if(e.key==='Escape'){
+    if(state.palette){ state.palette=false; render(); return; }
+    if(state.menu){ state.menu=false; render(); return; }
+    if(state.catchOpen){ state.catchOpen=false; if(state.screen==='catchup') state.screen='squads'; render(); return; }
+    if(state.modal || state.newSquad){ closeModal(); state.newSquad=false; render(); return; }
+    if(state.locked){ state.locked=false; render(); return; }
+  }
+});
+
+window.addEventListener('resize', fit);
+try { new ResizeObserver(fit).observe(document.getElementById('stage')); } catch(err) {}
+render();
+fit();
+</script>
+</body>
+</html>
