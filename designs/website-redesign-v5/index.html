@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0E10">
+  <title>Pacto | Your community. Your rules. Your data.</title>
+  <meta name="description" content="Pacto is private messaging plus real governance: encrypted chats, on-chain proposals, and shared treasury. Your community, your rules, your data.">
+  <link rel="icon" href="assets/img/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..800,0..100,0..1&family=Instrument+Serif:ital@0;1&family=League+Gothic&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.classList.add('js');
+    (function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('pacto-lang');if(l==='es'){document.documentElement.lang='es';}}catch(e){}})();
+    (function(){var r=document.documentElement;try{var m=localStorage.getItem('pacto-mode');if(m!=='dark'&&m!=='light'){m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}r.setAttribute('data-mode',m);var f=localStorage.getItem('pacto-font');r.setAttribute('data-font',['league','bricolage','fraunces','instrument','manrope'].indexOf(f)>-1?f:'bricolage');}catch(e){r.setAttribute('data-mode','light');r.setAttribute('data-font','bricolage');}})();
+    window.PACTO_TITLES={"en": "Pacto | Your community. Your rules. Your data.", "es": "Pacto | Tu comunidad. Tus reglas. Tus datos.", "den": "Pacto is private messaging plus real governance: encrypted chats, on-chain proposals, and shared treasury. Your community, your rules, your data.", "des": "Pacto es mensajer\u00eda privada con gobernanza real: chats cifrados, propuestas en la cadena de bloques y tesoro compartido. Tu comunidad, tus reglas, tus datos."};
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main"><span class="l-en">Skip to content</span><span class="l-es" lang="es">Saltar al contenido</span></a>
+
+  <header class="site-header" data-theme="night">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Pacto home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/img/logo-mark.jpg" alt=""></span>
+        <span class="brand-name">PACTO</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#problem"><span class="l-en">Problem</span><span class="l-es" lang="es">Problema</span></a></li>
+          <li><a href="#what"><span class="l-en">What is Pacto</span><span class="l-es" lang="es">Qué es Pacto</span></a></li>
+          <li><a href="#features"><span class="l-en">Features</span><span class="l-es" lang="es">Funciones</span></a></li>
+          <li><a href="#values"><span class="l-en">Values</span><span class="l-es" lang="es">Valores</span></a></li>
+          <li><a href="how-it-works.html"><span class="l-en">How it works</span><span class="l-es" lang="es">Cómo funciona</span></a></li>
+          <li class=nav-mobile-only><a href="#download"><span class="l-en">Download</span><span class="l-es" lang="es">Descargar</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="lang-switch" type="button" data-lang-toggle aria-label="Cambiar a español / Switch to English"><span class="ls-en">EN</span><span class="ls-es">ES</span></button>
+        <a class="btn btn--primary header-cta" href="#download"><span class="l-en">Get Pacto</span><span class="l-es" lang="es">Descargar Pacto</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="l-en">Menu</span><span class="l-es" lang="es">Menú</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="l-en">Private messaging + governance</span><span class="l-es" lang="es">Mensajería privada + gobernanza</span></p>
+          <h1 class="display" id="hero-title">Ningún dueño, <span>solo nosotros.</span></h1>
+          <p class="hero-translation l-en" lang="en">No owners, just us.</p>
+          <p class="hero-tagline"><span class="l-en">Your community. Your rules. <em>Your data.</em></span><span class="l-es" lang="es">Tu comunidad. Tus reglas. <em>Tus datos.</em></span></p>
+          <p class="l-en hero-sub">Pacto is private messaging plus real governance: built so nobody can read your messages, freeze your funds, or shut down your group.</p><p class="l-es hero-sub" lang="es">Pacto es mensajería privada con gobernanza real: pensado para que nadie lea tus mensajes, congele tus fondos ni cierre tu grupo.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#download"><span class="l-en">Get Pacto</span><span class="l-es" lang="es">Descargar Pacto</span></a>
+            <a class="btn btn--ghost" href="how-it-works.html"><span class="l-en">How it Works</span><span class="l-es" lang="es">Cómo funciona</span></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="app-mock-figure">
+            <div class="app-mock na" data-theme="slate" role="img" aria-label="Illustrative mock of the Pacto desktop app in the Slate theme: the Huerta Común squad's governance channel in Wargame mode, with an open proposal to hold the neighborhood assembly every first Thursday and members discussing it.">
+              <div class="na-top">
+                <span class="na-topicons"><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="na-ic is-active"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 5.2a3 3 0 0 1 0 5.6M18 14c1.6.6 2.7 2.4 3 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.3 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.3-3.6-8.5s1-6.1 3.6-8.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span>
+                <span class="na-crumbs">Huerta Común <i>›</i> <b>Governance</b> <span class="na-pill">Wargame</span></span>
+                <span class="na-search"><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Ctrl+K</span>
+                <span class="na-topright"><span class="na-bell"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b>3</b></span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.8 18c1.2-2 3-3 5.2-3s4 1 5.2 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></span>
+              </div>
+              <div class="na-body">
+                <aside class="na-rail"><span class="na-rail-label">Pacto</span><span class="na-sq is-active">H<i></i></span><span class="na-sq na-sq--b">A</span><span class="na-sq na-sq--c">T</span><span class="na-rail-spacer"></span><span class="na-ic na-ic--rail" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></aside>
+                <aside class="na-side">
+                  <p class="na-squad"><span class="na-sq na-sq--sm">H</span>Huerta Común</p>
+                  <ul class="na-chan">
+                    <li># announcements <b>2</b></li>
+                    <li class="is-active"># governance</li>
+                    <li># general</li>
+                    <li># seeds</li>
+                  </ul>
+                  <p class="na-dash">+ Create channel</p>
+                  <p class="na-label">Partner squads</p>
+                  <p class="na-dash">+ Pair with squad…</p>
+                </aside>
+                <div class="na-main">
+                  <div class="na-head"><span class="na-title"># governance</span><span class="na-seg"><span>Live</span><span class="is-active">Wargame</span></span></div>
+                  <div class="na-meta"><p>Active · Sepolia · Round 3</p><p>Delay: 5 minutes · Mode: Wargame</p>
+                    <span class="na-tabs"><span>Status</span><span class="is-active">Governance</span><span>Treasury</span><span>Crew</span></span></div>
+                  <div class="na-content">
+                    <div class="na-card">
+                      <p class="na-card-tag">Proposal #14 · open</p>
+                      <p class="na-card-title">Hold the neighborhood assembly every first Thursday</p>
+                      <div class="na-bar" aria-hidden="true"><span class="na-bar-for"></span><span class="na-bar-against"></span></div>
+                      <p class="na-votes"><span><b>14</b> for</span><span><b>3</b> against</span><span class="na-left">4m left</span></p>
+                      <div class="na-actions"><span class="na-btn">Vote against</span><span class="na-btn na-btn--primary">Vote for</span></div>
+                    </div>
+                    <div class="na-msg"><span class="na-av na-av--a">L</span><div><p class="na-meta-line"><strong>Lucía</strong><span>09:12</span></p><p>Thursdays work better for the night shift crew.</p></div></div>
+                    <div class="na-msg"><span class="na-av na-av--b">M</span><div><p class="na-meta-line"><strong>Mateo</strong><span>09:15</span></p><p>Voted for. I'll bring the sign-up sheet ✍️</p></div></div>
+                  </div>
+                  <div class="na-composer"><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m20 11-8 8a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.7 1.7 0 0 1-2.4-2.4L14.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="na-ph">Message #governance</span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+                  <p class="na-foot"><span>Enter to send</span><span>End-to-end encrypted</span></p>
+                </div>
+              </div>
+            </div>
+            <figcaption><span>Illustrative mock · Slate theme</span><span>Modeled on the rebranded app (dev build)</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Ningún dueño</span><span>No owners</span><span>Solo nosotros</span><span>Just us</span>
+        <span>Ningún dueño</span><span>No owners</span><span>Solo nosotros</span><span>Just us</span>
+      </div>
+    </div>
+
+    <div id="about">
+    <section class="section" id="problem" data-theme="night" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="problem-grid">
+          <div class="reveal">
+            <p class="eyebrow"><span class="l-en">Problem</span><span class="l-es" lang="es">Problema</span></p>
+            <h2 class="display section-title problem-title" id="problem-title"><span class="l-en">Don't give your data away</span><span class="l-es" lang="es">No regales tus datos</span></h2>
+            <p class="l-en section-copy">Most community tools trade convenience for control. Your chats, member lists, and group decisions live on someone else's servers — readable, sellable, and one policy change away from disappearing. That is the wrong bargain for groups that need to organize privately.</p><p class="l-es section-copy" lang="es">La mayoría de herramientas para comunidades cambian comodidad por control. Tus chats, listas de integrantes y decisiones del grupo viven en servidores de otra persona, legibles, vendibles y a un cambio de política de desaparecer. Ese trato no sirve para grupos que necesitan organizarse en privado.</p>
+            <p class="l-en section-copy"><strong>Pacto starts from a different assumption:</strong> the group is the institution, not a tenant.</p><p class="l-es section-copy" lang="es"><strong>Pacto parte de otra idea:</strong> el grupo es la institución, no un inquilino.</p>
+          </div>
+          <div class="risk-board reveal" aria-label="Where community data usually lives">
+            <div class="risk-board-head"><span><span class="l-en">Your group</span><span class="l-es" lang="es">Tu grupo</span></span><span><span class="l-en">Their platform</span><span class="l-es" lang="es">Su plataforma</span></span></div>
+            <ul class="risk-list">
+              <li><strong><span class="l-en">Chats</span><span class="l-es" lang="es">Chats</span></strong><span><span class="l-en">Readable</span><span class="l-es" lang="es">Legibles</span></span></li>
+              <li><strong><span class="l-en">Member lists</span><span class="l-es" lang="es">Listas de integrantes</span></strong><span><span class="l-en">Sellable</span><span class="l-es" lang="es">Vendibles</span></span></li>
+              <li><strong><span class="l-en">Group decisions</span><span class="l-es" lang="es">Decisiones del grupo</span></strong><span><span class="l-en">Revocable</span><span class="l-es" lang="es">Revocables</span></span></li>
+            </ul>
+            <p class="risk-stamp"><span class="l-en">One policy change from gone.</span><span class="l-es" lang="es">A un cambio de política de desaparecer.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-title">
+      <div class="container">
+        <div class="what-grid">
+          <div class="reveal">
+            <p class="eyebrow"><span class="l-en">What is Pacto</span><span class="l-es" lang="es">Qué es Pacto</span></p>
+            <h2 class="display section-title" id="what-title"><span class="l-en">A communication tool for your community</span><span class="l-es" lang="es">Una herramienta de comunicación para tu comunidad</span></h2>
+            <p class="l-en section-copy">Pacto is infrastructure for communities that want encrypted messaging, on-chain voting, and a shared treasury — without middlemen holding the keys. You run the group; the protocol carries the messages and records the decisions.</p><p class="l-es section-copy" lang="es">Pacto es infraestructura para comunidades que quieren mensajería cifrada, votaciones en la cadena de bloques y un tesoro compartido, sin intermediarios que tengan las llaves. Tú diriges el grupo; el protocolo lleva los mensajes y registra las decisiones.</p>
+          </div>
+          <figure class="app-mock-figure reveal">
+            <div class="app-mock na hm" data-theme="nightwatch" role="img" aria-label="Illustrative Night Watch mock of the Governance tab in Pacto: a Hats tree with the Top hat worn by the Treasury Safe, and Treasury Authority, Quartermaster and Mutiny roles above the Crew and the Captain.">
+              <div class="na-head"><span class="na-title"># squad-wargame</span><span class="na-seg"><span>Live</span><span class="is-active">Wargame</span></span></div>
+              <div class="na-meta"><p>Active · Sepolia · Round 3 · Delay: 5 minutes</p>
+                <span class="na-tabs"><span>Status</span><span class="is-active">Governance</span><span>Treasury</span><span>Crew</span></span></div>
+              <div class="hm-tree">
+                <div class="hm-row hm-row--1"><div class="hm-hat "><p class="hm-id">3661</p><p class="hm-name">Top hat</p><p class="hm-wear"><u>Treasury Safe</u><span>1 of 1</span></p></div></div>
+                <div class="hm-row hm-row--3">
+                  <div class="hm-hat "><p class="hm-id">3661.3</p><p class="hm-name">Treasury Authority</p><p class="hm-wear"><u>Treasury Authority</u><span>1 of 1</span></p><div class=hm-btns><span class="hm-btn">Submit proposal</span><span class="hm-btn">Vote mode</span></div></div>
+                  <div class="hm-hat "><p class="hm-id">3661.2</p><p class="hm-name">Quartermaster</p><p class="hm-wear"><u>Quartermaster</u><span>1 of 1</span></p><div class=hm-btns><span class="hm-btn">Propose offboard</span></div></div>
+                  <div class="hm-hat "><p class="hm-id">3661.1</p><p class="hm-name">Mutiny</p><p class="hm-wear"><u>Mutiny module</u><span>1 of 1</span></p><div class=hm-btns><span class="hm-btn">Start mutiny</span></div></div>
+                </div>
+                <div class="hm-row hm-row--3">
+                  <span></span>
+                  <div class="hm-hat is-you"><p class="hm-id">3661.2.1</p><p class="hm-name">Crew</p><p class="hm-wear"><u>Crew</u><span>24</span></p></div>
+                  <div class="hm-hat "><p class="hm-id">3661.1.1</p><p class="hm-name">Captain</p><p class="hm-wear"><u>Lucía</u><span>1 of 1</span></p></div>
+                </div>
+              </div>
+            </div>
+            <figcaption><span>Illustrative mock · Night Watch theme</span><span>Governance tab, Hats tree</span></figcaption>
+          </figure>
+        </div>
+        <div class="anatomy-grid">
+          <article class="anatomy-cell anatomy-cell--wide anatomy-cell--crimson reveal">
+            <p class="mono">Chat</p>
+            <div><h3><span class="l-en">Talk without a middleman.</span><span class="l-es" lang="es">Habla sin intermediarios.</span></h3>
+            <p class="l-en">Encrypted by default. Your words stay between the people in the room.</p><p class="l-es" lang="es">Cifrado por defecto. Lo que dices se queda entre quienes están en la sala.</p></div>
+          </article>
+          <article class="anatomy-cell anatomy-cell--narrow anatomy-cell--blue anatomy-cell--tint reveal">
+            <p class="mono"><span class="l-en">Proposals</span><span class="l-es" lang="es">Propuestas</span></p>
+            <div><h3><span class="l-en">Put the question to the group.</span><span class="l-es" lang="es">Lleva la pregunta al grupo.</span></h3>
+            <p class="l-en">No buried threads, no admin deciding for everyone.</p><p class="l-es" lang="es">Sin hilos enterrados, sin un admin que decida por todos.</p></div>
+          </article>
+          <article class="anatomy-cell anatomy-cell--narrow anatomy-cell--green reveal">
+            <p class="mono"><span class="l-en">Vote</span><span class="l-es" lang="es">Voto</span></p>
+            <div><h3><span class="l-en">Make the decision visible.</span><span class="l-es" lang="es">Haz visible la decisión.</span></h3>
+            <p class="l-en">Every big call is recorded on chain and owned by the group.</p><p class="l-es" lang="es">Cada decisión grande queda en cadena y es del grupo.</p></div>
+          </article>
+          <article class="anatomy-cell anatomy-cell--wide anatomy-cell--tint reveal">
+            <p class="mono"><span class="l-en">Treasury</span><span class="l-es" lang="es">Tesoro</span></p>
+            <div><h3><span class="l-en">Hold the money together.</span><span class="l-es" lang="es">Manejen la plata juntos.</span></h3>
+            <p class="l-en">Collect, spend, and audit together, with the books open.</p><p class="l-es" lang="es">Recojan, gasten y auditen juntos, con las cuentas abiertas.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section class="section" id="how" data-theme="slate" aria-labelledby="how-title">
+      <div class="container">
+        <div class="how-grid">
+          <div class="how-intro reveal">
+            <h2 class="display section-title" id="how-title"><span class="l-en">Three moves. Then you're organizing.</span><span class="l-es" lang="es">Tres pasos y ya están organizados.</span></h2>
+            <p class="l-en section-copy">Start small. Keep your own shape.</p><p class="l-es section-copy" lang="es">Empiecen en pequeño. Mantengan su propia forma.</p>
+            <a class="steps-link" href="how-it-works.html"><span class="l-en">Read How it Works →</span><span class="l-es" lang="es">Lee Cómo funciona →</span></a>
+          </div>
+          <ol class="steps">
+            <li class="reveal"><h3><span class="l-en">Start a squad.</span><span class="l-es" lang="es">Crea un escuad.</span></h3><p class="l-en">Name it, set the rules, invite the first people.</p><p class="l-es" lang="es">Ponle nombre, define las reglas e invita a las primeras personas.</p></li>
+            <li class="reveal"><h3><span class="l-en">Talk and decide.</span><span class="l-es" lang="es">Conversen y decidan.</span></h3><p class="l-en">Chat privately, write proposals, vote when it matters.</p><p class="l-es" lang="es">Chateen en privado, escriban propuestas y voten cuando importa.</p></li>
+            <li class="reveal"><h3><span class="l-en">Keep shared funds in view.</span><span class="l-es" lang="es">Mantengan los fondos a la vista.</span></h3><p class="l-en">Every treasury move stays visible to the group.</p><p class="l-es" lang="es">Cada movimiento del tesoro queda a la vista del grupo.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-lead reveal">
+          <p class="eyebrow"><span class="l-en">Features</span><span class="l-es" lang="es">Funciones</span></p>
+          <h2 class="display section-title" id="features-title"><span class="l-en">Use Pacto for what really matters to you</span><span class="l-es" lang="es">Usa Pacto para lo que de verdad te importa</span></h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <span class="feature-swatch" aria-hidden="true"></span>
+            <h3><span class="l-en">End-to-end encrypted chat</span><span class="l-es" lang="es">Chat cifrado de extremo a extremo</span></h3>
+            <p class="l-en">Direct messages and group channels stay private between participants, with encryption that is the default — not an optional mode.</p><p class="l-es" lang="es">Los mensajes directos y los canales de grupo se mantienen privados entre participantes, con cifrado por defecto, no como modo opcional.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-swatch" aria-hidden="true"></span>
+            <h3><span class="l-en">On-chain proposals & voting</span><span class="l-es" lang="es">Propuestas y votaciones en cadena</span></h3>
+            <p class="l-en">Group decisions are proposed, voted, and recorded on chain so outcomes are durable and hard to rewrite after the fact.</p><p class="l-es" lang="es">Las decisiones del grupo se proponen, votan y registran en cadena para que los resultados sean duraderos y difíciles de reescribir después.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-swatch" aria-hidden="true"></span>
+            <h3><span class="l-en">Transparent treasury management</span><span class="l-es" lang="es">Tesoro transparente</span></h3>
+            <p class="l-en">Shared funds move with visible rules and on-chain history, so the community can track what was authorized and what was spent.</p><p class="l-es" lang="es">Los fondos compartidos se mueven con reglas visibles e historial en cadena, para que la comunidad vea qué se autorizó y qué se gastó.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-swatch" aria-hidden="true"></span>
+            <h3><span class="l-en">Censorship resistance, baked in</span><span class="l-es" lang="es">Resistencia a la censura, integrada</span></h3>
+            <p class="l-en">Without a single central server holding your group hostage, shutting one operator down does not erase the community.</p><p class="l-es" lang="es">Sin un solo servidor central que secuestre tu grupo, apagar un operador no borra la comunidad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="values" data-theme="night" aria-labelledby="values-title">
+      <div class="container">
+        <div class="values-head reveal">
+          <div>
+            <p class="eyebrow"><span class="l-en">Values</span><span class="l-es" lang="es">Valores</span></p>
+            <h2 class="display section-title" id="values-title"><span class="l-en">This is what we stand for</span><span class="l-es" lang="es">Esto es lo que defendemos</span></h2>
+          </div>
+          <p class="l-en manifesto-intro">We stand by these principles every time we build something new for Pacto.</p><p class="l-es manifesto-intro" lang="es">Cada vez que construimos algo nuevo en Pacto, partimos de estos principios.</p>
+        </div>
+        <ul class="manifesto-list">
+          <li class="manifesto-item reveal">
+            <p class="mono manifesto-tag"><span class="manifesto-num">01</span></p>
+            <h3><span class="l-en">Private by design, not by promise.</span><span class="l-es" lang="es">Privado por diseño, no por promesa.</span></h3>
+            <p class="l-en">End-to-end encryption and metadata-protected groups mean your conversations stay between members — not on a server that can be mined or subpoenaed.</p><p class="l-es" lang="es">El cifrado de extremo a extremo y los grupos con metadatos protegidos mantienen las conversaciones entre integrantes, no en un servidor que se pueda minar o solicitar por subpoena.</p>
+          </li>
+          <li class="manifesto-item reveal">
+            <p class="mono manifesto-tag"><span class="manifesto-num">02</span></p>
+            <h3><span class="l-en">Resistant to shutdown: no one holds the kill switch.</span><span class="l-es" lang="es">Resistente al apagón: nadie tiene el interruptor.</span></h3>
+            <p class="l-en">No central host can freeze your community. Relays and on-chain state keep coordination alive even when a single operator goes dark.</p><p class="l-es" lang="es">Ningún anfitrión central puede congelar tu comunidad. Los relés y el estado en cadena mantienen viva la coordinación aunque un operador se caiga.</p>
+          </li>
+          <li class="manifesto-item reveal">
+            <p class="mono manifesto-tag"><span class="manifesto-num">03</span></p>
+            <h3><span class="l-en">Governed by you: every big decision, on-chain and visible.</span><span class="l-es" lang="es">Gobernado por ti: cada decisión grande, en cadena y visible.</span></h3>
+            <p class="l-en">Proposals and votes settle on chain so authority is explicit, auditable, and owned by the group — not buried in an admin panel.</p><p class="l-es" lang="es">Las propuestas y votaciones quedan en cadena para que la autoridad sea explícita, auditable y del grupo, no escondida en un panel de administración.</p>
+          </li>
+          <li class="manifesto-item reveal">
+            <p class="mono manifesto-tag"><span class="manifesto-num">04</span></p>
+            <h3><span class="l-en">Made for doing things, not for speculating.</span><span class="l-es" lang="es">Hecho para hacer cosas, no para especular.</span></h3>
+            <p class="l-en">Pacto is infrastructure for organizing and governing together. It is not a speculative token game or engagement farm.</p><p class="l-es" lang="es">Pacto es infraestructura para organizarse y gobernar juntos. No es un juego de tokens ni una granja de engagement.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="trust" data-theme="slate" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="display section-title" id="trust-title"><span class="l-en">Trust is a structure, not a slogan.</span><span class="l-es" lang="es">La confianza es estructura, no eslogan.</span></h2>
+          <p class="l-en section-copy">You don't have to take our word for it.</p><p class="l-es section-copy" lang="es">No tienes que creernos a ciegas.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-item reveal">
+            <h3><span class="l-en">Open source</span><span class="l-es" lang="es">Código abierto</span></h3>
+            <p class="l-en">Read the code and the commits. See what the app actually does.</p><p class="l-es" lang="es">Lee el código y los commits. Mira lo que la app hace de verdad.</p>
+            <a class="trust-link" href="https://github.com/covenant-gov/pacto-app" target="_blank" rel="noopener noreferrer">covenant-gov/pacto-app</a>
+          </article>
+          <article class="trust-item reveal">
+            <h3><span class="l-en">Signed builds</span><span class="l-es" lang="es">Compilaciones firmadas</span></h3>
+            <p class="l-en">Download from the official release page and check the signature before you install.</p><p class="l-es" lang="es">Descarga desde la página oficial y verifica la firma antes de instalar.</p>
+            <a class="trust-link" href="https://github.com/covenant-gov/pacto-app/releases" target="_blank" rel="noopener noreferrer"><span class="l-en">Verify a release</span><span class="l-es" lang="es">Verificar una versión</span></a>
+          </article>
+          <article class="trust-item reveal">
+            <h3><span class="l-en">No central server to seize</span><span class="l-es" lang="es">Ningún servidor central que confiscar</span></h3>
+            <p class="l-en">Chats ride on independent Nostr relays; rules and funds live on Ethereum. Your group doesn't depend on one server staying friendly.</p><p class="l-es" lang="es">Los chats viajan por relés independientes de Nostr; las reglas y los fondos viven en Ethereum. Tu grupo no depende de que un servidor siga siendo amable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download" data-theme="night" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download-head">
+          <div class="reveal">
+            <p class="eyebrow"><span class="l-en">Download Pacto</span><span class="l-es" lang="es">Descargar Pacto</span></p>
+            <h2 class="display section-title" id="download-title"><span class="l-en">Start using Pacto today</span><span class="l-es" lang="es">Empieza a usar Pacto hoy</span></h2>
+          </div>
+          <div class="reveal">
+            <p class="l-en section-copy">Live now on macOS, Linux, and Windows. You can also grab the source and build it yourself.</p><p class="l-es section-copy" lang="es">Ya disponible en macOS, Linux y Windows. También puedes tomar el código fuente y compilarlo tú mismo.</p>
+            <p class="l-en download-note">Desktop only for now. No mobile app yet.</p><p class="l-es download-note" lang="es">Por ahora solo para escritorio. Todavía no hay app móvil.</p>
+          </div>
+        </div>
+        <div class="download-layout">
+          <div>
+            <div class="platform-grid platform-grid--3">
+              <a class="platform-link reveal" href="https://github.com/covenant-gov/pacto-app/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span class="platform-name">macOS</span>
+                <span class="platform-arch"><span class="l-en">Apple Silicon</span><span class="l-es" lang="es">Apple Silicon</span></span>
+                <span class="platform-action"><span class="l-en">Download</span><span class="l-es" lang="es">Descargar</span></span>
+              </a>
+              <a class="platform-link reveal" href="https://github.com/covenant-gov/pacto-app/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span class="platform-name">Windows</span>
+                <span class="platform-arch"><span class="l-en">Desktop · x64</span><span class="l-es" lang="es">Escritorio · x64</span></span>
+                <span class="platform-action"><span class="l-en">Download</span><span class="l-es" lang="es">Descargar</span></span>
+              </a>
+              <a class="platform-link reveal" href="https://github.com/covenant-gov/pacto-app/releases/latest" target="_blank" rel="noopener noreferrer">
+                <span class="platform-name">Linux</span>
+                <span class="platform-arch"><span class="l-en">AppImage · .deb</span><span class="l-es" lang="es">AppImage · .deb</span></span>
+                <span class="platform-action"><span class="l-en">Download</span><span class="l-es" lang="es">Descargar</span></span>
+              </a>
+            </div>
+            <div class="download-extra">
+              <a href="https://github.com/covenant-gov/pacto-app/releases" target="_blank" rel="noopener noreferrer"><span class="l-en">Show all Downloads</span><span class="l-es" lang="es">Ver todas las descargas</span></a>
+              <a href="https://github.com/covenant-gov/pacto-app" target="_blank" rel="noopener noreferrer"><span class="l-en">Build from source</span><span class="l-es" lang="es">Compilar desde el código</span></a>
+            </div>
+            <div class="phone-note reveal">
+              <div>
+                <p class="mono"><span class="l-en">On your phone?</span><span class="l-es" lang="es">¿Estás en el celular?</span></p>
+                <h3><span class="l-en">Send the desktop link to yourself.</span><span class="l-es" lang="es">Envíate el enlace de escritorio.</span></h3>
+              </div>
+              <button class="btn btn--primary" type="button" data-copy-link><span class="l-en">Copy desktop link</span><span class="l-es" lang="es">Copiar enlace</span></button>
+              <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <figure class="download-preview reveal">
+            <div class="mini-app na na--dm" data-theme="nightwatch" role="img" aria-label="Illustrative Night Watch mock of the Pacto desktop app's direct messages: a Friends list and an encrypted conversation with Ana about Saturday's shift.">
+              <div class="na-top">
+                <span class="na-topicons"><span class="na-ic is-active"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 5.2a3 3 0 0 1 0 5.6M18 14c1.6.6 2.7 2.4 3 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.3 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.3-3.6-8.5s1-6.1 3.6-8.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span>
+                <span class="na-crumbs">DMs <i>›</i> <b>Ana</b></span>
+                <span class="na-topright"><span class="na-bell"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b>1</b></span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.8 18c1.2-2 3-3 5.2-3s4 1 5.2 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></span>
+              </div>
+              <div class="na-body na-body--dm">
+                <aside class="na-side">
+                  <p class="na-squad">Friends</p>
+                  <span class="na-dmicons"><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 5.2a3 3 0 0 1 0 5.6M18 14c1.6.6 2.7 2.4 3 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13 6.5 5h11L20 13v6H4zM4 13h5l1 2h4l1-2h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span>
+                  <ul class="na-chan na-friends">
+                    <li class="is-active"><span class="na-av na-av--d">A</span>Ana</li>
+                    <li><span class="na-av na-av--b">M</span>Mateo</li>
+                    <li><span class="na-av na-av--c">S</span>Sofía</li>
+                  </ul>
+                </aside>
+                <div class="na-main">
+                  <div class="na-head"><span class="na-title"><span class="na-av na-av--d">A</span>Ana</span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20.5H7z M10 12h5M10 15.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+                  <div class="na-content">
+                    <div class="na-msg"><span class="na-av na-av--d">A</span><div><p class="na-meta-line"><strong>Ana</strong><span>18:02</span></p><p>Can you swap Saturday's pantry shift?</p></div></div>
+                    <div class="na-msg"><span class="na-av na-av--you">Y</span><div><p class="na-meta-line"><strong>You</strong><span>18:05</span></p><p>Yes, I'll take it. See you at 9.</p></div></div>
+                  </div>
+                  <div class="na-composer"><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m20 11-8 8a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.7 1.7 0 0 1-2.4-2.4L14.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="na-ph">Message Ana</span><span class="na-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+                  <p class="na-foot"><span></span><span>End-to-end encrypted</span></p>
+                </div>
+              </div>
+            </div>
+            <figcaption>Illustrative mock · Night Watch theme</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resources" id="resources" data-theme="slate" aria-labelledby="resources-title">
+      <div class="container">
+        <div class="resources-row reveal">
+          <h2 class="display section-title" id="resources-title"><span class="l-en">Everything you need to get started</span><span class="l-es" lang="es">Todo lo que necesitas para empezar</span></h2>
+          <div>
+            <p class="l-en section-copy">From setup to governance flows to managing your treasury, our docs walk you through every part of Pacto so you're never guessing.</p><p class="l-es section-copy" lang="es">Desde la configuración hasta los flujos de gobernanza y la gestión del tesoro, la documentación te guía en cada parte de Pacto para que no adivines.</p>
+            <div class="resources-links">
+              <a class="btn btn--primary" href="how-it-works.html"><span class="l-en">How it Works</span><span class="l-es" lang="es">Cómo funciona</span></a>
+              <a class="btn btn--ghost" href="https://github.com/covenant-gov/pacto-app#readme" target="_blank" rel="noopener noreferrer"><span class="l-en">Read the Docs</span><span class="l-es" lang="es">Leer la documentación</span></a>
+              <a class="btn btn--ghost" href="https://covenant-gov.github.io/pacto-app/wargame/" target="_blank" rel="noopener noreferrer"><span class="l-en">Wargame</span><span class="l-es" lang="es">Wargame</span></a>
+              <a class="btn btn--ghost" href="https://covenant-gov.github.io/pacto-app/blog/" target="_blank" rel="noopener noreferrer"><span class="l-en">Blog</span><span class="l-es" lang="es">Blog</span></a>
+              <a class="btn btn--ghost btn--yt" href="https://www.youtube.com/@Pacto0x" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.75 15.52V8.48L15.82 12l-6.07 3.52z"/></svg>YouTube</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-lead reveal">
+          <h2 class="display section-title" id="faq-title"><span class="l-en">Questions before you move your group.</span><span class="l-es" lang="es">Preguntas antes de mudar a tu grupo.</span></h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary><span class="faq-question"><span class="l-en">Is Pacto free?</span><span class="l-es" lang="es">¿Pacto es gratis?</span></span></summary>
+            <div class="faq-answer"><p class="l-en">Yes. Pacto is FOSS: free and open-source software. Free to use, free to read, free to fork. No catch.</p><p class="l-es" lang="es">Sí. Pacto es software libre y de código abierto. Gratis para usar, para leer y para modificar. Sin letra pequeña.</p></div>
+          </details>
+          <details>
+            <summary><span class="faq-question"><span class="l-en">Where do messages live?</span><span class="l-es" lang="es">¿Dónde viven los mensajes?</span></span></summary>
+            <div class="faq-answer"><p class="l-en">On Nostr, an open network of independent relays. Messages are end-to-end encrypted, so the people in the conversation hold the keys, not a company.</p><p class="l-es" lang="es">En Nostr, una red abierta de relés independientes. Los mensajes van cifrados de extremo a extremo: las llaves las tienen quienes conversan, no una empresa.</p></div>
+          </details>
+          <details>
+            <summary><span class="faq-question"><span class="l-en">Do I need crypto to start?</span><span class="l-es" lang="es">¿Necesito cripto para empezar?</span></span></summary>
+            <div class="faq-answer"><p class="l-en">No. Set a PIN and claim a username, and eligible actions get sponsored gas. <a href="how-it-works.html#gas">How free gas works</a>.</p><p class="l-es" lang="es">No. Pones un PIN, reclamas tu nombre de usuario y las acciones elegibles tienen gas patrocinado. <a href="how-it-works.html#gas">Así funciona el gas gratis</a>.</p></div>
+          </details>
+          <details>
+            <summary><span class="faq-question"><span class="l-en">What about mobile?</span><span class="l-es" lang="es">¿Y en el celular?</span></span></summary>
+            <div class="faq-answer"><p class="l-en">Not yet. Pacto is desktop-only for now, on macOS, Windows, and Linux.</p><p class="l-es" lang="es">Todavía no. Por ahora Pacto es solo para escritorio: macOS, Windows y Linux.</p></div>
+          </details>
+          <details>
+            <summary><span class="faq-question"><span class="l-en">Can my group use it in Spanish?</span><span class="l-es" lang="es">¿Mi grupo lo puede usar en español?</span></span></summary>
+            <div class="faq-answer"><p class="l-en">Yes. Spanish is a first language here, not an afterthought.</p><p class="l-es" lang="es">Sí. Aquí el español es un idioma principal, no una traducción de último momento.</p></div>
+          </details>
+          <details>
+            <summary><span class="faq-question"><span class="l-en">How do I know the build is real?</span><span class="l-es" lang="es">¿Cómo sé que la descarga es legítima?</span></span></summary>
+            <div class="faq-answer"><p class="l-en">Download only from the official GitHub Releases page and check the signed build against the release notes.</p><p class="l-es" lang="es">Descarga solo desde la página oficial de GitHub Releases y verifica la compilación firmada con las notas de la versión.</p></div>
+          </details>
+          <details>
+            <summary><span class="faq-question"><span class="l-en">Is this a token project?</span><span class="l-es" lang="es">¿Es un proyecto de tokens?</span></span></summary>
+            <div class="faq-answer"><p class="l-en">No. Pacto is for private messaging, real governance, and shared funds. It is not a speculation game.</p><p class="l-es" lang="es">No. Pacto es para mensajería privada, gobernanza real y fondos compartidos. No es un juego de especulación.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-theme="night">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand brand" href="#top" aria-label="Pacto home">
+            <span class="brand-mark" aria-hidden="true"><img src="assets/img/logo-mark.jpg" alt=""></span>
+            <span class="brand-name">PACTO</span>
+          </a>
+          <p class="footer-tagline"><span class="l-en">Your community. Your rules. Your data.</span><span class="l-es" lang="es">Tu comunidad. Tus reglas. Tus datos.</span></p>
+          <p class="footer-bilingual"><span class="l-en">No owners, just us.</span><span class="l-es" lang="es">Ningún dueño, solo nosotros.</span></p>
+          <div class="footer-social">
+            <a href="https://github.com/covenant-gov/pacto-app" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.27a10.73 10.73 0 0 0-3.39 20.9c.54.1.73-.23.73-.52v-1.84c-3 .65-3.63-1.44-3.63-1.44-.49-1.24-1.2-1.57-1.2-1.57-.98-.67.07-.66.07-.66 1.08.08 1.65 1.11 1.65 1.11.96 1.65 2.52 1.17 3.13.9.1-.7.38-1.17.69-1.44-2.39-.27-4.9-1.2-4.9-5.32 0-1.18.42-2.14 1.11-2.9-.11-.27-.48-1.37.11-2.85 0 0 .9-.29 2.96 1.1a10.3 10.3 0 0 1 5.38 0c2.05-1.39 2.95-1.1 2.95-1.1.6 1.48.22 2.58.11 2.85.69.76 1.11 1.72 1.11 2.9 0 4.13-2.52 5.05-4.92 5.32.39.33.73.99.73 2v2.96c0 .29.19.63.74.52A10.73 10.73 0 0 0 12 1.27z"/></svg></a>
+            <a href="https://www.youtube.com/@Pacto0x" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.75 15.52V8.48L15.82 12l-6.07 3.52z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h2>Pacto</h2>
+            <ul>
+              <li><a href="#problem"><span class="l-en">Problem</span><span class="l-es" lang="es">Problema</span></a></li>
+              <li><a href="#what"><span class="l-en">What is Pacto</span><span class="l-es" lang="es">Qué es Pacto</span></a></li>
+              <li><a href="#values"><span class="l-en">Values</span><span class="l-es" lang="es">Valores</span></a></li>
+              <li><a href="#features"><span class="l-en">Features</span><span class="l-es" lang="es">Funciones</span></a></li>
+              <li><a href="#download"><span class="l-en">Download</span><span class="l-es" lang="es">Descargar</span></a></li>
+              <li><a href="how-it-works.html"><span class="l-en">How it works</span><span class="l-es" lang="es">Cómo funciona</span></a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2><span class="l-en">Elsewhere</span><span class="l-es" lang="es">Más</span></h2>
+            <ul>
+              <li><a href="https://covenant-gov.github.io/pacto-app/blog/" target="_blank" rel="noopener noreferrer"><span class="l-en">Blog</span><span class="l-es" lang="es">Blog</span></a></li>
+              <li><a href="https://covenant-gov.github.io/pacto-app/wargame/" target="_blank" rel="noopener noreferrer">Wargame</a></li>
+              <li><a href="https://github.com/covenant-gov/pacto-app#readme" target="_blank" rel="noopener noreferrer"><span class="l-en">Read the Docs</span><span class="l-es" lang="es">Leer la documentación</span></a></li>
+              <li><a href="https://github.com/covenant-gov/pacto-app" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://www.youtube.com/@Pacto0x" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="l-en">2026 Pacto. All rights reserved.</span><span class="l-es" lang="es">2026 Pacto. Todos los derechos reservados.</span></span>
+        <a href="https://github.com/covenant-gov/pacto-app#readme" target="_blank" rel="noopener noreferrer"><span class="l-en">Terms of Service</span><span class="l-es" lang="es">Términos de servicio</span></a>
+        <span><span class="l-en">Free and open source · desktop</span><span class="l-es" lang="es">Software libre · escritorio</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- REVIEW TOOL: delete this element (and the .type-switch rules) to remove the font switcher. -->
+  <div class="type-switch" data-type-switch role="group" aria-label="Headline font (review tool)">
+    <span class="ts-label">Type</span>
+    <span class="ts-opts">
+      <button type="button" data-font-opt="league" aria-pressed="false">League Gothic</button>
+      <button type="button" data-font-opt="bricolage" aria-pressed="false">Bricolage</button>
+      <button type="button" data-font-opt="fraunces" aria-pressed="false">Fraunces</button>
+      <button type="button" data-font-opt="instrument" aria-pressed="false">Instrument</button>
+      <button type="button" data-font-opt="manrope" aria-pressed="false">Manrope</button>
+    </span>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const T = window.PACTO_TITLES || {};
+      const applyLang = (l) => {
+        root.lang = l;
+        if (T[l]) document.title = T[l];
+        const d = document.querySelector('meta[name="description"]');
+        if (d) d.setAttribute('content', l === 'es' ? T.des : T.den);
+        const btn = document.querySelector('[data-lang-toggle]');
+        if (btn) btn.setAttribute('aria-label', l === 'es' ? 'Switch to English' : 'Cambiar a español');
+      };
+      applyLang(root.lang === 'es' ? 'es' : 'en');
+      const toggle = document.querySelector('[data-lang-toggle]');
+      if (toggle) toggle.addEventListener('click', () => {
+        const next = root.lang === 'es' ? 'en' : 'es';
+        applyLang(next);
+        try { localStorage.setItem('pacto-lang', next); } catch (e) {}
+      });
+
+      const tt_ = document.querySelector('[data-theme-toggle]');
+      const applyMode = (m) => {
+        root.setAttribute('data-mode', m);
+        const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', m === 'dark' ? '#0A0E10' : '#0A0E10');
+        if (tt_) tt_.setAttribute('aria-label', m === 'dark' ? (root.lang === 'es' ? 'Cambiar a modo claro' : 'Switch to light mode') : (root.lang === 'es' ? 'Cambiar a modo oscuro' : 'Switch to dark mode'));
+      };
+      applyMode(root.getAttribute('data-mode') || 'light');
+      if (tt_) tt_.addEventListener('click', () => { const n = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'; applyMode(n); try { localStorage.setItem('pacto-mode', n); } catch (e) {} });
+      document.querySelectorAll('[data-lang-toggle]').forEach((b) => b.addEventListener('click', () => applyMode(root.getAttribute('data-mode'))));
+      const setFont = (f) => { root.setAttribute('data-font', f); document.querySelectorAll('[data-font-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fontOpt === f))); };
+      setFont(root.getAttribute('data-font') || 'bricolage');
+      document.querySelectorAll('[data-font-opt]').forEach((b) => b.addEventListener('click', () => { setFont(b.dataset.fontOpt); try { localStorage.setItem('pacto-font', b.dataset.fontOpt); } catch (e) {} }));
+
+      const navToggle = document.querySelector('[data-nav-toggle]');
+      const siteNav = document.getElementById('site-nav');
+      const closeNav = () => { if (!navToggle || !siteNav) return; navToggle.setAttribute('aria-expanded', 'false'); siteNav.classList.remove('is-open'); };
+      if (navToggle && siteNav) {
+        navToggle.addEventListener('click', () => {
+          const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+          navToggle.setAttribute('aria-expanded', String(!isOpen));
+          siteNav.classList.toggle('is-open', !isOpen);
+        });
+        siteNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeNav));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
+      }
+
+      const copyButton = document.querySelector('[data-copy-link]');
+      const copyStatus = document.querySelector('[data-copy-status]');
+      const releaseUrl = 'https://github.com/covenant-gov/pacto-app/releases';
+      const es = () => root.lang === 'es';
+      if (copyButton) copyButton.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(releaseUrl); }
+          else { const h = document.createElement('textarea'); h.value = releaseUrl; h.style.position = 'fixed'; h.style.opacity = '0'; document.body.appendChild(h); h.select(); const ok = document.execCommand('copy'); h.remove(); if (!ok) throw new Error('copy'); }
+          copyStatus.textContent = es() ? 'Enlace copiado. Pégalo en un mensaje para ti.' : 'Link copied. Paste it into a message to yourself.';
+        } catch (e) {
+          copyStatus.textContent = es() ? 'No se pudo copiar. El enlace es github.com/covenant-gov/pacto-app/releases' : 'Copy failed. The link is github.com/covenant-gov/pacto-app/releases';
+        }
+      });
+
+      const items = Array.from(document.querySelectorAll('.reveal'));
+      if (items.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ob = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); ob.unobserve(en.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px' });
+        items.forEach((i) => ob.observe(i));
+      } else items.forEach((i) => i.classList.add('is-visible'));
+    })();
+  </script>
+</body>
+</html>
