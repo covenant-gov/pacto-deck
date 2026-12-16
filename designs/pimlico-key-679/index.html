@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en"><head>
+<script type="application/json" data-od-external-dependencies>["https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"]</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacto — Pimlico API key (#679)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Pacto Round 2 locked theme tokens (source: user's OpenDesign 'Pacto Round 2'). Same token names in every theme.
+   Type: Soft Geometric = Manrope (display+body) + DM Mono (figures, addresses, metadata). Scale 72/40/28/20/16/14/13/11. */
+
+/* Harbor Fog (light) */
+[data-theme="fog"] {
+  --p-rail: #CDD5DC; --p-bg: #EEF2F5; --p-surface: #E2E8ED; --p-raised: #F9FBFC;
+  --p-hover: #D5DDE4; --p-border: #C6D0D8; --p-border-subtle: #D9DFE5; --p-control: #728290;
+  --p-text: #0F1A22; --p-text2: #35444F; --p-muted: #55646F;
+  --p-brand: #0E7490; --p-brand-hover: #0B5F77;
+  --p-brand-soft: rgba(14,116,144,.12); --p-brand-line: rgba(14,116,144,.34); --p-on-brand: #FFFFFF;
+  --p-mention: #9A4A06;
+  --p-success: #15803D; --p-success-soft: rgba(21,128,61,.13);
+  --p-warning: #9A4A06; --p-warning-soft: rgba(154,74,6,.12);
+  --p-danger: #BE123C; --p-danger-soft: rgba(190,18,60,.12);
+  --p-art-ink: #0F1A22; --p-art-paper: #DCE6EC; --p-art-accent: #0E7490;
+}
+
+/* nightwatch */
+[data-theme="nightwatch"] {
+  --p-rail: #0A0E10; --p-bg: #0E1418; --p-surface: #141B20; --p-raised: #1B242A;
+  --p-hover: #222D34; --p-border: #263038; --p-border-subtle: #1E272E; --p-control: #5C6B74;
+  --p-text: #EEF3F5; --p-text2: #C3CED3; --p-muted: #93A2A9;
+  --p-brand: #F2B45E; --p-brand-hover: #F7C87E;
+  --p-brand-soft: rgba(242,180,94,.13); --p-brand-line: rgba(242,180,94,.34); --p-on-brand: #1A1206;
+  --p-mention: #F7C87E;
+  --p-success: #4ADE80; --p-success-soft: rgba(74,222,128,.13);
+  --p-warning: #FBBF24; --p-warning-soft: rgba(251,191,36,.12);
+  --p-danger: #FF7A7A; --p-danger-soft: rgba(255,122,122,.13);
+  --p-art-ink: #0A0E10; --p-art-paper: #DCE6E8; --p-art-accent: #F2B45E;
+}
+
+/* Slate */
+[data-theme="slate"] {
+  --p-rail: #15181C; --p-bg: #1B1F24; --p-surface: #21262C; --p-raised: #2A3038;
+  --p-hover: #323943; --p-border: #343B45; --p-border-subtle: #2A3038; --p-control: #6A7584;
+  --p-text: #EEF1F4; --p-text2: #C2C9D2; --p-muted: #98A2AF;
+  --p-brand: #7AA3FF; --p-brand-hover: #9DBBFF;
+  --p-brand-soft: rgba(122,163,255,.14); --p-brand-line: rgba(122,163,255,.36); --p-on-brand: #0D0D0F;
+  --p-mention: #9DBBFF;
+  --p-success: #4ADE80; --p-success-soft: rgba(74,222,128,.13);
+  --p-warning: #FBBF24; --p-warning-soft: rgba(251,191,36,.12);
+  --p-danger: #FB7185; --p-danger-soft: rgba(251,113,133,.13);
+  --p-art-ink: #15181C; --p-art-paper: #EEF1F4; --p-art-accent: #7AA3FF;
+}
+
+/* Trench (Deep Water) */
+[data-theme="trench"] {
+  --p-rail: #030F11; --p-bg: #06181B; --p-surface: #0A2024; --p-raised: #0F2A2F;
+  --p-hover: #14353B; --p-border: #17383E; --p-border-subtle: #123037; --p-control: #4F7B82;
+  --p-text: #EAF7F6; --p-text2: #BBD8D6; --p-muted: #88B0AD;
+  --p-brand: #2DE1C2; --p-brand-hover: #5CE8D0;
+  --p-brand-soft: rgba(45,225,194,.13); --p-brand-line: rgba(45,225,194,.34); --p-on-brand: #04201B;
+  --p-mention: #7FEFDB;
+  --p-success: #4ADE80; --p-success-soft: rgba(74,222,128,.13);
+  --p-warning: #FBBF24; --p-warning-soft: rgba(251,191,36,.12);
+  --p-danger: #FF7A7A; --p-danger-soft: rgba(255,122,122,.13);
+  --p-art-ink: #030F11; --p-art-paper: #CFE7E4; --p-art-accent: #2DE1C2;
+}
+
+/* Brine */
+[data-theme="brine"] {
+  --p-rail: #101514; --p-bg: #161C1B; --p-surface: #1C2322; --p-raised: #242C2B;
+  --p-hover: #2C3534; --p-border: #2F3837; --p-border-subtle: #262E2D; --p-control: #68767A;
+  --p-text: #F1F4F3; --p-text2: #C7CFCD; --p-muted: #9AA6A4;
+  --p-brand: #FF7A59; --p-brand-hover: #FF9479;
+  --p-brand-soft: rgba(255,122,89,.13); --p-brand-line: rgba(255,122,89,.34); --p-on-brand: #1E0C06;
+  --p-mention: #FFB39F;
+  --p-success: #5EEAA0; --p-success-soft: rgba(94,234,160,.13);
+  --p-warning: #FBBF24; --p-warning-soft: rgba(251,191,36,.12);
+  --p-danger: #FF6B7A; --p-danger-soft: rgba(255,107,122,.13);
+  --p-art-ink: #101514; --p-art-paper: #E2EAE6; --p-art-accent: #FF7A59;
+}
+
+:root{
+  --font-ui:'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --chrome-bg:#080a0c; --chrome-panel:#0c0f12; --chrome-border:#1d2329; --chrome-text:#e8eef1;
+  --chrome-text2:#a1adb5; --chrome-muted:#6b767f; --chrome-brand:#2de1c2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--chrome-bg);color:var(--chrome-text);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+svg{display:block}
+::selection{background:rgba(45,225,194,.24)}
+:focus-visible{outline:2px solid var(--p-brand, #2de1c2);outline-offset:2px}
+
+.studio{display:grid;grid-template-columns:272px minmax(0,1fr);height:100vh;overflow:hidden}
+.studio-panel{background:var(--chrome-panel);border-right:1px solid var(--chrome-border);display:flex;flex-direction:column;min-height:0;overflow:auto;padding:16px 14px 18px}
+.studio-brand{display:flex;align-items:center;gap:11px;padding:2px 4px 16px;border-bottom:1px solid var(--chrome-border);margin-bottom:14px}
+.studio-mark{width:36px;height:36px;border-radius:10px;background:var(--chrome-brand);color:#04120f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.studio-name{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.studio-sub{font-size:11px;color:var(--chrome-muted);margin-top:1px}
+.studio-round{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--chrome-brand);background:rgba(45,225,194,.12);border:1px solid rgba(45,225,194,.3);border-radius:5px;padding:2px 6px}
+.studio-label{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chrome-muted);padding:0 5px;margin:0 0 8px}
+.studio-label span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--chrome-muted);font-size:10.5px}
+.theme-list{display:flex;flex-direction:column;gap:3px;margin-bottom:16px}
+.theme-chip{display:flex;align-items:center;gap:9px;height:30px;padding:0 8px;border-radius:7px;border:1px solid transparent;color:var(--chrome-text2);font-size:12px;font-weight:600;text-align:left;transition:background 140ms ease,border-color 140ms ease}
+.theme-chip:hover{background:#12171b}
+.theme-chip.is-active{background:#151b20;border-color:#263038;color:var(--chrome-text)}
+.sw{width:13px;height:13px;border-radius:4px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
+.theme-chip .th-val{margin-left:auto;font-size:10px;color:var(--chrome-muted);font-family:var(--font-mono)}
+.studio-nav{display:flex;flex-direction:column;gap:2px;margin-bottom:16px}
+.nav-item{display:flex;align-items:center;gap:9px;width:100%;padding:6px 7px;border-radius:7px;text-align:left;border:1px solid transparent;color:var(--chrome-text2)}
+.nav-item:hover{background:#12171b}
+.nav-item.is-active{background:#151b20;border-color:#263038;color:var(--chrome-text)}
+.nav-num{font-family:var(--font-mono);font-size:10px;color:var(--chrome-muted);width:16px;flex:none}
+.nav-item.is-active .nav-num{color:var(--chrome-brand)}
+.nav-name{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;line-height:1.25;min-width:0}
+.nav-name span{font-size:10px;font-weight:500;color:var(--chrome-muted);margin-top:1px}
+.nav-space{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--chrome-muted);width:8px;height:8px;border-radius:50%;flex:none}
+.sp-dm{background:#2de1c2}.sp-sq{background:#f2b45e}.sp-co{background:#7aa3ff}.sp-ac{background:#b8c3cb}.sp-ra{background:#8b96a0}
+.studio-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--chrome-border);font-size:10.5px;line-height:1.5;color:var(--chrome-muted)}
+.studio-stage{position:relative;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;padding:30px;background-color:var(--chrome-bg);background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.035) 1px, transparent 0);background-size:24px 24px}
+.stage-meta{position:absolute;top:16px;right:20px;z-index:2;display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:10.5px;color:var(--chrome-muted);background:rgba(8,10,12,.72);border:1px solid var(--chrome-border);border-radius:6px;padding:4px 8px}
+.frame-hold{position:relative;flex:none}
+.frame-scaler{position:absolute;top:0;left:0;width:1440px;height:900px;transform-origin:top left}
+
+.app-shell{position:relative;width:1440px;height:900px;display:flex;background:var(--p-bg);color:var(--p-text);font-family:var(--font-ui);font-size:14px;line-height:1.45;border-radius:12px;border:1px solid var(--p-border);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55)}
+/* ===== Pimlico key (#679) document screens ===== */
+.doc{position:absolute;inset:0;overflow:auto;background:var(--p-bg);color:var(--p-text)}
+.doc-inner{padding:34px 48px 56px;max-width:1360px;margin:0 auto}
+.doc-kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-brand);margin-bottom:8px}
+.doc h1{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.doc .lead{font-size:14.5px;line-height:1.55;color:var(--p-text2);margin-top:8px;max-width:980px}
+.sec-title{font-size:15px;font-weight:700;margin:28px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-title .tag{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--p-border);color:var(--p-muted)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--p-surface);border:1px solid var(--p-border);border-radius:12px;padding:16px 18px}
+.card h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.card p,.card li{font-size:13px;line-height:1.55;color:var(--p-text2)}
+.card ul{padding-left:18px;list-style:disc}
+.card li{margin:3px 0}
+.muted{color:var(--p-muted)}
+.mono{font-family:var(--font-mono)}
+code{font-family:var(--font-mono);font-size:.92em;background:var(--p-raised);border:1px solid var(--p-border-subtle);border-radius:4px;padding:0 4px}
+
+/* mock window */
+.mock{position:relative;border:1px solid var(--p-border);border-radius:12px;overflow:hidden;background:var(--p-bg);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.mock-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--p-surface);border-bottom:1px solid var(--p-border-subtle)}
+.mock-cap .t{font-size:12.5px;font-weight:700}
+.mock-cap .s{font-size:11px;color:var(--p-muted);font-weight:500}
+.state-pill{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--p-raised);color:var(--p-text2);border:1px solid var(--p-border)}
+.state-pill.ok{background:var(--p-success-soft);color:var(--p-success);border-color:transparent}
+.state-pill.err{background:var(--p-danger-soft);color:var(--p-danger);border-color:transparent}
+.state-pill.warn{background:var(--p-warning-soft);color:var(--p-warning);border-color:transparent}
+.mock-body{position:relative;padding:18px;min-height:0}
+.fig-note{font-size:11.5px;line-height:1.5;color:var(--p-muted);margin-top:8px}
+
+/* buttons / inputs (shared modal-buttons + form-controls) */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 16px;border-radius:8px;font-size:13.5px;font-weight:500;border:1px solid transparent;white-space:nowrap;flex:none}
+.b .ic{font-size:15px}
+.b-primary{background:var(--p-brand);color:var(--p-on-brand)}
+.b-secondary{background:var(--p-raised);color:var(--p-text);border-color:var(--p-border)}
+.b-ghost{color:var(--p-text2)}
+.b-danger{color:var(--p-danger);border-color:var(--p-border);background:transparent}
+.b[disabled],.b.is-disabled{opacity:.5;cursor:not-allowed}
+.b-sm{min-height:30px;padding:5px 11px;font-size:12.5px}
+.link{display:inline-flex;align-items:center;gap:5px;color:var(--p-brand);font-size:12.5px;font-weight:600;text-decoration:none}
+.link .ic{font-size:13px}
+.link:hover{text-decoration:underline}
+.lbl{font-size:12.5px;font-weight:500;color:var(--p-text2);display:block;margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 12px;border-radius:8px;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-text);font-size:13.5px}
+.inp .val{flex:1;font-family:var(--font-mono);letter-spacing:.02em;overflow:hidden;white-space:nowrap;flex:none}
+.inp .ph{color:var(--p-muted);font-family:var(--font-ui);letter-spacing:0}
+.inp .eye{color:var(--p-muted);display:flex;padding:4px}
+.inp .eye .ic{font-size:16px}
+.inp.focus{border-color:var(--p-brand);box-shadow:0 0 0 2px var(--p-brand-soft)}
+.inp.err{border-color:var(--p-danger)}
+.inp.warn{border-color:var(--p-warning)}
+.inp.ok{border-color:var(--p-success)}
+.caret{display:inline-block;width:1px;height:16px;background:var(--p-text);vertical-align:-3px;margin-left:1px}
+.msg{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.45;margin-top:7px}
+.msg .ic{font-size:14px;margin-top:1px}
+.msg.err{color:var(--p-danger)}
+.msg.ok{color:var(--p-success)}
+.msg.warn{color:var(--p-warning)}
+.msg.info{color:var(--p-text2)}
+.hint{font-size:12px;line-height:1.5;color:var(--p-muted);margin-top:7px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--p-raised);color:var(--p-text2)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.ok{background:var(--p-success-soft);color:var(--p-success)}
+.badge.warn{background:var(--p-warning-soft);color:var(--p-warning)}
+.secure{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--p-muted);margin-top:10px}
+.secure .ic{font-size:13px}
+
+/* auth stage */
+.auth{position:relative;display:grid;grid-template-columns:1fr 42%;min-height:560px;background:var(--p-bg)}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:28px}
+.auth-wall{position:relative;background:linear-gradient(160deg,var(--p-raised),var(--p-surface) 55%,var(--p-rail));border-left:1px solid var(--p-border-subtle);overflow:hidden}
+.auth-wall .art{position:absolute;inset:26px;border-radius:10px;border:1px solid var(--p-border);background:repeating-linear-gradient(135deg,var(--p-art-paper) 0 14px,var(--p-art-ink) 14px 16px);opacity:.22}
+.auth-wall .cap{position:absolute;left:34px;bottom:30px;font-size:12px;color:var(--p-muted)}
+.step{width:100%;max-width:400px}
+.step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.step-ind{font-family:var(--font-mono);font-size:11px;color:var(--p-muted)}
+.step-ic{width:48px;height:48px;border-radius:14px;background:var(--p-brand-soft);color:var(--p-brand);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.step-ic .ic{font-size:24px}
+.step h2{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.step .sub{font-size:13.5px;line-height:1.55;color:var(--p-text2);margin-top:8px}
+.unlocks{display:flex;flex-direction:column;gap:7px;margin:14px 0 18px;padding:12px 14px;border-radius:10px;background:var(--p-surface);border:1px solid var(--p-border-subtle)}
+.unlocks li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--p-text2);line-height:1.45}
+.unlocks .ic{font-size:14px;color:var(--p-brand);margin-top:2px}
+.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.field-head .lbl{margin:0}
+.step-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.step-actions .b{width:100%;min-height:40px}
+.mini-success{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.mini-success .ok-ic{width:56px;height:56px;border-radius:50%;background:var(--p-success-soft);color:var(--p-success);display:flex;align-items:center;justify-content:center}
+.mini-success .ok-ic .ic{font-size:28px}
+.mini-success h3{font-size:24px;font-weight:600}
+.mini-success p{font-size:14px;color:var(--p-muted);max-width:260px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.flow .n{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--p-border);background:var(--p-surface);color:var(--p-text2)}
+.flow .n.on{border-color:var(--p-brand-line);background:var(--p-brand-soft);color:var(--p-text);font-weight:600}
+.flow .a{color:var(--p-muted);font-size:13px}
+
+/* settings */
+.stg{display:flex;flex-direction:column;min-height:620px;background:var(--p-bg)}
+.stg-head{display:flex;align-items:center;gap:12px;padding:18px 24px 14px;border-bottom:1px solid var(--p-border-subtle)}
+.stg-head h1{font-size:24px;font-weight:600}
+.stg-head .back{color:var(--p-text2);display:flex}
+.stg-body{display:flex;flex:1;min-height:0}
+.stg-side{width:200px;flex:none;padding:20px 12px 24px 16px;border-right:1px solid var(--p-border-subtle)}
+.stg-side li{padding:7px 10px;border-radius:7px;font-size:13px;color:var(--p-text2);margin-bottom:2px}
+.stg-side li.on{background:var(--p-hover);color:var(--p-text);font-weight:600}
+.stg-main{flex:1;min-width:0;padding:16px 24px 32px}
+.stg-sec-h{font-size:17px;font-weight:600;margin-bottom:12px}
+.blk{padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--p-border-subtle)}
+.blk:last-child{border-bottom:0}
+.blk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.blk h3{font-size:14.5px;font-weight:600}
+.blk h2{font-size:16px;font-weight:600}
+.fld-row{display:flex;gap:16px}
+.fld{flex:1;min-width:0}
+.sel{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:8px 12px;border-radius:8px;border:1px solid var(--p-border);background:var(--p-surface);font-size:13.5px;margin-top:6px}
+.sel .ic{font-size:15px;color:var(--p-muted)}
+.prov{display:flex;align-items:center;gap:10px}
+.prov .sep{color:var(--p-muted)}
+.pim{border:1px solid var(--p-brand-line);border-radius:12px;background:var(--p-surface);padding:16px 18px}
+.pim.hl{box-shadow:0 0 0 3px var(--p-brand-soft)}
+.pim-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pim-head h3{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pim-desc{font-size:12.5px;line-height:1.5;color:var(--p-text2);margin-top:6px;max-width:640px}
+.pim-body{margin-top:14px}
+.keyset{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--p-border);background:var(--p-bg)}
+.keyset .k{font-family:var(--font-mono);font-size:13.5px;letter-spacing:.04em}
+.pim-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+
+/* profile / modal */
+.prof{position:relative;min-height:560px;background:var(--p-bg);display:flex}
+.prof-rail{width:64px;flex:none;background:var(--p-rail);border-right:1px solid var(--p-border-subtle);display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:16px;color:var(--p-muted)}
+.prof-rail .ic{font-size:20px}
+.prof-main{flex:1;padding:26px 32px;min-width:0}
+.prof-card{max-width:560px;background:var(--p-surface);border:1px solid var(--p-border);border-radius:12px;padding:20px}
+.prof-card h2{font-size:18px;font-weight:600}
+.prof-card .sub{font-size:13px;color:var(--p-text2);margin:6px 0 14px}
+.uname-row{display:flex;gap:10px}
+.uname-row .inp{flex:1}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+[data-theme="fog"] .scrim{background:rgba(15,26,34,.38)}
+.modal{width:460px;max-width:100%;background:var(--p-raised);border:1px solid var(--p-border);border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:22px 22px 20px;position:relative}
+.modal .x{position:absolute;top:14px;right:14px;color:var(--p-muted);padding:4px}
+.modal h2{font-size:18px;font-weight:700;padding-right:24px}
+.modal .sub{font-size:13px;line-height:1.55;color:var(--p-text2);margin:8px 0 16px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.modal-actions.between{justify-content:space-between}
+.toast{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--p-raised);border:1px solid var(--p-border);font-size:12.5px;color:var(--p-text);box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:520px}
+.toast.old{border-color:var(--p-danger);}
+.toast .ic{font-size:15px;color:var(--p-danger)}
+.inline-prompt{margin-top:14px;border:1px solid var(--p-brand-line);background:var(--p-brand-soft);border-radius:10px;padding:14px}
+
+/* squad network */
+.sq{display:flex;min-height:560px;background:var(--p-bg)}
+.sq-side{width:230px;flex:none;background:var(--p-surface);border-right:1px solid var(--p-border-subtle);padding:16px 10px}
+.sq-side .sqn{font-weight:700;font-size:14px;padding:0 8px 12px;display:flex;align-items:center;justify-content:space-between}
+.sq-side li{padding:6px 8px;border-radius:6px;font-size:13px;color:var(--p-text2)}
+.sq-side li.on{background:var(--p-hover);color:var(--p-text)}
+.sq-main{flex:1;min-width:0;padding:20px 24px}
+.sq-tabs{display:flex;gap:4px;border-bottom:1px solid var(--p-border-subtle);margin-bottom:16px}
+.sq-tabs span{padding:8px 12px;font-size:13px;color:var(--p-muted);border-bottom:2px solid transparent}
+.sq-tabs span.on{color:var(--p-text);border-color:var(--p-brand);font-weight:600}
+.asset{background:var(--p-surface);border:1px solid var(--p-border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.asset-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.asset-h h3{font-size:14.5px;font-weight:600}
+.asset .hint{margin-top:4px}
+.asset .status{margin-top:10px;font-size:13.5px;font-weight:500}
+.asset .status.ok{color:var(--p-success)}
+.asset .foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--p-border-subtle);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--p-muted)}
+.flabel{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--p-muted);display:block;margin:10px 0 6px}
+.var-tag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px dashed var(--p-border);color:var(--p-text2)}
+.var-tag.rec{border-style:solid;border-color:var(--p-brand-line);color:var(--p-brand);background:var(--p-brand-soft)}
+.var-tag.expl{border-color:var(--p-warning);color:var(--p-warning)}
+
+/* tables */
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--p-surface);border:1px solid var(--p-border);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--p-border-subtle);line-height:1.45}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--p-muted);background:var(--p-raised);font-weight:700}
+.tbl td{color:var(--p-text2)}
+.tbl td:first-child{color:var(--p-text);font-weight:600;white-space:nowrap;flex:none}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .es{color:var(--p-text2)}
+.callout{border-left:3px solid var(--p-brand);background:var(--p-brand-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;line-height:1.55;color:var(--p-text2)}
+.callout.warn{border-color:var(--p-warning);background:var(--p-warning-soft)}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.map .m{background:var(--p-surface);border:1px solid var(--p-border);border-radius:12px;padding:14px}
+.map .m .n{font-family:var(--font-mono);font-size:11px;color:var(--p-brand)}
+.map .m h3{font-size:13.5px;font-weight:700;margin:4px 0 6px}
+.map .m p{font-size:12.5px;line-height:1.5;color:var(--p-text2)}
+.kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--p-border);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--p-raised)}
+.b{flex-shrink:0}.modal-actions .row{flex-wrap:wrap;justify-content:flex-end}.keyset .k{white-space:nowrap}
+.doc .ic{width:1em;height:1em;display:inline-block;vertical-align:-2px}.doc svg.ic{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 12 0v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/><path d="M22 21v-2a6 6 0 0 0-4-5.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M3 8V6a2 2 0 0 1 2-2h12"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v1"/><path d="M14 20h1"/><path d="M20 20h.01"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-receive" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 0-20c5.5 0 10 3.5 10 8 0 2.5-2 4-4 4h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12"/><path d="M6 22V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v18"/><path d="M6 12h8"/><path d="M14 8h2a2 2 0 0 1 2 2v6a2 2 0 0 0 4 0V9l-3-3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8.5 14.7A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.4L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 18 3-11 5 4 2-7 2 7 5-4 3 11Z"/><path d="M2 18h20"/></symbol>
+  <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.9 8.6a4 4 0 0 1 4.8-4.8 4 4 0 0 1 6.7 0 4 4 0 0 1 4.8 4.8 4 4 0 0 1 0 6.7 4 4 0 0 1-4.8 4.8 4 4 0 0 1-6.7 0 4 4 0 0 1-4.8-4.8 4 4 0 0 1 0-6.7Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M4.9 4.9a10 10 0 0 0 0 14.2"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+  <symbol id="i-pin-off" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"/><path d="m2 2 20 20"/><path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
+  <symbol id="i-at-sign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+  <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+  <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-check-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+</svg>
+
+<div class="studio"><aside class="studio-panel"><div class="studio-brand"><div class="studio-mark">P</div><div><div class="studio-name">Pacto</div><div class="studio-sub">Pimlico API key · #679</div></div><span class="studio-round">#678</span></div>
+<div class="studio-label">Theme <span>default Slate</span></div><div class="theme-list">
+<button class="theme-chip is-active" data-act="theme" data-theme="slate"><span class="sw" style="background:#7AA3FF"></span>Slate<span class="th-val">slate</span></button>
+<button class="theme-chip" data-act="theme" data-theme="fog"><span class="sw" style="background:#0E7490"></span>Harbor Fog<span class="th-val">fog</span></button>
+<button class="theme-chip" data-act="theme" data-theme="nightwatch"><span class="sw" style="background:#F2B45E"></span>Night Watch<span class="th-val">nightwatch</span></button>
+<button class="theme-chip" data-act="theme" data-theme="trench"><span class="sw" style="background:#2DE1C2"></span>Trench<span class="th-val">trench</span></button>
+<button class="theme-chip" data-act="theme" data-theme="brine"><span class="sw" style="background:#FF7A59"></span>Brine<span class="th-val">brine</span></button>
+</div><div class="studio-label">Screens <span>7</span></div><nav class="studio-nav" aria-label="Screens"></nav>
+<div class="studio-foot">Design for review · pacto-app #679. Fake keys only: inputs show dots, saved keys show last 4. Icons are inline SVG.</div></aside>
+<main class="studio-stage" id="stage"><div class="stage-meta"><span>1440 × 900</span><span>·</span><span id="fitLabel">100%</span></div><div class="frame-hold" id="frameHold"><div class="frame-scaler" id="frameScaler"><div class="app-shell" id="appRoot" data-theme="slate" style="display:block"></div></div></div></main></div>
+<script>
+const ic = (n, cls='') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PIMLICO = 'https://dashboard.pimlico.io/';
+const MASK = '••••••••••••••••••••';
+const LAST4 = 'pim_••••••••7K2Q';
+
+function getKeyLink(label='Get a Pimlico key'){
+  return `<a class="link" href="${PIMLICO}" target="_blank" rel="noopener noreferrer">${label}${ic('external')}<span class="sr" style="position:absolute;left:-9999px"> (opens in your browser)</span></a>`;
+}
+function input({state='empty', focus=false, value}={}){
+  const cls = ['inp', focus?'focus':'', state==='invalid'||state==='format'?'err':'', state==='unreachable'?'warn':'', state==='valid'?'ok':''].filter(Boolean).join(' ');
+  let inner;
+  if(state==='empty') inner = `<span class="val ph">pim_…${focus?'<span class="caret"></span>':''}</span>`;
+  else inner = `<span class="val">${value ?? MASK}<span class="caret"></span></span>`;
+  const inv = (state==='invalid'||state==='format') ? ' aria-invalid="true"' : '';
+  return `<div class="${cls}" role="textbox" aria-label="Pimlico API key, hidden"${inv}>${inner}<span class="eye" title="Show key (only while typing)">${ic('eye')}</span></div>`;
+}
+function stateMsg(state, ctx){
+  switch(state){
+    case 'testing': return `<p class="msg info" role="status"><span class="spin" aria-hidden="true"></span>Checking this key with Pimlico…</p>`;
+    case 'valid': return `<p class="msg ok" role="status">${ic('check-circle')}Key works. Saved encrypted on this device.</p>`;
+    case 'invalid': return `<p class="msg err" role="alert">${ic('alert')}Pimlico didn't accept this key, so it wasn't saved. Check that you copied the whole key.</p>`;
+    case 'format': return `<p class="msg err" role="alert">${ic('alert')}Paste the API key, not a URL.</p>`;
+    case 'unreachable': return `<p class="msg warn" role="alert">${ic('alert')}Couldn't reach Pimlico to check this key. Check your connection and try again, or save it without checking.</p>`;
+    default: return `<p class="hint">Pacto checks the key with Pimlico before saving it.</p>`;
+  }
+}
+function secureNote(){
+  return `<p class="secure">${ic('lock')}Stored encrypted on this device with your PIN. Unreadable while Pacto is locked.</p>`;
+}
+function cap(title, sub, pill, pillCls=''){
+  return `<div class="mock-cap"><div><span class="t">${title}</span>${sub?` <span class="s">· ${sub}</span>`:''}</div>${pill?`<span class="state-pill ${pillCls}">${pill}</span>`:''}</div>`;
+}
+function screenContext(){
+  return `<div class="doc"><div class="doc-inner">
+  <div class="doc-kicker">pacto-app #679 · part of epic #678 · design for review</div>
+  <h1>Pimlico API key: where users add it</h1>
+  <p class="lead">Today the only place to enter a Pimlico key is buried in a squad's Settings → Network → “Sponsored gas”, so a user with no squads can't reach it. This design puts the key in three places a user actually sees: an optional step on first entry, account Settings → EVM, and a prompt that appears when a sponsored action needs a key. The squad card is drawn as four variants because it is still undecided (pacto-deck#6).</p>
+
+  <div class="sec-title">Why a Pimlico key</div>
+  <div class="grid g3">
+    <div class="card"><h3>${ic('fuel')} Pimlico is the bundler</h3><p>Sponsored actions (minting a username NFT, address transfer, sponsored squad writes) are EIP‑4337 / EIP‑7702 UserOperations. Pimlico is the bundler that submits them. Pacto runs its own paymasters, so there is no sponsorship policy ID to enter, only the API key.</p></div>
+    <div class="card"><h3>${ic('database')} Alchemy / Pocket are reads only</h3><p>The Alchemy and Pocket buttons in Settings → EVM open signup pages for RPC providers used to <em>read</em> the chain. They never pay for or submit sponsored transactions. The new block says this plainly so the two aren't confused.</p></div>
+    <div class="card"><h3>${ic('user')} One key per account</h3><p>Each user adds their own key; release builds ship no shared key. One key per account, not per network (only Sepolia is sponsored today). The key is stored encrypted with the PIN‑derived key (#685).</p></div>
+  </div>
+
+  <div class="sec-title">Where the key appears</div>
+  <div class="map">
+    <div class="m"><div class="n">02</div><h3>Onboarding step</h3><p>Once, after “You're in” on first entry. Skippable with <strong>Skip for now</strong>. Never blocks the app.</p></div>
+    <div class="m"><div class="n">03</div><h3>Settings → EVM</h3><p>“Sponsored gas (Pimlico)” block under RPC API providers. The main place to add, test, replace or clear the key. Deep‑link target.</p></div>
+    <div class="m"><div class="n">04</div><h3>Just‑in‑time prompt</h3><p>When minting a username or another sponsored action has no key (<code>BUNDLER_CONFIG</code>). Catches anyone who skipped. Works with zero squads.</p></div>
+    <div class="m"><div class="n">05</div><h3>Squad Sponsored gas card</h3><p><strong>Undecided.</strong> Four variants A–D for research in pacto-deck#6. Stays as today until decided.</p></div>
+  </div>
+
+  <div class="sec-title">Decisions applied (owner, 2026‑12‑16)</div>
+  <div class="grid g2">
+    <div class="card"><ul>
+      <li>Onboarding step is <strong>skippable</strong>; the just‑in‑time prompt catches anyone who skipped.</li>
+      <li><strong>No shared release key</strong>; each user adds their own.</li>
+      <li><strong>One key per account</strong>; no network picker on this field.</li>
+      <li>Key <strong>encrypted at rest</strong>; UI says it is stored encrypted on this device and unreadable while locked.</li>
+    </ul></div>
+    <div class="card"><ul>
+      <li><strong>Save tests the key live</strong> against Pimlico. A rejected key isn't saved.</li>
+      <li>If Pimlico can't be reached, offer <strong>Save anyway</strong>.</li>
+      <li>Every place the key is entered has a <strong>“Get a Pimlico key”</strong> link to dashboard.pimlico.io.</li>
+      <li>Squad key box: <strong>undecided</strong>; all options drawn, none treated as chosen.</li>
+    </ul></div>
+  </div>
+
+  <div class="sec-title">Today → proposed</div>
+  <table class="tbl"><thead><tr><th>Surface</th><th>Today (main @ 109f2756)</th><th>Proposed</th></tr></thead><tbody>
+    <tr><td>First entry</td><td>No step. welcome → create/import → PIN → confirm → “You're in” → app.</td><td>Optional Pimlico step after “You're in”, before the app (after backup verification for new accounts).</td></tr>
+    <tr><td>Settings → EVM</td><td>“RPC API Providers”: Alchemy | Pocket buttons that only open signup pages.</td><td>Adds “Sponsored gas (Pimlico)” block with status, masked entry, test, replace, clear.</td></tr>
+    <tr><td>Mint error</td><td>Toast: “Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.” Not clickable; “Status” is stale.</td><td>Modal with inline key entry, Get a Pimlico key, Open Settings, and retry of the mint after saving.</td></tr>
+    <tr><td>Squad card</td><td>Password input, Save / Cancel / Clear, “Pimlico ready” / “Not configured”, Get a Pimlico key.</td><td>Unchanged until pacto-deck#6 decides among A–D.</td></tr>
+  </tbody></table>
+  </div></div>`;
+}
+
+function authWall(){ return `<aside class="auth-wall" aria-hidden="true"><div class="art"></div><div class="cap">Auth atmosphere (photo wall)</div></aside>`; }
+
+function onboardingStep(state){
+  const pills = {empty:['Empty',''],filled:['Pasted',''],testing:['Testing',''],valid:['Valid · saved','ok'],invalid:['Invalid key','err'],format:['Format error','err'],unreachable:['Pimlico unreachable','warn']};
+  const [pill, pc] = pills[state];
+  let primary, secondary = `<button class="b b-ghost">Skip for now</button>`;
+  const busy = state==='testing';
+  if(state==='testing') primary = `<button class="b b-primary is-disabled" disabled><span class="spin"></span>Checking…</button>`;
+  else if(state==='valid') primary = `<button class="b b-primary">Continue ${ic('arrow-right')}</button>`;
+  else if(state==='unreachable') primary = `<button class="b b-primary">${ic('refresh')}Try again</button>`;
+  else if(state==='empty') primary = `<button class="b b-primary is-disabled" disabled>Test &amp; save</button>`;
+  else primary = `<button class="b b-primary">Test &amp; save</button>`;
+  const extra = state==='unreachable' ? `<button class="b b-secondary">Save anyway</button>` : '';
+  const showInput = state!=='valid';
+  return `<div class="mock">${cap('Onboarding', 'after “You\'re in”', pill, pc)}
+    <div class="auth">
+      <div class="auth-panel">
+        <div class="step">
+          <div class="step-top"><span class="step-ind">Optional setup</span><button class="b b-ghost b-sm">Skip for now</button></div>
+          <div class="step-ic">${ic('fuel')}</div>
+          <h2>Add a Pimlico key</h2>
+          <p class="sub">Pimlico lets Pacto send sponsored transactions for you, so you don't need ETH to get started.</p>
+          <ul class="unlocks">
+            <li>${ic('badge-check')}<span>Mint your username NFT without holding ETH.</span></li>
+            <li>${ic('send')}<span>Send sponsored actions such as address transfers.</span></li>
+            <li>${ic('key')}<span>Free to create on Pimlico. You can add it later in Settings → EVM.</span></li>
+          </ul>
+          ${showInput ? `<div class="field-head"><label class="lbl">Pimlico API key</label>${getKeyLink()}</div>
+          ${input({state: state==='filled'?'pasted':state, focus: state==='empty'||state==='invalid'})}
+          ${stateMsg(state)}` : `<div class="keyset"><span class="k">${LAST4}</span><span class="badge ok"><span class="dot"></span>Key works · saved</span></div>${stateMsg('valid')}<p class="hint" style="margin-top:8px">${getKeyLink('Manage keys on Pimlico')}</p>`}
+          <div class="step-actions">${primary}${extra}${state==='valid'?'':secondary}</div>
+          ${secureNote()}
+        </div>
+      </div>
+      ${authWall()}
+    </div></div>`;
+}
+
+function screenOnboarding(){
+  const states = ['empty','testing','valid','invalid','unreachable'];
+  return `<div class="doc"><div class="doc-inner">
+  <div class="doc-kicker">02 · Onboarding</div>
+  <h1>Optional Pimlico step on first entry</h1>
+  <p class="lead">Shown once per account after the “You're in” success beat and before the app. Skippable from the top corner or the bottom button. For a newly created account, backup verification runs first; the Pimlico step follows it and never stacks on top of it.</p>
+  <div class="flow"><span class="n">Welcome</span><span class="a">→</span><span class="n">Create / import</span><span class="a">→</span><span class="n">Create PIN</span><span class="a">→</span><span class="n">Confirm PIN</span><span class="a">→</span><span class="n">You're in</span><span class="a">→</span><span class="n">Backup check (new accounts)</span><span class="a">→</span><span class="n on">Pimlico key (optional)</span><span class="a">→</span><span class="n">App</span></div>
+
+  <div class="sec-title">Before the step <span class="tag">existing screen</span></div>
+  <div class="grid g3">
+    <div class="mock">${cap('PIN success', 'existing', 'You\'re in', 'ok')}<div class="auth" style="min-height:300px"><div class="auth-panel"><div class="mini-success"><div class="ok-ic">${ic('check')}</div><h3>You're in</h3><p>Next, save your recovery phrase so you can get back in.</p><p class="muted" style="font-size:12px">Continuing…</p></div></div>${authWall()}</div></div>
+    <div class="card" style="grid-column:span 2"><h3>Placement notes</h3><ul>
+      <li>#682 asks for the step “in the app shell”; this brief asks for it after PIN success, before entering the app. Drawn as a full‑screen step in the auth layout, which keeps the flow linear. If the owner prefers it inside the app shell, the same card can open as a modal over the app.</li>
+      <li>Shown to new and imported accounts, and once to existing accounts that have never seen it.</li>
+      <li>If a key is already configured (stored, or an operator key in debug builds), the step is skipped.</li>
+      <li>Skipping or saving marks the per‑account “seen” flag. The step never reappears; the just‑in‑time prompt covers later.</li>
+    </ul></div>
+  </div>
+
+  <div class="sec-title">States</div>
+  <div class="grid g2">
+    ${states.map(s=>`<div>${onboardingStep(s)}<p class="fig-note">${{
+      empty:'Empty: input focused, “Test &amp; save” disabled until something is pasted. The eye reveals the draft only while typing.',
+      testing:'Testing: primary shows progress; Skip stays available so the step never traps the user.',
+      valid:'Valid: key saved encrypted; the field is replaced by the masked saved key (last 4 only). Continue enters the app.',
+      invalid:'Invalid key: Pimlico rejected it, nothing saved. Error announced with role=alert; focus returns to the input.',
+      unreachable:'Pimlico unreachable: warning, “Try again” primary, “Save anyway” secondary. Save anyway stores the key without the live check.'}[s]}</p></div>`).join('')}
+    <div>${onboardingStep('format')}<p class="fig-note">Format error (before any network call): the pasted text is a URL. Same check as <code>classifyPimlicoApiKey</code> today.</p></div>
+  </div>
+  </div></div>`;
+}
+function settingsSide(){
+  return `<nav class="stg-side" aria-label="Settings sections"><ul>${['Nostr','EVM','App','Notifications','Commons','Experimental','Security & Backup','Dangerzone'].map(s=>`<li class="${s==='EVM'?'on':''}">${s}</li>`).join('')}</ul></nav>`;
+}
+function pimBlock(state){
+  const head = (badge)=>`<div class="pim-head"><div><h3>${ic('fuel')}Sponsored gas (Pimlico)</h3><p class="pim-desc">Your Pimlico key lets Pacto send sponsored transactions, such as minting your username NFT, without ETH. Alchemy and Pocket are only for reading the chain. One key per account.</p></div>${badge||''}</div>`;
+  const foot = (right='')=>`<div class="pim-foot">${getKeyLink()}<span class="secure" style="margin:0">${ic('lock')}Stored encrypted on this device with your PIN.</span>${right}</div>`;
+  const entry = (st, primary, extra='')=>`<div class="pim-body"><label class="lbl">Pimlico API key</label>${input({state: st==='empty'?'empty':'pasted', focus: st==='empty'})}${stateMsg(st)}<div class="row" style="margin-top:12px">${primary}${extra}<button class="b b-ghost">Cancel</button></div></div>`;
+  let body='', badge='';
+  switch(state){
+    case 'none':
+      badge = `<span class="badge"><span class="dot"></span>Not configured</span>`;
+      body = `<div class="pim-body"><label class="lbl">Pimlico API key</label>${input({state:'empty'})}<p class="hint">Pacto checks the key with Pimlico before saving it.</p><div class="row" style="margin-top:12px"><button class="b b-primary is-disabled" disabled>Test &amp; save</button></div></div>`;
+      break;
+    case 'set':
+      badge = `<span class="badge ok"><span class="dot"></span>Your key is saved</span>`;
+      body = `<div class="pim-body"><div class="keyset"><span class="k" aria-label="Saved Pimlico key ending in 7K2Q">${LAST4}</span><div class="row"><button class="b b-secondary b-sm">Test</button><button class="b b-secondary b-sm">Replace</button><button class="b b-danger b-sm">Clear</button></div></div><p class="hint">Last checked just now · works. The full key is never shown again.</p></div>`;
+      break;
+    case 'replace':
+      badge = `<span class="badge ok"><span class="dot"></span>Your key is saved</span>`;
+      body = `<div class="pim-body"><div class="keyset" style="margin-bottom:12px"><span class="k">${LAST4}</span><span class="muted" style="font-size:12px">Current key · kept until the new one is saved</span></div><label class="lbl">New Pimlico API key</label>${input({state:'pasted', focus:true})}<p class="hint">Pacto checks the key with Pimlico before saving it.</p><div class="row" style="margin-top:12px"><button class="b b-primary">Test &amp; save</button><button class="b b-ghost">Cancel</button></div></div>`;
+      break;
+    case 'testing':
+      badge = `<span class="badge"><span class="dot"></span>Checking…</span>`;
+      body = entry('testing', `<button class="b b-primary is-disabled" disabled><span class="spin"></span>Checking…</button>`);
+      break;
+    case 'invalid':
+      badge = `<span class="badge"><span class="dot"></span>Not configured</span>`;
+      body = entry('invalid', `<button class="b b-primary">Test &amp; save</button>`);
+      break;
+    case 'unreachable':
+      badge = `<span class="badge warn"><span class="dot"></span>Not checked</span>`;
+      body = entry('unreachable', `<button class="b b-primary">${ic('refresh')}Try again</button>`, `<button class="b b-secondary">Save anyway</button>`);
+      break;
+    case 'savedanyway':
+      badge = `<span class="badge warn"><span class="dot"></span>Saved · not checked</span>`;
+      body = `<div class="pim-body"><div class="keyset"><span class="k">${LAST4}</span><div class="row"><button class="b b-secondary b-sm">Test</button><button class="b b-secondary b-sm">Replace</button><button class="b b-danger b-sm">Clear</button></div></div><p class="msg warn" role="status">${ic('alert')}Saved without checking because Pimlico couldn't be reached. Use Test when you're back online.</p></div>`;
+      break;
+    case 'cleared':
+      badge = `<span class="badge"><span class="dot"></span>Not configured</span>`;
+      body = `<div class="pim-body"><label class="lbl">Pimlico API key</label>${input({state:'empty'})}<p class="msg info" role="status">${ic('info')}Pimlico key cleared. Sponsored actions will ask for a key again.</p><div class="row" style="margin-top:12px"><button class="b b-primary is-disabled" disabled>Test &amp; save</button></div></div>`;
+      break;
+    case 'locked':
+      badge = `<span class="badge"><span class="dot"></span>Locked</span>`;
+      body = `<div class="pim-body"><div class="keyset"><span class="row muted" style="font-size:13px">${ic('lock')}Unlock Pacto to view or change your Pimlico key.</span><button class="b b-secondary b-sm">Unlock</button></div></div>`;
+      break;
+    case 'operator':
+      badge = `<span class="badge"><span class="dot"></span>Using an operator key</span>`;
+      body = `<div class="pim-body"><label class="lbl">Pimlico API key</label>${input({state:'empty'})}<p class="hint">This debug build uses a key from the operator environment. Saving your own key replaces it for this account.</p><div class="row" style="margin-top:12px"><button class="b b-primary is-disabled" disabled>Test &amp; save</button></div></div>`;
+      break;
+  }
+  return `<section class="pim ${state===`deeplink`?`hl`:``}" aria-labelledby="pim-h">${head(badge)}${body}${foot()}</section>`;
+}
+function settingsPage(state, opts={}){
+  const st = state==='deeplink' ? 'none' : state;
+  return `<div class="stg">
+    <header class="stg-head"><span class="back">${ic('arrow-left')}</span><h1>Settings</h1>${opts.deeplink?`<span class="state-pill">Opened from “Open Settings”</span>`:''}</header>
+    <div class="stg-body">${settingsSide()}
+      <div class="stg-main">
+        <div class="stg-sec-h">EVM</div>
+        <section class="blk"><div class="fld-row"><div class="fld"><span class="lbl">Preferred network</span><div class="sel">Sepolia${ic('chevron-down')}</div></div><div class="fld"><span class="lbl">Enabled networks</span><div class="sel">3 networks${ic('chevron-down')}</div></div></div></section>
+        <section class="blk">
+          <div class="blk-h"><h2>RPC endpoints</h2></div>
+          <div class="blk-h" style="margin-top:6px"><h3>Personal RPC</h3><button class="b b-secondary b-sm">Add RPC</button></div>
+          <p class="hint" style="margin-bottom:12px">No personal RPC endpoints yet.</p>
+          <div class="fld"><span class="lbl">Default RPC</span><div class="sel">Curated defaults${ic('chevron-down')}</div></div>
+          <div class="blk-h" style="margin-top:18px;margin-bottom:0"><h3>RPC API Providers</h3><div class="prov"><button class="b b-secondary b-sm">Alchemy ${ic('external')}</button><span class="sep">|</span><button class="b b-secondary b-sm">Pocket ${ic('external')}</button></div></div>
+          <p class="hint">For reading the chain only. Not used for sponsored transactions.</p>
+        </section>
+        ${state==='deeplink' ? pimBlock(`deeplink`).replace('class="pim "','class="pim hl"') : pimBlock(st)}
+      </div>
+    </div></div>`;
+}
+function screenSettings(){
+  const list = [
+    ['none','No key','Empty field, “Not configured”. Test &amp; save disabled until a key is pasted.'],
+    ['set','Key set','Masked with last 4 only. Test re‑checks the saved key; Replace keeps the old key until the new one passes; Clear removes it.'],
+    ['replace','Replacing','New key entry above the actions; the current key stays active until the new one is saved.'],
+    ['testing','Testing','Live check in progress. Cancel is disabled while checking (or cancels the check without saving).'],
+    ['invalid','Invalid key','Pimlico rejected the key; nothing saved. Inline error, input marked invalid.'],
+    ['unreachable','Pimlico unreachable','Try again, or Save anyway.'],
+    ['savedanyway','Saved anyway','Saved without the live check; badge says “not checked” and offers Test.'],
+    ['cleared','Cleared','Back to the empty state with a confirmation message.'],
+    ['locked','App locked','Key unreadable while locked (#685). No status or last‑4 shown until unlock.'],
+    ['operator','Operator key (debug only)','Debug builds may resolve an operator env key; status says so. Release builds never show this.'],
+    ['deeplink','Deep link','Opened from onboarding, the just‑in‑time prompt or a squad link: scrolled to the block, highlighted briefly.']
+  ];
+  return `<div class="doc"><div class="doc-inner">
+  <div class="doc-kicker">03 · Settings → EVM</div>
+  <h1>“Sponsored gas (Pimlico)” in account Settings</h1>
+  <p class="lead">Placed right after the existing “RPC API Providers” block in the EVM section, using the same section headings, <code>.ui-input</code> and button styles. The main place to manage the key, reachable with no squads.</p>
+  <div class="grid g2">
+  ${list.map(([s,t,n])=>`<div><div class="mock">${cap('Settings → EVM', t, t, s==='set'?'ok':(s==='invalid'?'err':(s==='unreachable'||s==='savedanyway'?'warn':'')))}${settingsPage(s,{deeplink:s==='deeplink'})}</div><p class="fig-note"><strong>${t}.</strong> ${n}</p></div>`).join('')}
+  </div>
+  </div></div>`;
+}
+function profileBehind(extra=''){
+  return `<div class="prof"><div class="prof-rail">${ic('message')}${ic('users')}${ic('globe')}${ic('user')}</div>
+  <div class="prof-main"><div class="prof-card">
+    <h2>Claim your unique name</h2><p class="sub">Claiming a unique name also sponsors your on-chain transactions.</p>
+    <label class="lbl">Username</label>
+    <div class="uname-row"><div class="inp"><span class="val">dexter_test</span><span class="msg ok" style="margin:0;font-size:12px">${ic('check')}Available</span></div><button class="b b-primary ${extra==='claiming'?'is-disabled':''}">${extra==='claiming'?'Claiming…':'Claim'}</button></div>
+    <p class="hint">Any non-empty name up to 64 characters (case-sensitive).</p>
+    ${extra==='claimed'?`<p class="msg ok" role="status">${ic('check-circle')}Username claimed via sponsored transaction.</p>`:''}
+    ${extra==='inline'?inlinePrompt():''}
+  </div></div></div>`;
+}
+function jitModal(state, opts={}){
+  let actions, body;
+  if(state==='success'){
+    return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="jit-t">
+      <div class="step-ic" style="background:var(--p-success-soft);color:var(--p-success)">${ic('check')}</div>
+      <h2 id="jit-t">Pimlico key saved</h2>
+      <p class="sub">Sponsored transactions are ready. Continue to mint <strong>@dexter_test</strong>?</p>
+      <div class="modal-actions"><button class="b b-secondary">Not now</button><button class="b b-primary">Mint @dexter_test</button></div>
+    </div></div>`;
+  }
+  if(state==='retrying'){
+    return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="jit-t" aria-busy="true">
+      <h2 id="jit-t">Minting @dexter_test…</h2>
+      <p class="sub" role="status"><span class="spin"></span> &nbsp;Sending the sponsored claim with your Pimlico key.</p>
+    </div></div>`;
+  }
+  const primary = state==='testing' ? `<button class="b b-primary is-disabled" disabled><span class="spin"></span>Checking…</button>`
+    : state==='unreachable' ? `<button class="b b-primary">${ic('refresh')}Try again</button>`
+    : state==='empty' ? `<button class="b b-primary is-disabled" disabled>Test, save &amp; continue</button>`
+    : `<button class="b b-primary">Test, save &amp; continue</button>`;
+  const anyway = state==='unreachable' ? `<button class="b b-secondary">Save anyway</button>` : '';
+  return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="jit-t" aria-describedby="jit-d">
+    <button class="x" aria-label="Close">${ic('x')}</button>
+    <div class="step-ic" style="width:42px;height:42px;margin-bottom:12px">${ic('fuel')}</div>
+    <h2 id="jit-t">Add a Pimlico key to mint your username</h2>
+    <p class="sub" id="jit-d">Minting a username is a sponsored transaction, and this account doesn't have a Pimlico key yet.${opts.skipped?' You skipped this during setup.':''} Add one here and the mint continues.</p>
+    ${opts.nosquads?`<p class="hint" style="margin:-8px 0 14px">${ic('info')} Works without joining a squad. The key belongs to this account.</p>`:''}
+    <div class="field-head"><label class="lbl">Pimlico API key</label>${getKeyLink()}</div>
+    ${input({state: state==='empty'?'empty':'pasted', focus: state==='empty'||state==='invalid'})}
+    ${stateMsg(state)}
+    ${secureNote()}
+    <div class="modal-actions between"><button class="b b-ghost">Open Settings</button><div class="row">${anyway}<button class="b b-secondary">Not now</button>${primary}</div></div>
+  </div></div>`;
+}
+function inlinePrompt(){
+  return `<div class="inline-prompt" role="region" aria-label="Pimlico key needed">
+    <div class="row" style="justify-content:space-between"><strong style="font-size:13.5px">${ic('fuel')} A Pimlico key is needed to mint</strong>${getKeyLink()}</div>
+    <div class="uname-row" style="margin-top:10px"><div style="flex:1">${input({state:'empty'})}</div><button class="b b-primary is-disabled" disabled>Test, save &amp; mint</button></div>
+    <p class="hint">Sponsored gas needs a Pimlico key. <a class="link" href="#">Open Settings</a></p>
+  </div>`;
+}
+function screenJit(){
+  const frames = [
+    ['empty','Prompt · no key', jitModal('empty',{nosquads:true, skipped:true}), 'User with no squads who skipped onboarding. Pre‑check: shown when Claim is pressed and no key is set, before a failed request.'],
+    ['invalid','Invalid key', jitModal('invalid'), 'Rejected by Pimlico; nothing saved; the mint is not retried.'],
+    ['unreachable','Pimlico unreachable', jitModal('unreachable'), 'Try again or Save anyway; after Save anyway the mint continues.'],
+    ['success','Saved · continue mint', jitModal('success'), 'Success path back into the mint. Focus lands on “Mint @username”.'],
+    ['retrying','Retrying mint', jitModal('retrying'), 'The original claim resumes with the saved name; the user does not retype it.'],
+    ['claimed','Minted', '', 'Claim form shows the existing success message.'],
+  ];
+  return `<div class="doc"><div class="doc-inner">
+  <div class="doc-kicker">04 · Just‑in‑time prompt</div>
+  <h1>Ask for the key when a sponsored action needs it</h1>
+  <p class="lead">Replaces today's dead‑end toast when a username claim (or address transfer, or another sponsored action) has no Pimlico key (<code>BUNDLER_CONFIG</code>). A modal with inline entry, the Pimlico link, Open Settings, and a path back into the mint. Works for users with zero squads.</p>
+
+  <div class="sec-title">Replacing the stale error copy</div>
+  <div class="grid g2">
+    <div class="card"><h3>Today</h3><div class="toast old">${ic('alert')}<span>Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.</span></div><p class="fig-note">“Status” no longer exists, the text isn't clickable, and PR #564's “Open Sponsored gas” action does nothing with no squads.</p></div>
+    <div class="card"><h3>Proposed fallback toast <span class="tag">only if the modal can't open</span></h3><div class="toast">${ic('fuel')}<span>Sponsored gas needs a Pimlico key.</span><button class="b b-secondary b-sm">Add key</button></div><p class="fig-note">Normally the modal opens instead of any toast. “Add key” opens the same modal. EN/ES strings in the copy deck.</p></div>
+  </div>
+
+  <div class="sec-title">Modal flow</div>
+  <div class="grid g2">
+  ${frames.map(([s,t,m,n])=>`<div><div class="mock">${cap('Profile → Username', t, t, s==='success'||s==='claimed'?'ok':(s==='invalid'?'err':(s==='unreachable'?'warn':'')))}<div style="position:relative">${profileBehind(s==='claimed'?'claimed':'')}${m}</div></div><p class="fig-note"><strong>${t}.</strong> ${n}</p></div>`).join('')}
+  </div>
+
+  <div class="sec-title">Alternative: inline prompt under the claim form <span class="tag">alternative</span></div>
+  <div class="grid g2">
+    <div class="mock">${cap('Profile → Username', 'inline variant', 'Alternative')}${profileBehind('inline')}</div>
+    <div class="card"><h3>Why the modal is recommended</h3><ul><li>The same prompt must serve other sponsored actions (address transfer, squad writes) that have no claim form to attach to.</li><li>A modal puts focus straight on the key field and announces itself as a dialog.</li><li>The inline version is kept as an option if the owner prefers not to cover the form.</li></ul></div>
+  </div>
+  </div></div>`;
+}
+function rpcCard(){
+  return `<div class="asset"><div class="asset-h"><h3>Chain RPC</h3><button class="b b-ghost b-sm" aria-label="Edit chain RPC">${ic('pencil')}</button></div>
+  <dl style="margin:10px 0 0;font-size:13px"><span class="muted">RPC</span> <strong>Public default</strong></dl>
+  <div class="row" style="margin-top:10px"><button class="b b-secondary b-sm">Add custom RPC</button></div>
+  <div class="foot"><span>Get an API key:</span><a class="link" href="#">Alchemy</a><span>·</span><a class="link" href="#">Pocket</a></div>
+  <p class="hint">Squad RPC endpoints are shared with all members. Your Settings default is a private fallback only.</p></div>`;
+}
+function squadCard(v){
+  const edit = `<button class="b b-ghost b-sm" aria-label="Edit Pimlico API key">${ic('pencil')}</button>`;
+  switch(v){
+    case 'today': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3>${edit}</div><p class="hint">Zero-ETH squad EVM writes use Pimlico. Save a key here. Repo-root .env PIMLICO_API_KEY is an optional fallback. Do not paste that key or a Pimlico URL into chain RPC.</p><p class="status ok">Pimlico ready</p><div class="foot">${getKeyLink()}</div></div>`;
+    case 'A': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3><span class="badge">Personal key</span></div><p class="hint">Sponsored squad writes use your own Pimlico key, the bundler that submits them. The squad sponsor pool pays the gas itself.</p><p class="status ok">Pimlico ready · your key ending in 7K2Q</p><div class="foot">${getKeyLink()}<a class="link" href="#">${ic('settings')}Manage in Settings</a></div></div>`;
+    case 'A0': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3><span class="badge">Personal key</span></div><p class="hint">Sponsored squad writes use your own Pimlico key, the bundler that submits them. The squad sponsor pool pays the gas itself.</p><p class="status">Not configured</p><div class="foot">${getKeyLink()}<a class="link" href="#">${ic('settings')}Add in Settings</a></div></div>`;
+    case 'B': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3>${edit}</div><p class="hint">Sponsored squad writes use your own Pimlico key. This is the same personal key as Settings → EVM; changing it here changes it there.</p>
+      <label class="flabel">Pimlico API key</label>${input({state:'empty'})}<p class="hint">Pacto checks the key with Pimlico before saving it.</p>
+      <div class="row" style="margin-top:10px"><button class="b b-primary b-sm is-disabled" disabled>Test &amp; save</button><button class="b b-secondary b-sm">Cancel</button><button class="b b-ghost b-sm">Clear</button></div>
+      <div class="foot">${getKeyLink()}<a class="link" href="#">${ic('settings')}Also in Settings → EVM</a></div></div>`;
+    case 'C': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3><span class="var-tag expl">Exploratory</span></div><p class="hint">A squad admin could save a Pimlico key shared with all members for this squad's sponsored writes.</p>
+      <p class="status ok">Squad key set by an admin · ending in 3F9A</p>
+      <div class="row" style="margin-top:10px"><button class="b b-secondary b-sm">Replace squad key</button><button class="b b-ghost b-sm">Remove</button></div>
+      <div class="foot"><span>Shared with all members. Your personal key in Settings is used when no squad key is set.</span></div></div>`;
+    case 'D': return `<div class="asset" style="border-style:dashed;opacity:.85"><div class="asset-h"><h3 class="muted">Sponsored gas</h3><span class="badge">Removed</span></div><p class="hint">Card removed. Nothing shown here; the key lives only in Settings → EVM. Any link that pointed here (PR #564) is redirected to Settings → EVM.</p></div>`;
+  }
+}
+function squadPage(v){
+  return `<div class="sq"><aside class="sq-side"><div class="sqn">Pacto Core ${ic('chevron-down')}</div><ul><li># announcements</li><li># general</li><li>governance</li><li class="on">settings</li></ul></aside>
+  <div class="sq-main"><div class="sq-tabs"><span>About</span><span>Members</span><span class="on">Network</span><span>Invites</span></div>${rpcCard()}${squadCard(v)}</div></div>`;
+}
+function screenSquad(){
+  const vars = [
+    ['A','A · Read‑only status + link to Settings','rec','Recommended for review, not decided','Shows “Pimlico ready” / “Not configured” and a “Manage in Settings” link. No edit, save or clear here. One place to edit; fits one key per account. Cost: one extra hop for admins used to this spot.'],
+    ['B','B · Editable in both places','','Undecided option','Keeps today\'s editor and adds the same editor in Settings. Both read and write the same personal key, so the copy must say so. Two places to maintain.'],
+    ['C','C · Squad‑shared key','expl','Exploratory · undecided','An admin saves a key shared with all members. Same leak and revocation risk as #228, needs new storage and permissions, and sits awkwardly with “each user adds their own key”.'],
+    ['D','D · Card removed','','Undecided option','Simplest, but loses the squad‑level status that squad setup and sponsored writes refer to, and the PR #564 deep link needs a new target.']
+  ];
+  return `<div class="doc"><div class="doc-inner">
+  <div class="doc-kicker">05 · Squad Settings → Network → Sponsored gas</div>
+  <h1>Squad “Sponsored gas” card: variants A–D</h1>
+  <div class="callout warn" style="margin-top:12px"><strong>Undecided.</strong> The owner asked for follow‑up research (pacto-deck#6). All four options are drawn; A is recommended in the rationale but is not treated as chosen. Until decided, the card keeps working as it does today (#684).</div>
+  <div class="sec-title">Today <span class="tag">reference</span></div>
+  <div class="grid g2"><div class="mock">${cap('Squad → settings → Network', 'today', 'Current')}${squadPage('today')}</div>
+  <div class="card"><h3>What today's card does</h3><ul><li>Writes the <strong>current account's</strong> key, not a squad‑shared one.</li><li>Only reachable inside a squad, which is why Settings gets the field.</li><li>Hint text mentions the repo‑root <code>.env</code> fallback, which is operator/debug only.</li><li>Sits under the squad Chain RPC card, whose endpoints <em>are</em> shared with members.</li></ul></div></div>
+  <div class="sec-title">Variants</div>
+  <div class="grid g2">
+    ${vars.map(([v,t,cls,tag,n])=>`<div><div class="mock">${cap('Squad → settings → Network', t, tag, cls==='rec'?'ok':'')}${squadPage(v)}</div><p class="fig-note"><span class="var-tag ${cls}">${tag}</span> <strong>${t}.</strong> ${n}</p></div>`).join('')}
+    <div><div class="mock">${cap('Squad → settings → Network', 'A · not configured', 'Recommended for review')}${squadPage('A0')}</div><p class="fig-note"><span class="var-tag rec">A</span> <strong>Not configured state.</strong> Link reads “Add in Settings” and deep‑links to the Settings → EVM Pimlico block.</p></div>
+  </div>
+  </div></div>`;
+}
+const COPY = [
+ ['Onboarding','Title','Add a Pimlico key','Añade una clave de Pimlico'],
+ ['Onboarding','Body','Pimlico lets Pacto send sponsored transactions for you, so you don\'t need ETH to get started.','Pimlico permite que Pacto envíe transacciones patrocinadas por ti, así que no necesitas ETH para empezar.'],
+ ['Onboarding','Unlocks','Mint your username NFT without holding ETH.','Acuña tu NFT de nombre de usuario sin tener ETH.'],
+ ['Onboarding','Primary','Test &amp; save','Probar y guardar'],
+ ['Onboarding','Skip','Skip for now','Omitir por ahora'],
+ ['All entry points','Link','Get a Pimlico key','Obtener una clave de Pimlico'],
+ ['All entry points','Field label / placeholder','Pimlico API key · pim_…','Clave de API de Pimlico · pim_…'],
+ ['All entry points','Testing','Checking this key with Pimlico…','Comprobando esta clave con Pimlico…'],
+ ['All entry points','Valid','Key works. Saved encrypted on this device.','La clave funciona. Guardada cifrada en este dispositivo.'],
+ ['All entry points','Invalid key','Pimlico didn\'t accept this key, so it wasn\'t saved. Check that you copied the whole key.','Pimlico no aceptó esta clave, así que no se guardó. Revisa que la hayas copiado completa.'],
+ ['All entry points','Format: URL pasted','Paste the API key, not a URL.','Pega la clave de API, no una URL.'],
+ ['All entry points','Format: empty','Enter a Pimlico API key.','Introduce una clave de API de Pimlico.'],
+ ['All entry points','Unreachable','Couldn\'t reach Pimlico to check this key. Check your connection and try again, or save it without checking.','No se pudo conectar con Pimlico para comprobar esta clave. Revisa tu conexión e inténtalo de nuevo, o guárdala sin comprobar.'],
+ ['All entry points','Unreachable actions','Try again · Save anyway','Intentar de nuevo · Guardar de todos modos'],
+ ['All entry points','Security note','Stored encrypted on this device with your PIN. Unreadable while Pacto is locked.','Se guarda cifrada en este dispositivo con tu PIN. No se puede leer mientras Pacto está bloqueado.'],
+ ['Settings','Block title','Sponsored gas (Pimlico)','Gas patrocinado (Pimlico)'],
+ ['Settings','Description','Your Pimlico key lets Pacto send sponsored transactions, such as minting your username NFT, without ETH. Alchemy and Pocket are only for reading the chain. One key per account.','Tu clave de Pimlico permite que Pacto envíe transacciones patrocinadas, como acuñar tu NFT de nombre de usuario, sin ETH. Alchemy y Pocket solo sirven para leer la cadena. Una clave por cuenta.'],
+ ['Settings','Status','Your key is saved · Not configured · Saved · not checked · Using an operator key (debug)','Tu clave está guardada · Sin configurar · Guardada · sin comprobar · Usando una clave del operador (depuración)'],
+ ['Settings','Actions','Test · Replace · Clear · Cancel','Probar · Reemplazar · Borrar · Cancelar'],
+ ['Settings','Locked','Unlock Pacto to view or change your Pimlico key.','Desbloquea Pacto para ver o cambiar tu clave de Pimlico.'],
+ ['Settings','Cleared','Pimlico key cleared. Sponsored actions will ask for a key again.','Clave de Pimlico borrada. Las acciones patrocinadas volverán a pedir una clave.'],
+ ['Settings','RPC providers note','For reading the chain only. Not used for sponsored transactions.','Solo para leer la cadena. No se usa para transacciones patrocinadas.'],
+ ['Just‑in‑time','Title','Add a Pimlico key to mint your username','Añade una clave de Pimlico para acuñar tu nombre de usuario'],
+ ['Just‑in‑time','Body','Minting a username is a sponsored transaction, and this account doesn\'t have a Pimlico key yet. Add one here and the mint continues.','Acuñar un nombre de usuario es una transacción patrocinada y esta cuenta aún no tiene una clave de Pimlico. Añade una aquí y la acuñación continúa.'],
+ ['Just‑in‑time','No‑squads note','Works without joining a squad. The key belongs to this account.','Funciona sin unirte a un squad. La clave pertenece a esta cuenta.'],
+ ['Just‑in‑time','Actions','Test, save &amp; continue · Open Settings · Not now','Probar, guardar y continuar · Abrir Ajustes · Ahora no'],
+ ['Just‑in‑time','Saved','Pimlico key saved. Continue to mint @{username}?','Clave de Pimlico guardada. ¿Continuar para acuñar @{username}?'],
+ ['Just‑in‑time','Retrying','Minting @{username}… Sending the sponsored claim with your Pimlico key.','Acuñando @{username}… Enviando la solicitud patrocinada con tu clave de Pimlico.'],
+ ['Just‑in‑time','Fallback toast (replaces stale copy)','Sponsored gas needs a Pimlico key. [Add key]','El gas patrocinado necesita una clave de Pimlico. [Añadir clave]'],
+ ['Just‑in‑time','Stale copy removed','Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.','El gas patrocinado no está configurado. Añade una clave Pimlico en Estado → Gas patrocinado.'],
+ ['Squad card A','Status + link','Pimlico ready · your key ending in 7K2Q · Manage in Settings / Add in Settings','Pimlico listo · tu clave termina en 7K2Q · Gestionar en Ajustes / Añadir en Ajustes'],
+ ['Squad card B','Same‑key note','This is the same personal key as Settings → EVM; changing it here changes it there.','Es la misma clave personal que en Ajustes → EVM; si la cambias aquí, cambia allí.'],
+];
+function screenCopy(){
+  return `<div class="doc"><div class="doc-inner">
+  <div class="doc-kicker">06 · Copy deck &amp; states</div>
+  <h1>Copy deck (EN / ES) and state table</h1>
+  <p class="lead">Spanish drafted in Colombian Spanish, matching existing strings such as “Obtener una clave de Pimlico” and “Gas patrocinado”.</p>
+  <table class="tbl"><thead><tr><th>Surface</th><th>Element</th><th>English</th><th>Español</th></tr></thead><tbody>
+  ${COPY.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="es" lang="es">${r[3]}</td></tr>`).join('')}
+  </tbody></table>
+
+  <div class="sec-title">States across surfaces</div>
+  <table class="tbl"><thead><tr><th>State</th><th>Onboarding</th><th>Settings → EVM</th><th>Just‑in‑time prompt</th><th>Saved?</th></tr></thead><tbody>
+    <tr><td>Empty</td><td>Focused input; Test &amp; save disabled; Skip for now</td><td>“Not configured”; empty input</td><td>Focused input; primary disabled</td><td>—</td></tr>
+    <tr><td>Format error</td><td>Inline error before any network call</td><td>Same</td><td>Same</td><td>No</td></tr>
+    <tr><td>Testing</td><td>“Checking…”; Skip still available</td><td>“Checking…”; badge “Checking…”</td><td>“Checking…”</td><td>Pending</td></tr>
+    <tr><td>Valid</td><td>Masked saved key; Continue</td><td>“Your key is saved”; masked last 4; Test / Replace / Clear</td><td>“Pimlico key saved” → Mint @name</td><td>Yes, encrypted</td></tr>
+    <tr><td>Invalid key</td><td>Error; focus back to input</td><td>Error; previous key kept if replacing</td><td>Error; mint not retried</td><td>No</td></tr>
+    <tr><td>Unreachable</td><td>Warning; Try again / Save anyway</td><td>Same</td><td>Same</td><td>Only with Save anyway</td></tr>
+    <tr><td>Saved anyway</td><td>Continues to app</td><td>Badge “Saved · not checked”; Test offered</td><td>Continues to mint</td><td>Yes, unchecked</td></tr>
+    <tr><td>Locked</td><td>Not reachable (step runs unlocked)</td><td>“Unlock Pacto to view or change your Pimlico key.”</td><td>Not reachable</td><td>Unreadable</td></tr>
+  </tbody></table>
+
+  <div class="sec-title">Accessibility</div>
+  <div class="grid g3">
+    <div class="card"><h3>Focus</h3><ul><li>Focus moves to the key input when a step, block editor or modal opens; deep links focus the Pimlico block heading.</li><li>Modal traps focus; <span class="kbd">Esc</span> = Not now; focus returns to Claim on close.</li><li>After an error, focus returns to the input. After saving in the prompt, focus lands on “Mint @username”.</li><li>Visible focus ring uses the theme brand (2px, offset 2px).</li></ul></div>
+    <div class="card"><h3>Announcements</h3><ul><li>Errors use <code>role="alert"</code>; progress and success use <code>role="status"</code>.</li><li>Invalid inputs get <code>aria-invalid="true"</code> and <code>aria-describedby</code> pointing at the message.</li><li>The modal is <code>role="dialog"</code> with <code>aria-modal</code>, labelled by its title.</li><li>Status never relies on colour alone: each badge has text and an icon.</li></ul></div>
+    <div class="card"><h3>Never reveal the full key</h3><ul><li>Input is masked (<code>type="password"</code>, <code>autocomplete="off"</code>, spellcheck off).</li><li>The eye reveals only the draft being typed, never a saved key.</li><li>Saved keys show at most the last 4 characters.</li><li>No key in URLs, toasts, logs, error text or analytics; paste of a URL is rejected with “Paste the API key, not a URL.”</li></ul></div>
+  </div>
+  </div></div>`;
+}
+function screenRationale(){
+  return `<div class="doc"><div class="doc-inner">
+  <div class="doc-kicker">07 · Rationale</div>
+  <h1>Rationale, recommendations and open questions</h1>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>One shared key form</h3><p>Onboarding, Settings and the just‑in‑time prompt use the same field, link, live check and messages, so the behaviour is learned once and implemented once (backed by #680).</p></div>
+    <div class="card"><h3>“Test &amp; save” names the live check</h3><p>The button says what happens, which makes the testing and failure states expected rather than surprising.</p></div>
+    <div class="card"><h3>Skip is visible but quiet</h3><p>“Skip for now” appears both top‑right and under the primary button, as a ghost button, so it is easy to find without competing with saving.</p></div>
+    <div class="card"><h3>Save anyway is secondary</h3><p>When Pimlico can't be reached, “Try again” stays primary and “Save anyway” is secondary, so unchecked keys are a deliberate choice. Saved‑anyway keys are labelled “not checked”.</p></div>
+  </div>
+
+  <div class="sec-title">Squad card recommendation <span class="tag">not decided</span></div>
+  <div class="callout"><strong>Recommend A (read‑only status + “Manage in Settings”)</strong> for review: one place to edit, matches one key per account, and keeps the squad‑level status that setup and sponsored writes refer to. B is reasonable if admins rely on setting the key during squad setup. C is exploratory and conflicts with “each user adds their own key” plus the #228 leak risk. D is simplest but loses status and breaks the PR #564 target. The owner decides in pacto-deck#6.</div>
+
+  <div class="sec-title">Open questions</div>
+  <div class="card"><ul>
+    <li><strong>Onboarding placement:</strong> full‑screen step in the auth layout after “You're in” (drawn), or a modal over the app shell as #682 words it?</li>
+    <li><strong>Order with backup:</strong> for new accounts, backup verification opens right after creation. Drawn as backup first, then the Pimlico step. OK?</li>
+    <li><strong>Last 4 characters:</strong> showing the last 4 of a saved key helps users recognise which key is saved, but it means the backend returns 4 characters. If not wanted, show “Saved” only.</li>
+    <li><strong>Retry after save:</strong> auto‑retry the mint, or ask “Continue to mint @name?” (drawn as asking, to avoid a surprise transaction).</li>
+    <li><strong>Funded accounts:</strong> a first claim can go through without Pimlico if the account holds ETH. Should the prompt offer “Pay with my ETH instead” in that case?</li>
+    <li><strong>Squad card:</strong> A, B, C or D (pacto-deck#6).</li>
+  </ul></div>
+  </div></div>`;
+}
+const SCREENS = [
+ {id:'context', n:'01', name:'Context', sub:'Why · map of surfaces'},
+ {id:'onboarding', n:'02', name:'Onboarding step', sub:'Skippable · 6 states'},
+ {id:'settings', n:'03', name:'Settings → EVM', sub:'11 states incl. locked'},
+ {id:'jit', n:'04', name:'Just-in-time prompt', sub:'Mint without a key'},
+ {id:'squad', n:'05', name:'Squad Sponsored gas', sub:'Variants A–D · undecided'},
+ {id:'copy', n:'06', name:'Copy deck & states', sub:'EN / ES · a11y'},
+ {id:'rationale', n:'07', name:'Rationale', sub:'Recommendations · questions'},
+];
+const THEMES = [['slate','Slate','#7AA3FF'],['fog','Harbor Fog','#0E7490'],['nightwatch','Night Watch','#F2B45E'],['trench','Trench','#2DE1C2'],['brine','Brine','#FF7A59']];
+const state = {theme:'slate', screen:'context'};
+const RENDER = {context:screenContext, onboarding:screenOnboarding, settings:screenSettings, jit:screenJit, squad:screenSquad, copy:screenCopy, rationale:screenRationale};
+function renderNav(){
+  document.querySelector('.studio-nav').innerHTML = SCREENS.map(s=>`<button class="nav-item ${s.id===state.screen?'is-active':''}" data-act="go" data-screen="${s.id}"><span class="nav-num">${s.n}</span><span class="nav-name">${s.name}<span>${s.sub}</span></span></button>`).join('');
+  document.querySelectorAll('.theme-chip').forEach(b=>b.classList.toggle('is-active', b.dataset.theme===state.theme));
+}
+function render(){
+  const root = document.getElementById('appRoot');
+  root.dataset.theme = state.theme;
+  root.innerHTML = RENDER[state.screen]();
+  renderNav();
+  fit();
+}
+function fit(){
+  const stage = document.getElementById('stage');
+  const hold = document.getElementById('frameHold');
+  const scaler = document.getElementById('frameScaler');
+  const s = Math.min((stage.clientWidth-60)/1440, (stage.clientHeight-60)/900, 1);
+  hold.style.width = (1440*s)+'px'; hold.style.height = (900*s)+'px';
+  scaler.style.transform = `scale(${s})`;
+  document.getElementById('fitLabel').textContent = Math.round(s*100)+'%';
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  if(b.dataset.act==='theme'){ state.theme = b.dataset.theme; render(); }
+  if(b.dataset.act==='go'){ state.screen = b.dataset.screen; render(); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.target.matches('input,textarea')) return;
+  const i = SCREENS.findIndex(s=>s.id===state.screen);
+  if(e.key==='ArrowRight' || e.key==='ArrowDown'){ state.screen = SCREENS[Math.min(i+1,SCREENS.length-1)].id; render(); }
+  if(e.key==='ArrowLeft' || e.key==='ArrowUp'){ state.screen = SCREENS[Math.max(i-1,0)].id; render(); }
+});
+window.addEventListener('resize', fit);
+render();
+</script></body></html>
