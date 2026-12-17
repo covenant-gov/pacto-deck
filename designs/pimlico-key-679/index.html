@@ -326,6 +326,38 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--
 .map .m p{font-size:12.5px;line-height:1.5;color:var(--p-text2)}
 .kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--p-border);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--p-raised)}
 .b{flex-shrink:0}.modal-actions .row{flex-wrap:wrap;justify-content:flex-end}.keyset .k{white-space:nowrap}
+/* revision 2: profile checklist */
+.banner{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 12px;border-radius:10px;background:var(--p-warning-soft);color:var(--p-text);font-size:12.5px;border:1px solid transparent}
+.banner .ic{font-size:15px;color:var(--p-warning)}
+.banner span{flex:1}
+.pv-stack{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.pv-card{background:var(--p-surface);border:1px solid var(--p-border);border-radius:12px;padding:14px 16px}
+.pv-card h3{font-size:14.5px;font-weight:600}
+.pv-card > .ic:last-child{margin-left:auto;color:var(--p-muted)}
+.pv-profile{display:flex;align-items:center;gap:12px}
+.pv-avatar{width:44px;height:44px;border-radius:12px;background:var(--p-brand-soft);color:var(--p-brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+.pv-name{font-size:15px;font-weight:700}
+.todo-card{background:var(--p-surface);border:1px solid var(--p-brand-line);border-radius:12px;padding:14px 16px}
+.todo-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.todo-head h2{font-size:15px;font-weight:700}
+.todo-prog{font-size:12px;color:var(--p-muted);margin-top:2px}
+.todo-bar{width:140px;height:6px;border-radius:999px;background:var(--p-raised);overflow:hidden}
+.todo-bar span{display:block;height:100%;background:var(--p-brand)}
+.todo-list{display:flex;flex-direction:column;gap:4px;list-style:none;margin:0;padding:0}
+.todo-btn{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:9px;text-align:left;color:var(--p-text)}
+.todo-btn:hover{background:var(--p-hover)}
+.todo-mark{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--p-border);color:var(--p-text2);background:var(--p-bg)}
+.todo-mark .ic{font-size:15px}
+.is-done .todo-mark,.todo-mark.done{background:var(--p-success-soft);border-color:transparent;color:var(--p-success)}
+.todo-copy{display:flex;flex-direction:column;min-width:0;flex:1}
+.todo-t{font-size:13.5px;font-weight:600}
+.is-done .todo-t{color:var(--p-text2)}
+.todo-d{font-size:12px;color:var(--p-muted);margin-top:1px}
+.todo-cta{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--p-brand)}
+.todo-done{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--p-success)}
+.todo-card.is-collapsed{display:flex;align-items:center;gap:10px;padding:10px 12px;border-color:var(--p-border)}
+.todo-collapse{display:flex;align-items:center;gap:10px;flex:1;text-align:left;color:var(--p-text)}
+.todo-chev{margin-left:auto;color:var(--p-muted)}
 .doc .ic{width:1em;height:1em;display:inline-block;vertical-align:-2px}.doc svg.ic{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -446,9 +478,9 @@ function cap(title, sub, pill, pillCls=''){
 }
 function screenContext(){
   return `<div class="doc"><div class="doc-inner">
-  <div class="doc-kicker">pacto-app #679 · part of epic #678 · design for review</div>
+  <div class="doc-kicker">pacto-app #679 · part of epic #678 · design for review · revision 2</div>
   <h1>Pimlico API key: where users add it</h1>
-  <p class="lead">Today the only place to enter a Pimlico key is buried in a squad's Settings → Network → “Sponsored gas”, so a user with no squads can't reach it. This design puts the key in three places a user actually sees: an optional step on first entry, account Settings → EVM, and a prompt that appears when a sponsored action needs a key. The squad card is drawn as four variants because it is still undecided (pacto-deck#6).</p>
+  <p class="lead">Today the only place to enter a Pimlico key is buried in a squad's Settings → Network → “Sponsored gas”, so a user with no squads can't reach it. Revision 2 follows the owner's review: there is <strong>no separate onboarding step</strong>. The key is asked for only when it's needed, right before an onchain action such as “Claim username”, and a <strong>setup checklist</strong> in the profile view keeps “Back up account”, “Add API key” and “Claim username” visible. Account Settings → EVM stays the main place to manage the key. The squad card is still drawn as four variants because it is undecided (pacto-deck#6).</p>
 
   <div class="sec-title">Why a Pimlico key</div>
   <div class="grid g3">
@@ -459,105 +491,39 @@ function screenContext(){
 
   <div class="sec-title">Where the key appears</div>
   <div class="map">
-    <div class="m"><div class="n">02</div><h3>Onboarding step</h3><p>Once, after “You're in” on first entry. Skippable with <strong>Skip for now</strong>. Never blocks the app.</p></div>
-    <div class="m"><div class="n">03</div><h3>Settings → EVM</h3><p>“Sponsored gas (Pimlico)” block under RPC API providers. The main place to add, test, replace or clear the key. Deep‑link target.</p></div>
-    <div class="m"><div class="n">04</div><h3>Just‑in‑time prompt</h3><p>When minting a username or another sponsored action has no key (<code>BUNDLER_CONFIG</code>). Catches anyone who skipped. Works with zero squads.</p></div>
+    <div class="m"><div class="n">02</div><h3>Profile setup checklist</h3><p>“Back up account” → “Add API key” → “Claim username”. Each item is done or pending; tapping a pending item opens that action. Replaces the separate onboarding step.</p></div>
+    <div class="m"><div class="n">03</div><h3>Before onchain actions</h3><p>Pressing “Claim” (or another sponsored action) with no key opens the key prompt as a <strong>gate</strong>. Backup is checked first, then the key. Works with zero squads.</p></div>
+    <div class="m"><div class="n">04</div><h3>Settings → EVM</h3><p>“Sponsored gas (Pimlico)” block under RPC API providers. The main place to add, test, replace or clear the key. Saved key shown masked with the last 4.</p></div>
     <div class="m"><div class="n">05</div><h3>Squad Sponsored gas card</h3><p><strong>Undecided.</strong> Four variants A–D for research in pacto-deck#6. Stays as today until decided.</p></div>
   </div>
 
-  <div class="sec-title">Decisions applied (owner, 2026‑12‑16)</div>
+  <div class="sec-title">Decisions applied</div>
   <div class="grid g2">
-    <div class="card"><ul>
-      <li>Onboarding step is <strong>skippable</strong>; the just‑in‑time prompt catches anyone who skipped.</li>
+    <div class="card"><h3>Owner review (2026‑12‑16, evening)</h3><ul>
+      <li><strong>No separate onboarding step.</strong> Ask for the key right before onchain actions like “Claim username”, and add a setup to‑do checklist to the profile view.</li>
+      <li><strong>Backup first, then the Pimlico key</strong>: checklist order and gate order.</li>
+      <li>A saved key is <strong>masked, showing the last 4 characters</strong>, in Settings → EVM and anywhere else it appears.</li>
+      <li>After adding a key from the mint prompt, <strong>ask “Continue to mint @name?”</strong> first. No automatic retry.</li>
+      <li><strong>No “Pay with my ETH instead”</strong> option anywhere: it confuses non‑crypto users, and new users are unlikely to have ETH.</li>
+    </ul></div>
+    <div class="card"><h3>Earlier decisions (still in force)</h3><ul>
       <li><strong>No shared release key</strong>; each user adds their own.</li>
       <li><strong>One key per account</strong>; no network picker on this field.</li>
       <li>Key <strong>encrypted at rest</strong>; UI says it is stored encrypted on this device and unreadable while locked.</li>
-    </ul></div>
-    <div class="card"><ul>
-      <li><strong>Save tests the key live</strong> against Pimlico. A rejected key isn't saved.</li>
-      <li>If Pimlico can't be reached, offer <strong>Save anyway</strong>.</li>
+      <li><strong>Save tests the key live</strong> against Pimlico. A rejected key isn't saved. If Pimlico can't be reached, offer <strong>Save anyway</strong>.</li>
       <li>Every place the key is entered has a <strong>“Get a Pimlico key”</strong> link to dashboard.pimlico.io.</li>
       <li>Squad key box: <strong>undecided</strong>; all options drawn, none treated as chosen.</li>
     </ul></div>
   </div>
 
   <div class="sec-title">Today → proposed</div>
-  <table class="tbl"><thead><tr><th>Surface</th><th>Today (main @ 109f2756)</th><th>Proposed</th></tr></thead><tbody>
-    <tr><td>First entry</td><td>No step. welcome → create/import → PIN → confirm → “You're in” → app.</td><td>Optional Pimlico step after “You're in”, before the app (after backup verification for new accounts).</td></tr>
-    <tr><td>Settings → EVM</td><td>“RPC API Providers”: Alchemy | Pocket buttons that only open signup pages.</td><td>Adds “Sponsored gas (Pimlico)” block with status, masked entry, test, replace, clear.</td></tr>
-    <tr><td>Mint error</td><td>Toast: “Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.” Not clickable; “Status” is stale.</td><td>Modal with inline key entry, Get a Pimlico key, Open Settings, and retry of the mint after saving.</td></tr>
+  <table class="tbl"><thead><tr><th>Surface</th><th>Today (main @ 109f2756)</th><th>Proposed (revision 2)</th></tr></thead><tbody>
+    <tr><td>First entry</td><td>welcome → create/import → PIN → confirm → “You're in” → app; backup reminder right after creation.</td><td>Unchanged. No Pimlico step in the sign‑in flow.</td></tr>
+    <tr><td>Profile view</td><td>Profile, username card, wallet card, “Security &amp; Backup” link. Backup banner when unverified.</td><td>Adds a “Set up your account” checklist: Back up account, Add API key, Claim username.</td></tr>
+    <tr><td>Settings → EVM</td><td>“RPC API Providers”: Alchemy | Pocket buttons that only open signup pages.</td><td>Adds “Sponsored gas (Pimlico)” block with status, masked entry, test, replace, clear; saved key masked with last 4.</td></tr>
+    <tr><td>Claim username</td><td>Toast: “Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.” Not clickable; “Status” is stale.</td><td>Before submitting, gates in order: backup, then the key prompt. After saving a key, asks “Continue to mint @name?”.</td></tr>
     <tr><td>Squad card</td><td>Password input, Save / Cancel / Clear, “Pimlico ready” / “Not configured”, Get a Pimlico key.</td><td>Unchanged until pacto-deck#6 decides among A–D.</td></tr>
   </tbody></table>
-  </div></div>`;
-}
-
-function authWall(){ return `<aside class="auth-wall" aria-hidden="true"><div class="art"></div><div class="cap">Auth atmosphere (photo wall)</div></aside>`; }
-
-function onboardingStep(state){
-  const pills = {empty:['Empty',''],filled:['Pasted',''],testing:['Testing',''],valid:['Valid · saved','ok'],invalid:['Invalid key','err'],format:['Format error','err'],unreachable:['Pimlico unreachable','warn']};
-  const [pill, pc] = pills[state];
-  let primary, secondary = `<button class="b b-ghost">Skip for now</button>`;
-  const busy = state==='testing';
-  if(state==='testing') primary = `<button class="b b-primary is-disabled" disabled><span class="spin"></span>Checking…</button>`;
-  else if(state==='valid') primary = `<button class="b b-primary">Continue ${ic('arrow-right')}</button>`;
-  else if(state==='unreachable') primary = `<button class="b b-primary">${ic('refresh')}Try again</button>`;
-  else if(state==='empty') primary = `<button class="b b-primary is-disabled" disabled>Test &amp; save</button>`;
-  else primary = `<button class="b b-primary">Test &amp; save</button>`;
-  const extra = state==='unreachable' ? `<button class="b b-secondary">Save anyway</button>` : '';
-  const showInput = state!=='valid';
-  return `<div class="mock">${cap('Onboarding', 'after “You\'re in”', pill, pc)}
-    <div class="auth">
-      <div class="auth-panel">
-        <div class="step">
-          <div class="step-top"><span class="step-ind">Optional setup</span><button class="b b-ghost b-sm">Skip for now</button></div>
-          <div class="step-ic">${ic('fuel')}</div>
-          <h2>Add a Pimlico key</h2>
-          <p class="sub">Pimlico lets Pacto send sponsored transactions for you, so you don't need ETH to get started.</p>
-          <ul class="unlocks">
-            <li>${ic('badge-check')}<span>Mint your username NFT without holding ETH.</span></li>
-            <li>${ic('send')}<span>Send sponsored actions such as address transfers.</span></li>
-            <li>${ic('key')}<span>Free to create on Pimlico. You can add it later in Settings → EVM.</span></li>
-          </ul>
-          ${showInput ? `<div class="field-head"><label class="lbl">Pimlico API key</label>${getKeyLink()}</div>
-          ${input({state: state==='filled'?'pasted':state, focus: state==='empty'||state==='invalid'})}
-          ${stateMsg(state)}` : `<div class="keyset"><span class="k">${LAST4}</span><span class="badge ok"><span class="dot"></span>Key works · saved</span></div>${stateMsg('valid')}<p class="hint" style="margin-top:8px">${getKeyLink('Manage keys on Pimlico')}</p>`}
-          <div class="step-actions">${primary}${extra}${state==='valid'?'':secondary}</div>
-          ${secureNote()}
-        </div>
-      </div>
-      ${authWall()}
-    </div></div>`;
-}
-
-function screenOnboarding(){
-  const states = ['empty','testing','valid','invalid','unreachable'];
-  return `<div class="doc"><div class="doc-inner">
-  <div class="doc-kicker">02 · Onboarding</div>
-  <h1>Optional Pimlico step on first entry</h1>
-  <p class="lead">Shown once per account after the “You're in” success beat and before the app. Skippable from the top corner or the bottom button. For a newly created account, backup verification runs first; the Pimlico step follows it and never stacks on top of it.</p>
-  <div class="flow"><span class="n">Welcome</span><span class="a">→</span><span class="n">Create / import</span><span class="a">→</span><span class="n">Create PIN</span><span class="a">→</span><span class="n">Confirm PIN</span><span class="a">→</span><span class="n">You're in</span><span class="a">→</span><span class="n">Backup check (new accounts)</span><span class="a">→</span><span class="n on">Pimlico key (optional)</span><span class="a">→</span><span class="n">App</span></div>
-
-  <div class="sec-title">Before the step <span class="tag">existing screen</span></div>
-  <div class="grid g3">
-    <div class="mock">${cap('PIN success', 'existing', 'You\'re in', 'ok')}<div class="auth" style="min-height:300px"><div class="auth-panel"><div class="mini-success"><div class="ok-ic">${ic('check')}</div><h3>You're in</h3><p>Next, save your recovery phrase so you can get back in.</p><p class="muted" style="font-size:12px">Continuing…</p></div></div>${authWall()}</div></div>
-    <div class="card" style="grid-column:span 2"><h3>Placement notes</h3><ul>
-      <li>#682 asks for the step “in the app shell”; this brief asks for it after PIN success, before entering the app. Drawn as a full‑screen step in the auth layout, which keeps the flow linear. If the owner prefers it inside the app shell, the same card can open as a modal over the app.</li>
-      <li>Shown to new and imported accounts, and once to existing accounts that have never seen it.</li>
-      <li>If a key is already configured (stored, or an operator key in debug builds), the step is skipped.</li>
-      <li>Skipping or saving marks the per‑account “seen” flag. The step never reappears; the just‑in‑time prompt covers later.</li>
-    </ul></div>
-  </div>
-
-  <div class="sec-title">States</div>
-  <div class="grid g2">
-    ${states.map(s=>`<div>${onboardingStep(s)}<p class="fig-note">${{
-      empty:'Empty: input focused, “Test &amp; save” disabled until something is pasted. The eye reveals the draft only while typing.',
-      testing:'Testing: primary shows progress; Skip stays available so the step never traps the user.',
-      valid:'Valid: key saved encrypted; the field is replaced by the masked saved key (last 4 only). Continue enters the app.',
-      invalid:'Invalid key: Pimlico rejected it, nothing saved. Error announced with role=alert; focus returns to the input.',
-      unreachable:'Pimlico unreachable: warning, “Try again” primary, “Save anyway” secondary. Save anyway stores the key without the live check.'}[s]}</p></div>`).join('')}
-    <div>${onboardingStep('format')}<p class="fig-note">Format error (before any network call): the pasted text is a URL. Same check as <code>classifyPimlicoApiKey</code> today.</p></div>
-  </div>
   </div></div>`;
 }
 function settingsSide(){
@@ -644,10 +610,10 @@ function screenSettings(){
     ['cleared','Cleared','Back to the empty state with a confirmation message.'],
     ['locked','App locked','Key unreadable while locked (#685). No status or last‑4 shown until unlock.'],
     ['operator','Operator key (debug only)','Debug builds may resolve an operator env key; status says so. Release builds never show this.'],
-    ['deeplink','Deep link','Opened from onboarding, the just‑in‑time prompt or a squad link: scrolled to the block, highlighted briefly.']
+    ['deeplink','Deep link','Opened from the profile checklist, the key prompt before an onchain action, or a squad link: scrolled to the block, highlighted briefly.']
   ];
   return `<div class="doc"><div class="doc-inner">
-  <div class="doc-kicker">03 · Settings → EVM</div>
+  <div class="doc-kicker">04 · Settings → EVM</div>
   <h1>“Sponsored gas (Pimlico)” in account Settings</h1>
   <p class="lead">Placed right after the existing “RPC API Providers” block in the EVM section, using the same section headings, <code>.ui-input</code> and button styles. The main place to manage the key, reachable with no squads.</p>
   <div class="grid g2">
@@ -684,14 +650,14 @@ function jitModal(state, opts={}){
   }
   const primary = state==='testing' ? `<button class="b b-primary is-disabled" disabled><span class="spin"></span>Checking…</button>`
     : state==='unreachable' ? `<button class="b b-primary">${ic('refresh')}Try again</button>`
-    : state==='empty' ? `<button class="b b-primary is-disabled" disabled>Test, save &amp; continue</button>`
-    : `<button class="b b-primary">Test, save &amp; continue</button>`;
+    : state==='empty' ? `<button class="b b-primary is-disabled" disabled>Test &amp; save</button>`
+    : `<button class="b b-primary">Test &amp; save</button>`;
   const anyway = state==='unreachable' ? `<button class="b b-secondary">Save anyway</button>` : '';
   return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="jit-t" aria-describedby="jit-d">
     <button class="x" aria-label="Close">${ic('x')}</button>
     <div class="step-ic" style="width:42px;height:42px;margin-bottom:12px">${ic('fuel')}</div>
     <h2 id="jit-t">Add a Pimlico key to mint your username</h2>
-    <p class="sub" id="jit-d">Minting a username is a sponsored transaction, and this account doesn't have a Pimlico key yet.${opts.skipped?' You skipped this during setup.':''} Add one here and the mint continues.</p>
+    <p class="sub" id="jit-d">Minting a username is a sponsored transaction, and this account doesn't have a Pimlico key yet. Add one here, then choose whether to mint.</p>
     ${opts.nosquads?`<p class="hint" style="margin:-8px 0 14px">${ic('info')} Works without joining a squad. The key belongs to this account.</p>`:''}
     <div class="field-head"><label class="lbl">Pimlico API key</label>${getKeyLink()}</div>
     ${input({state: state==='empty'?'empty':'pasted', focus: state==='empty'||state==='invalid'})}
@@ -703,40 +669,44 @@ function jitModal(state, opts={}){
 function inlinePrompt(){
   return `<div class="inline-prompt" role="region" aria-label="Pimlico key needed">
     <div class="row" style="justify-content:space-between"><strong style="font-size:13.5px">${ic('fuel')} A Pimlico key is needed to mint</strong>${getKeyLink()}</div>
-    <div class="uname-row" style="margin-top:10px"><div style="flex:1">${input({state:'empty'})}</div><button class="b b-primary is-disabled" disabled>Test, save &amp; mint</button></div>
+    <div class="uname-row" style="margin-top:10px"><div style="flex:1">${input({state:'empty'})}</div><button class="b b-primary is-disabled" disabled>Test &amp; save</button></div>
     <p class="hint">Sponsored gas needs a Pimlico key. <a class="link" href="#">Open Settings</a></p>
   </div>`;
 }
 function screenJit(){
   const frames = [
-    ['empty','Prompt · no key', jitModal('empty',{nosquads:true, skipped:true}), 'User with no squads who skipped onboarding. Pre‑check: shown when Claim is pressed and no key is set, before a failed request.'],
-    ['invalid','Invalid key', jitModal('invalid'), 'Rejected by Pimlico; nothing saved; the mint is not retried.'],
-    ['unreachable','Pimlico unreachable', jitModal('unreachable'), 'Try again or Save anyway; after Save anyway the mint continues.'],
-    ['success','Saved · continue mint', jitModal('success'), 'Success path back into the mint. Focus lands on “Mint @username”.'],
-    ['retrying','Retrying mint', jitModal('retrying'), 'The original claim resumes with the saved name; the user does not retype it.'],
-    ['claimed','Minted', '', 'Claim form shows the existing success message.'],
+    ['empty','Gate 2 · no key', jitModal('empty',{nosquads:true}), 'Shown when Claim is pressed, before anything is submitted, if backup is verified and no key is set. Works for users with no squads. No ETH payment option.'],
+    ['invalid','Invalid key', jitModal('invalid'), 'Rejected by Pimlico; nothing saved; the mint does not start.'],
+    ['unreachable','Pimlico unreachable', jitModal('unreachable'), 'Try again, or Save anyway. Either way the next step is the confirmation, never an automatic mint.'],
+    ['success','Saved · confirm mint', jitModal('success'), 'Decided: ask “Continue to mint @name?” before minting. Focus lands on “Mint @dexter_test”. “Not now” keeps the saved key and returns to the claim form.'],
+    ['retrying','Minting after confirm', jitModal('retrying'), 'Only after the user presses “Mint @dexter_test”. The typed name is kept; the user does not retype it.'],
+    ['claimed','Minted', '', 'Claim form shows the existing success message, and the checklist item “Claim username” turns Done.'],
   ];
   return `<div class="doc"><div class="doc-inner">
-  <div class="doc-kicker">04 · Just‑in‑time prompt</div>
-  <h1>Ask for the key when a sponsored action needs it</h1>
-  <p class="lead">Replaces today's dead‑end toast when a username claim (or address transfer, or another sponsored action) has no Pimlico key (<code>BUNDLER_CONFIG</code>). A modal with inline entry, the Pimlico link, Open Settings, and a path back into the mint. Works for users with zero squads.</p>
+  <div class="doc-kicker">03 · Before onchain actions</div>
+  <h1>Gate onchain actions: backup first, then the key</h1>
+  <p class="lead">The key is asked for only at the moment it's needed, right before an onchain action such as “Claim username”. Pressing Claim runs the checks in order: <strong>1. backup</strong>, then <strong>2. Pimlico key</strong>. A missing step opens its prompt as a gate before anything is submitted. If the key is added from this prompt, the app asks <strong>“Continue to mint @name?”</strong> before minting; it never retries automatically. There is no “Pay with my ETH instead” option.</p>
+
+  <div class="sec-title">Gate order</div>
+  <div class="flow"><span class="n">Claim pressed</span><span class="a">→</span><span class="n on">Gate 1 · Backup verified?</span><span class="a">→</span><span class="n on">Gate 2 · Pimlico key set?</span><span class="a">→</span><span class="n">Mint</span></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div><div class="mock">${cap('Profile → Username', 'Gate 1 · backup not verified', 'Backup first', 'warn')}<div style="position:relative">${profileBehind('')}${backupGate()}</div></div><p class="fig-note"><strong>Gate 1.</strong> If the backup isn't verified, the existing backup modal opens first, even if a key is also missing. After verification the claim continues to gate 2. “Do this later” stops here.</p></div>
+    <div><div class="mock">${cap('Profile → Username', 'Gate 2 · no key', 'Key prompt')}<div style="position:relative">${profileBehind('')}${jitModal('empty',{nosquads:true})}</div></div><p class="fig-note"><strong>Gate 2.</strong> Backup is verified but no key is set: the key prompt opens. Same form as the checklist's “Add API key”.</p></div>
+  </div>
 
   <div class="sec-title">Replacing the stale error copy</div>
   <div class="grid g2">
     <div class="card"><h3>Today</h3><div class="toast old">${ic('alert')}<span>Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.</span></div><p class="fig-note">“Status” no longer exists, the text isn't clickable, and PR #564's “Open Sponsored gas” action does nothing with no squads.</p></div>
-    <div class="card"><h3>Proposed fallback toast <span class="tag">only if the modal can't open</span></h3><div class="toast">${ic('fuel')}<span>Sponsored gas needs a Pimlico key.</span><button class="b b-secondary b-sm">Add key</button></div><p class="fig-note">Normally the modal opens instead of any toast. “Add key” opens the same modal. EN/ES strings in the copy deck.</p></div>
+    <div class="card"><h3>Proposed fallback toast <span class="tag">only if the modal can't open</span></h3><div class="toast">${ic('fuel')}<span>Sponsored gas needs a Pimlico key.</span><button class="b b-secondary b-sm">Add key</button></div><p class="fig-note">Normally the gate opens before submitting, or the modal opens on <code>BUNDLER_CONFIG</code>. “Add key” opens the same modal. EN/ES strings in the copy deck.</p></div>
   </div>
 
-  <div class="sec-title">Modal flow</div>
+  <div class="sec-title">Key prompt and confirm‑before‑mint</div>
   <div class="grid g2">
   ${frames.map(([s,t,m,n])=>`<div><div class="mock">${cap('Profile → Username', t, t, s==='success'||s==='claimed'?'ok':(s==='invalid'?'err':(s==='unreachable'?'warn':'')))}<div style="position:relative">${profileBehind(s==='claimed'?'claimed':'')}${m}</div></div><p class="fig-note"><strong>${t}.</strong> ${n}</p></div>`).join('')}
   </div>
 
-  <div class="sec-title">Alternative: inline prompt under the claim form <span class="tag">alternative</span></div>
-  <div class="grid g2">
-    <div class="mock">${cap('Profile → Username', 'inline variant', 'Alternative')}${profileBehind('inline')}</div>
-    <div class="card"><h3>Why the modal is recommended</h3><ul><li>The same prompt must serve other sponsored actions (address transfer, squad writes) that have no claim form to attach to.</li><li>A modal puts focus straight on the key field and announces itself as a dialog.</li><li>The inline version is kept as an option if the owner prefers not to cover the form.</li></ul></div>
-  </div>
+  <div class="sec-title">Other sponsored actions</div>
+  <div class="card"><p>Address transfer and other sponsored actions use the same gates in the same order. After saving a key they ask “Continue?” for that action instead of minting automatically. No ETH payment option is offered anywhere.</p></div>
   </div></div>`;
 }
 function rpcCard(){
@@ -750,7 +720,7 @@ function squadCard(v){
   const edit = `<button class="b b-ghost b-sm" aria-label="Edit Pimlico API key">${ic('pencil')}</button>`;
   switch(v){
     case 'today': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3>${edit}</div><p class="hint">Zero-ETH squad EVM writes use Pimlico. Save a key here. Repo-root .env PIMLICO_API_KEY is an optional fallback. Do not paste that key or a Pimlico URL into chain RPC.</p><p class="status ok">Pimlico ready</p><div class="foot">${getKeyLink()}</div></div>`;
-    case 'A': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3><span class="badge">Personal key</span></div><p class="hint">Sponsored squad writes use your own Pimlico key, the bundler that submits them. The squad sponsor pool pays the gas itself.</p><p class="status ok">Pimlico ready · your key ending in 7K2Q</p><div class="foot">${getKeyLink()}<a class="link" href="#">${ic('settings')}Manage in Settings</a></div></div>`;
+    case 'A': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3><span class="badge">Personal key</span></div><p class="hint">Sponsored squad writes use your own Pimlico key, the bundler that submits them. The squad sponsor pool pays the gas itself.</p><p class="status ok">Pimlico ready · your key ${LAST4}</p><div class="foot">${getKeyLink()}<a class="link" href="#">${ic('settings')}Manage in Settings</a></div></div>`;
     case 'A0': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3><span class="badge">Personal key</span></div><p class="hint">Sponsored squad writes use your own Pimlico key, the bundler that submits them. The squad sponsor pool pays the gas itself.</p><p class="status">Not configured</p><div class="foot">${getKeyLink()}<a class="link" href="#">${ic('settings')}Add in Settings</a></div></div>`;
     case 'B': return `<div class="asset"><div class="asset-h"><h3>Sponsored gas</h3>${edit}</div><p class="hint">Sponsored squad writes use your own Pimlico key. This is the same personal key as Settings → EVM; changing it here changes it there.</p>
       <label class="flabel">Pimlico API key</label>${input({state:'empty'})}<p class="hint">Pacto checks the key with Pimlico before saving it.</p>
@@ -789,21 +759,28 @@ function screenSquad(){
   </div></div>`;
 }
 const COPY = [
- ['Onboarding','Title','Add a Pimlico key','Añade una clave de Pimlico'],
- ['Onboarding','Body','Pimlico lets Pacto send sponsored transactions for you, so you don\'t need ETH to get started.','Pimlico permite que Pacto envíe transacciones patrocinadas por ti, así que no necesitas ETH para empezar.'],
- ['Onboarding','Unlocks','Mint your username NFT without holding ETH.','Acuña tu NFT de nombre de usuario sin tener ETH.'],
- ['Onboarding','Primary','Test &amp; save','Probar y guardar'],
- ['Onboarding','Skip','Skip for now','Omitir por ahora'],
- ['All entry points','Link','Get a Pimlico key','Obtener una clave de Pimlico'],
- ['All entry points','Field label / placeholder','Pimlico API key · pim_…','Clave de API de Pimlico · pim_…'],
- ['All entry points','Testing','Checking this key with Pimlico…','Comprobando esta clave con Pimlico…'],
- ['All entry points','Valid','Key works. Saved encrypted on this device.','La clave funciona. Guardada cifrada en este dispositivo.'],
- ['All entry points','Invalid key','Pimlico didn\'t accept this key, so it wasn\'t saved. Check that you copied the whole key.','Pimlico no aceptó esta clave, así que no se guardó. Revisa que la hayas copiado completa.'],
- ['All entry points','Format: URL pasted','Paste the API key, not a URL.','Pega la clave de API, no una URL.'],
- ['All entry points','Format: empty','Enter a Pimlico API key.','Introduce una clave de API de Pimlico.'],
- ['All entry points','Unreachable','Couldn\'t reach Pimlico to check this key. Check your connection and try again, or save it without checking.','No se pudo conectar con Pimlico para comprobar esta clave. Revisa tu conexión e inténtalo de nuevo, o guárdala sin comprobar.'],
- ['All entry points','Unreachable actions','Try again · Save anyway','Intentar de nuevo · Guardar de todos modos'],
- ['All entry points','Security note','Stored encrypted on this device with your PIN. Unreadable while Pacto is locked.','Se guarda cifrada en este dispositivo con tu PIN. No se puede leer mientras Pacto está bloqueado.'],
+ ['Profile checklist','Title / progress','Set up your account · {n} of 3 done','Configura tu cuenta · {n} de 3 listos'],
+ ['Profile checklist','Item 1','Back up account · Save your recovery phrase so you can get back in if you lose this device. · Back up now','Haz una copia de seguridad · Guarda tu frase de recuperación para volver a entrar si pierdes este dispositivo. · Hacer copia ahora'],
+ ['Profile checklist','Item 1 done','Backup verified','Copia de seguridad verificada'],
+ ['Profile checklist','Item 2','Add API key · Add your Pimlico key to mint your username and use sponsored actions. · Add key','Añadir clave de API · Añade tu clave de Pimlico para acuñar tu nombre de usuario y usar acciones patrocinadas. · Añadir clave'],
+ ['Profile checklist','Item 2 done','Key saved · pim_••••••••7K2Q','Clave guardada · pim_••••••••7K2Q'],
+ ['Profile checklist','Item 3','Claim username · Pick your unique @name. · Claim','Reclamar nombre de usuario · Elige tu @nombre único. · Reclamar'],
+ ['Profile checklist','Item 3 done','Claimed @{username}','Reclamado @{username}'],
+ ['Profile checklist','Done label','Done','Listo'],
+ ['Profile checklist','All done','Setup complete · 3 of 3 · Hide','Configuración completa · 3 de 3 · Ocultar'],
+ ['Key form (checklist)','Title / body','Add API key · Your Pimlico key lets Pacto send sponsored transactions for you, such as minting your username.','Añadir clave de API · Tu clave de Pimlico permite que Pacto envíe transacciones patrocinadas por ti, como acuñar tu nombre de usuario.'],
+ ['Key form (checklist)','Actions','Test &amp; save · Cancel · Open Settings','Probar y guardar · Cancelar · Abrir Ajustes'],
+ ['All key fields','Link','Get a Pimlico key','Obtener una clave de Pimlico'],
+ ['All key fields','Field label / placeholder','Pimlico API key · pim_…','Clave de API de Pimlico · pim_…'],
+ ['All key fields','Testing','Checking this key with Pimlico…','Comprobando esta clave con Pimlico…'],
+ ['All key fields','Valid','Key works. Saved encrypted on this device.','La clave funciona. Guardada cifrada en este dispositivo.'],
+ ['All key fields','Invalid key',"Pimlico didn't accept this key, so it wasn't saved. Check that you copied the whole key.",'Pimlico no aceptó esta clave, así que no se guardó. Revisa que la hayas copiado completa.'],
+ ['All key fields','Format: URL pasted','Paste the API key, not a URL.','Pega la clave de API, no una URL.'],
+ ['All key fields','Format: empty','Enter a Pimlico API key.','Introduce una clave de API de Pimlico.'],
+ ['All key fields','Unreachable',"Couldn't reach Pimlico to check this key. Check your connection and try again, or save it without checking.",'No se pudo conectar con Pimlico para comprobar esta clave. Revisa tu conexión e inténtalo de nuevo, o guárdala sin comprobar.'],
+ ['All key fields','Unreachable actions','Try again · Save anyway','Intentar de nuevo · Guardar de todos modos'],
+ ['All key fields','Security note','Stored encrypted on this device with your PIN. Unreadable while Pacto is locked.','Se guarda cifrada en este dispositivo con tu PIN. No se puede leer mientras Pacto está bloqueado.'],
+ ['All saved keys','Masked display','pim_••••••••7K2Q (last 4 only; screen reader: “Saved Pimlico key ending in 7K2Q”)','pim_••••••••7K2Q (solo los últimos 4; lector de pantalla: “Clave de Pimlico guardada que termina en 7K2Q”)'],
  ['Settings','Block title','Sponsored gas (Pimlico)','Gas patrocinado (Pimlico)'],
  ['Settings','Description','Your Pimlico key lets Pacto send sponsored transactions, such as minting your username NFT, without ETH. Alchemy and Pocket are only for reading the chain. One key per account.','Tu clave de Pimlico permite que Pacto envíe transacciones patrocinadas, como acuñar tu NFT de nombre de usuario, sin ETH. Alchemy y Pocket solo sirven para leer la cadena. Una clave por cuenta.'],
  ['Settings','Status','Your key is saved · Not configured · Saved · not checked · Using an operator key (debug)','Tu clave está guardada · Sin configurar · Guardada · sin comprobar · Usando una clave del operador (depuración)'],
@@ -811,43 +788,48 @@ const COPY = [
  ['Settings','Locked','Unlock Pacto to view or change your Pimlico key.','Desbloquea Pacto para ver o cambiar tu clave de Pimlico.'],
  ['Settings','Cleared','Pimlico key cleared. Sponsored actions will ask for a key again.','Clave de Pimlico borrada. Las acciones patrocinadas volverán a pedir una clave.'],
  ['Settings','RPC providers note','For reading the chain only. Not used for sponsored transactions.','Solo para leer la cadena. No se usa para transacciones patrocinadas.'],
- ['Just‑in‑time','Title','Add a Pimlico key to mint your username','Añade una clave de Pimlico para acuñar tu nombre de usuario'],
- ['Just‑in‑time','Body','Minting a username is a sponsored transaction, and this account doesn\'t have a Pimlico key yet. Add one here and the mint continues.','Acuñar un nombre de usuario es una transacción patrocinada y esta cuenta aún no tiene una clave de Pimlico. Añade una aquí y la acuñación continúa.'],
- ['Just‑in‑time','No‑squads note','Works without joining a squad. The key belongs to this account.','Funciona sin unirte a un squad. La clave pertenece a esta cuenta.'],
- ['Just‑in‑time','Actions','Test, save &amp; continue · Open Settings · Not now','Probar, guardar y continuar · Abrir Ajustes · Ahora no'],
- ['Just‑in‑time','Saved','Pimlico key saved. Continue to mint @{username}?','Clave de Pimlico guardada. ¿Continuar para acuñar @{username}?'],
- ['Just‑in‑time','Retrying','Minting @{username}… Sending the sponsored claim with your Pimlico key.','Acuñando @{username}… Enviando la solicitud patrocinada con tu clave de Pimlico.'],
- ['Just‑in‑time','Fallback toast (replaces stale copy)','Sponsored gas needs a Pimlico key. [Add key]','El gas patrocinado necesita una clave de Pimlico. [Añadir clave]'],
- ['Just‑in‑time','Stale copy removed','Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.','El gas patrocinado no está configurado. Añade una clave Pimlico en Estado → Gas patrocinado.'],
- ['Squad card A','Status + link','Pimlico ready · your key ending in 7K2Q · Manage in Settings / Add in Settings','Pimlico listo · tu clave termina en 7K2Q · Gestionar en Ajustes / Añadir en Ajustes'],
+ ['Before onchain action','Gate 1 · backup (existing)','Back up your account · Do this later','Haz una copia de seguridad de tu cuenta · Hacerlo más tarde'],
+ ['Before onchain action','Gate 1 note (design only)','Backup comes first. After it\'s verified, the claim continues to the next check.','La copia de seguridad va primero. Cuando se verifique, la reclamación sigue con la siguiente revisión.'],
+ ['Before onchain action','Gate 2 title','Add a Pimlico key to mint your username','Añade una clave de Pimlico para acuñar tu nombre de usuario'],
+ ['Before onchain action','Gate 2 body',"Minting a username is a sponsored transaction, and this account doesn't have a Pimlico key yet. Add one here, then choose whether to mint.",'Acuñar un nombre de usuario es una transacción patrocinada y esta cuenta aún no tiene una clave de Pimlico. Añade una aquí y luego elige si quieres acuñar.'],
+ ['Before onchain action','No‑squads note','Works without joining a squad. The key belongs to this account.','Funciona sin unirte a un squad. La clave pertenece a esta cuenta.'],
+ ['Before onchain action','Gate 2 actions','Test &amp; save · Open Settings · Not now','Probar y guardar · Abrir Ajustes · Ahora no'],
+ ['Before onchain action','Confirm before mint','Pimlico key saved · Sponsored transactions are ready. Continue to mint @{username}? · Not now · Mint @{username}','Clave de Pimlico guardada · Las transacciones patrocinadas están listas. ¿Continuar para acuñar @{username}? · Ahora no · Acuñar @{username}'],
+ ['Before onchain action','Minting','Minting @{username}… Sending the sponsored claim with your Pimlico key.','Acuñando @{username}… Enviando la solicitud patrocinada con tu clave de Pimlico.'],
+ ['Before onchain action','Fallback toast (replaces stale copy)','Sponsored gas needs a Pimlico key. [Add key]','El gas patrocinado necesita una clave de Pimlico. [Añadir clave]'],
+ ['Before onchain action','Stale copy removed','Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.','El gas patrocinado no está configurado. Añade una clave Pimlico en Estado → Gas patrocinado.'],
+ ['Squad card A','Status + link','Pimlico ready · your key pim_••••••••7K2Q · Manage in Settings / Add in Settings','Pimlico listo · tu clave pim_••••••••7K2Q · Gestionar en Ajustes / Añadir en Ajustes'],
  ['Squad card B','Same‑key note','This is the same personal key as Settings → EVM; changing it here changes it there.','Es la misma clave personal que en Ajustes → EVM; si la cambias aquí, cambia allí.'],
 ];
 function screenCopy(){
   return `<div class="doc"><div class="doc-inner">
   <div class="doc-kicker">06 · Copy deck &amp; states</div>
   <h1>Copy deck (EN / ES) and state table</h1>
-  <p class="lead">Spanish drafted in Colombian Spanish, matching existing strings such as “Obtener una clave de Pimlico” and “Gas patrocinado”.</p>
+  <p class="lead">Spanish drafted in Colombian Spanish, matching existing strings such as “Obtener una clave de Pimlico” and “Gas patrocinado”. Revision 2 replaces the onboarding copy with the profile checklist copy and adds the gate and confirm‑before‑mint strings. No string offers paying with ETH.</p>
   <table class="tbl"><thead><tr><th>Surface</th><th>Element</th><th>English</th><th>Español</th></tr></thead><tbody>
   ${COPY.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="es" lang="es">${r[3]}</td></tr>`).join('')}
   </tbody></table>
 
   <div class="sec-title">States across surfaces</div>
-  <table class="tbl"><thead><tr><th>State</th><th>Onboarding</th><th>Settings → EVM</th><th>Just‑in‑time prompt</th><th>Saved?</th></tr></thead><tbody>
-    <tr><td>Empty</td><td>Focused input; Test &amp; save disabled; Skip for now</td><td>“Not configured”; empty input</td><td>Focused input; primary disabled</td><td>—</td></tr>
+  <table class="tbl"><thead><tr><th>State</th><th>Profile checklist</th><th>Before onchain action (gates)</th><th>Settings → EVM</th><th>Saved?</th></tr></thead><tbody>
+    <tr><td>Pending</td><td>“Add API key” pending with “Add key”</td><td>Claim pressed → backup gate if unverified, else key prompt</td><td>“Not configured”; empty input</td><td>—</td></tr>
+    <tr><td>Empty</td><td>Key form: focused input; Test &amp; save disabled</td><td>Key prompt: focused input; Test &amp; save disabled; Not now</td><td>Same</td><td>—</td></tr>
     <tr><td>Format error</td><td>Inline error before any network call</td><td>Same</td><td>Same</td><td>No</td></tr>
-    <tr><td>Testing</td><td>“Checking…”; Skip still available</td><td>“Checking…”; badge “Checking…”</td><td>“Checking…”</td><td>Pending</td></tr>
-    <tr><td>Valid</td><td>Masked saved key; Continue</td><td>“Your key is saved”; masked last 4; Test / Replace / Clear</td><td>“Pimlico key saved” → Mint @name</td><td>Yes, encrypted</td></tr>
-    <tr><td>Invalid key</td><td>Error; focus back to input</td><td>Error; previous key kept if replacing</td><td>Error; mint not retried</td><td>No</td></tr>
-    <tr><td>Unreachable</td><td>Warning; Try again / Save anyway</td><td>Same</td><td>Same</td><td>Only with Save anyway</td></tr>
-    <tr><td>Saved anyway</td><td>Continues to app</td><td>Badge “Saved · not checked”; Test offered</td><td>Continues to mint</td><td>Yes, unchecked</td></tr>
-    <tr><td>Locked</td><td>Not reachable (step runs unlocked)</td><td>“Unlock Pacto to view or change your Pimlico key.”</td><td>Not reachable</td><td>Unreadable</td></tr>
+    <tr><td>Testing</td><td>“Checking…”</td><td>“Checking…”</td><td>“Checking…”; badge “Checking…”</td><td>Pending</td></tr>
+    <tr><td>Valid</td><td>Item turns Done: “Key saved · pim_••••••••7K2Q”</td><td>“Pimlico key saved” → asks “Continue to mint @name?” → mint only on confirm</td><td>“Your key is saved”; pim_••••••••7K2Q; Test / Replace / Clear</td><td>Yes, encrypted</td></tr>
+    <tr><td>Invalid key</td><td>Error; focus back to input</td><td>Error; mint does not start</td><td>Error; previous key kept if replacing</td><td>No</td></tr>
+    <tr><td>Unreachable</td><td>Warning; Try again / Save anyway</td><td>Same; after Save anyway, still asks “Continue to mint @name?”</td><td>Same</td><td>Only with Save anyway</td></tr>
+    <tr><td>Saved anyway</td><td>Item Done, labelled “not checked”</td><td>Asks “Continue to mint @name?”</td><td>Badge “Saved · not checked”; Test offered</td><td>Yes, unchecked</td></tr>
+    <tr><td>Confirm declined</td><td>—</td><td>“Not now”: key stays saved; back to the claim form with the name kept</td><td>—</td><td>Yes</td></tr>
+    <tr><td>All done</td><td>Collapses to “Setup complete · 3 of 3”; Hide available</td><td>No gates</td><td>—</td><td>—</td></tr>
+    <tr><td>Locked</td><td>Not reachable (profile needs unlock)</td><td>Not reachable</td><td>“Unlock Pacto to view or change your Pimlico key.”</td><td>Unreadable</td></tr>
   </tbody></table>
 
   <div class="sec-title">Accessibility</div>
   <div class="grid g3">
-    <div class="card"><h3>Focus</h3><ul><li>Focus moves to the key input when a step, block editor or modal opens; deep links focus the Pimlico block heading.</li><li>Modal traps focus; <span class="kbd">Esc</span> = Not now; focus returns to Claim on close.</li><li>After an error, focus returns to the input. After saving in the prompt, focus lands on “Mint @username”.</li><li>Visible focus ring uses the theme brand (2px, offset 2px).</li></ul></div>
-    <div class="card"><h3>Announcements</h3><ul><li>Errors use <code>role="alert"</code>; progress and success use <code>role="status"</code>.</li><li>Invalid inputs get <code>aria-invalid="true"</code> and <code>aria-describedby</code> pointing at the message.</li><li>The modal is <code>role="dialog"</code> with <code>aria-modal</code>, labelled by its title.</li><li>Status never relies on colour alone: each badge has text and an icon.</li></ul></div>
-    <div class="card"><h3>Never reveal the full key</h3><ul><li>Input is masked (<code>type="password"</code>, <code>autocomplete="off"</code>, spellcheck off).</li><li>The eye reveals only the draft being typed, never a saved key.</li><li>Saved keys show at most the last 4 characters.</li><li>No key in URLs, toasts, logs, error text or analytics; paste of a URL is rejected with “Paste the API key, not a URL.”</li></ul></div>
+    <div class="card"><h3>Focus</h3><ul><li>Each checklist item is one button; its name includes the item and its state (“Add API key, pending”). Items follow the visual order: backup, API key, username.</li><li>Tapping an item moves focus into the opened action (backup modal, key input, or username field). Closing returns focus to that item.</li><li>Gates and modals trap focus; <span class="kbd">Esc</span> = Not now / Do this later; focus returns to Claim.</li><li>After an error, focus returns to the input. After saving from the key prompt, focus lands on “Mint @username” in the confirmation.</li><li>The collapsed “Setup complete” row is a button with <code>aria-expanded</code>.</li><li>Visible focus ring uses the theme brand (2px, offset 2px).</li></ul></div>
+    <div class="card"><h3>Announcements</h3><ul><li>Errors use <code>role="alert"</code>; progress and success use <code>role="status"</code>.</li><li>When an item changes to Done, a polite status announces it (“Add API key: done”).</li><li>The progress bar is a <code>progressbar</code> with “{n} of 3 done”.</li><li>Invalid inputs get <code>aria-invalid="true"</code> and <code>aria-describedby</code> pointing at the message.</li><li>Dialogs are <code>role="dialog"</code> with <code>aria-modal</code>, labelled by their title.</li><li>Done / pending never relies on colour or the check icon alone: each item shows “Done” or its action label.</li></ul></div>
+    <div class="card"><h3>Never reveal the full key</h3><ul><li>Input is masked (<code>type="password"</code>, <code>autocomplete="off"</code>, spellcheck off).</li><li>The eye reveals only the draft being typed, never a saved key.</li><li>Saved keys are masked with only the last 4 characters visible (<code>pim_••••••••7K2Q</code>) in Settings → EVM, the checklist and squad variant A.</li><li>No key in URLs, toasts, logs, error text or analytics; paste of a URL is rejected with “Paste the API key, not a URL.”</li></ul></div>
   </div>
   </div></div>`;
 }
@@ -855,39 +837,138 @@ function screenRationale(){
   return `<div class="doc"><div class="doc-inner">
   <div class="doc-kicker">07 · Rationale</div>
   <h1>Rationale, recommendations and open questions</h1>
-  <div class="grid g2" style="margin-top:18px">
-    <div class="card"><h3>One shared key form</h3><p>Onboarding, Settings and the just‑in‑time prompt use the same field, link, live check and messages, so the behaviour is learned once and implemented once (backed by #680).</p></div>
-    <div class="card"><h3>“Test &amp; save” names the live check</h3><p>The button says what happens, which makes the testing and failure states expected rather than surprising.</p></div>
-    <div class="card"><h3>Skip is visible but quiet</h3><p>“Skip for now” appears both top‑right and under the primary button, as a ghost button, so it is easy to find without competing with saving.</p></div>
-    <div class="card"><h3>Save anyway is secondary</h3><p>When Pimlico can't be reached, “Try again” stays primary and “Save anyway” is secondary, so unchecked keys are a deliberate choice. Saved‑anyway keys are labelled “not checked”.</p></div>
+  <div class="sec-title">Owner review applied (2026‑12‑16, evening)</div>
+  <div class="grid g2">
+    <div class="card"><h3>No separate onboarding step</h3><p>The sign‑in flow stays as it is. The key is asked for only when an onchain action needs it, and the profile checklist keeps setup visible without interrupting first entry. “Skip for now” is no longer needed.</p></div>
+    <div class="card"><h3>Backup first, then the key</h3><p>Backup protects the account itself, so it leads the checklist and is gate 1 before onchain actions. The key is gate 2. This matches today's backup gating of features like squads and sends.</p></div>
+    <div class="card"><h3>Masked, last 4 visible</h3><p>Saved keys show <code>pim_••••••••7K2Q</code> everywhere they appear, so users can recognise which key is saved without exposing it.</p></div>
+    <div class="card"><h3>Confirm before minting</h3><p>After a key is saved from the prompt, the app asks “Continue to mint @name?”. Minting is an onchain action, so it only happens on an explicit press.</p></div>
+    <div class="card"><h3>No ETH payment option</h3><p>“Pay with my ETH instead” is not offered anywhere: it would confuse non‑crypto users, and new users are unlikely to have ETH.</p></div>
+    <div class="card"><h3>One shared key form</h3><p>The checklist's “Add API key”, the gate before onchain actions and Settings use the same field, link, live check and messages.</p></div>
   </div>
+
+  <div class="sec-title">Checklist: dismiss or collapse</div>
+  <div class="callout">While any item is pending, the checklist <strong>can't be dismissed</strong>, because it is now the persistent place for setup. Once all three items are done, it <strong>collapses</strong> to a “Setup complete · 3 of 3” row that can be expanded or hidden; hiding is remembered per account. If the key is cleared later, the checklist returns with “Add API key” pending.</div>
 
   <div class="sec-title">Squad card recommendation <span class="tag">not decided</span></div>
   <div class="callout"><strong>Recommend A (read‑only status + “Manage in Settings”)</strong> for review: one place to edit, matches one key per account, and keeps the squad‑level status that setup and sponsored writes refer to. B is reasonable if admins rely on setting the key during squad setup. C is exploratory and conflicts with “each user adds their own key” plus the #228 leak risk. D is simplest but loses status and breaks the PR #564 target. The owner decides in pacto-deck#6.</div>
 
   <div class="sec-title">Open questions</div>
   <div class="card"><ul>
-    <li><strong>Onboarding placement:</strong> full‑screen step in the auth layout after “You're in” (drawn), or a modal over the app shell as #682 words it?</li>
-    <li><strong>Order with backup:</strong> for new accounts, backup verification opens right after creation. Drawn as backup first, then the Pimlico step. OK?</li>
-    <li><strong>Last 4 characters:</strong> showing the last 4 of a saved key helps users recognise which key is saved, but it means the backend returns 4 characters. If not wanted, show “Saved” only.</li>
-    <li><strong>Retry after save:</strong> auto‑retry the mint, or ask “Continue to mint @name?” (drawn as asking, to avoid a surprise transaction).</li>
-    <li><strong>Funded accounts:</strong> a first claim can go through without Pimlico if the account holds ETH. Should the prompt offer “Pay with my ETH instead” in that case?</li>
+    <li><strong>Checklist dismiss rule:</strong> is “no dismiss while pending; collapse and allow Hide when all done” OK?</li>
+    <li><strong>“Add API key” target:</strong> drawn as the key form in a modal over the profile, with “Open Settings”. Alternatively it could jump straight to Settings → EVM.</li>
+    <li><strong>Backup gate and “Do this later”:</strong> drawn as stopping the claim. Should it be allowed to continue to the key gate anyway?</li>
     <li><strong>Squad card:</strong> A, B, C or D (pacto-deck#6).</li>
   </ul></div>
   </div></div>`;
 }
+function todoItem(kind, st, opts={}){
+  const meta = {
+    backup:{t:'Back up account', d:'Save your recovery phrase so you can get back in if you lose this device.', cta:'Back up now', icon:'shield'},
+    key:{t:'Add API key', d:'Add your Pimlico key to mint your username and use sponsored actions.', cta:'Add key', icon:'key'},
+    claim:{t:'Claim username', d:'Pick your unique @name.', cta:'Claim', icon:'badge-check'},
+  }[kind];
+  const done = st==='done';
+  const sub = done ? ({backup:'Backup verified', key:`Key saved · ${LAST4}`, claim:'Claimed @dexter_test'}[kind]) : meta.d;
+  const right = done ? `<span class="todo-done">${ic('check')}Done</span>` : `<span class="todo-cta">${meta.cta}${ic('chevron-right')}</span>`;
+  const stateTxt = done ? 'done' : 'pending';
+  return `<li class="todo ${done?'is-done':'is-pending'}"><button type="button" class="todo-btn" aria-label="${meta.t}, ${stateTxt}${done?'':'. Opens '+meta.cta}">
+    <span class="todo-mark">${done?ic('check'):ic(meta.icon)}</span>
+    <span class="todo-copy"><span class="todo-t">${meta.t}</span><span class="todo-d ${kind==='key'&&done?'mono':''}">${sub}</span></span>
+    ${right}</button></li>`;
+}
+function checklist(states, opts={}){
+  const n = states.filter(s=>s==='done').length;
+  if(opts.collapsed){
+    return `<section class="todo-card is-collapsed" aria-label="Set up your account">
+      <button type="button" class="todo-collapse" aria-expanded="false"><span class="todo-mark done">${ic('check')}</span><span class="todo-t">Setup complete</span><span class="muted" style="font-size:12px">3 of 3</span><span class="todo-chev">${ic('chevron-down')}</span></button>
+      <button type="button" class="b b-ghost b-sm">Hide</button></section>`;
+  }
+  return `<section class="todo-card" aria-labelledby="todo-h">
+    <div class="todo-head"><div><h2 id="todo-h">Set up your account</h2><p class="todo-prog">${n} of 3 done</p></div><div class="todo-bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${n}" aria-label="Setup progress"><span style="width:${n/3*100}%"></span></div></div>
+    <ol class="todo-list">${todoItem('backup',states[0])}${todoItem('key',states[1])}${todoItem('claim',states[2])}</ol>
+  </section>`;
+}
+function profileView(states, opts={}){
+  const backupDone = states[0]==='done', claimDone = states[2]==='done';
+  return `<div class="prof"><div class="prof-rail">${ic('message')}${ic('users')}${ic('globe')}${ic('user')}</div>
+  <div class="prof-main">
+    ${!backupDone && !opts.collapsed ? `<div class="banner">${ic('alert')}<span>Your account backup isn't verified. Back it up now so you can recover your account if you lose access.</span><button class="b b-secondary b-sm">Back up now</button><button class="b b-ghost b-sm">Dismiss reminder</button></div>` : ''}
+    <div class="pv-stack">
+      ${checklist(states, opts)}
+      <div class="pv-card pv-profile"><div class="pv-avatar">DT</div><div><div class="pv-name">${claimDone?'@dexter_test':'Dev Tester'}</div><div class="muted mono" style="font-size:12px">npub1…k4f2</div></div><button class="b b-secondary b-sm" style="margin-left:auto">Edit profile</button></div>
+      <div class="pv-card"><div class="row" style="justify-content:space-between"><h3>Pacto NFTs</h3>${claimDone?`<span class="badge ok"><span class="dot"></span>@dexter_test</span>`:`<button class="b b-secondary b-sm">Open username</button>`}</div><p class="hint">${claimDone?'Your username NFT is minted.':'Claim your unique name.'}</p></div>
+      <div class="pv-card"><div class="row" style="justify-content:space-between"><h3>Wallet</h3><span class="mono muted" style="font-size:12px">0x7a3…91cD</span></div></div>
+      <div class="pv-card row">${ic('shield')}<div><div style="font-size:13.5px;font-weight:600">Security &amp; Backup</div><div class="muted" style="font-size:12px">Recovery phrase, PIN and lock settings</div></div>${ic('chevron-right')}</div>
+    </div>
+  </div></div>`;
+}
+function keyModalFromChecklist(state){
+  const primary = state==='empty' ? `<button class="b b-primary is-disabled" disabled>Test &amp; save</button>` : `<button class="b b-primary">Test &amp; save</button>`;
+  return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="km-t">
+    <button class="x" aria-label="Close">${ic('x')}</button>
+    <div class="step-ic" style="width:42px;height:42px;margin-bottom:12px">${ic('key')}</div>
+    <h2 id="km-t">Add API key</h2>
+    <p class="sub">Your Pimlico key lets Pacto send sponsored transactions for you, such as minting your username.</p>
+    <div class="field-head"><label class="lbl">Pimlico API key</label>${getKeyLink()}</div>
+    ${input({state, focus: state==='empty'})}
+    ${state==='valid'?'':stateMsg(state)}
+    ${secureNote()}
+    <div class="modal-actions between"><button class="b b-ghost">Open Settings</button><div class="row"><button class="b b-secondary">Cancel</button>${primary}</div></div>
+  </div></div>`;
+}
+function backupGate(){
+  return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-t">
+    <button class="x" aria-label="Close">${ic('x')}</button>
+    <div class="step-ic" style="width:42px;height:42px;margin-bottom:12px">${ic('shield')}</div>
+    <h2 id="bk-t">Back up your account</h2>
+    <p class="sub">This recovery phrase is the only way to restore your account and funds. Write it down offline and keep it safe.</p>
+    <p class="hint" style="margin-bottom:12px">${ic('info')} Backup comes first. After it's verified, the claim continues to the next check.</p>
+    <div class="modal-actions"><button class="b b-secondary">Do this later</button><button class="b b-primary">Show seed phrase</button></div>
+  </div></div>`;
+}
+function screenChecklist(){
+  const figs = [
+    [['pending','pending','pending'], {}, 'New account', 'Nothing done yet. 0 of 3. The existing backup banner can appear above; both point to the same backup flow.'],
+    [['done','pending','pending'], {}, 'Backup done', '“Back up account” shows Done. Next up is “Add API key”.'],
+    [['done','done','pending'], {}, 'Key added', '“Add API key” shows Done with the masked key, last 4 only.'],
+    [['done','done','done'], {collapsed:true}, 'All done · collapsed', 'When all three are done the checklist collapses to one “Setup complete” row. It can be expanded to review, or hidden.'],
+  ];
+  return `<div class="doc"><div class="doc-inner">
+  <div class="doc-kicker">02 · Profile setup checklist</div>
+  <h1>Setup checklist in the profile view</h1>
+  <p class="lead">Replaces the separate onboarding step (owner review, 2026‑12‑16). The profile view gets a “Set up your account” to‑do list at the top of the stack. Order: <strong>Back up account</strong>, then <strong>Add API key</strong>, then <strong>Claim username</strong>. Each item has a done state and a pending state. Tapping a pending item opens that action: the backup flow, the key form, or the username claim.</p>
+
+  <div class="sec-title">Checklist states</div>
+  <div class="grid g2">
+  ${figs.map(([s,o,t,n])=>`<div><div class="mock">${cap('Profile', t, t, s.every(x=>x==='done')?'ok':'')}${profileView(s,o)}</div><p class="fig-note"><strong>${t}.</strong> ${n}</p></div>`).join('')}
+  </div>
+
+  <div class="sec-title">Tapping an item</div>
+  <div class="grid g2">
+    <div><div class="mock">${cap('Profile', 'Add API key tapped', 'Key form')}<div style="position:relative">${profileView(['done','pending','pending'])}${keyModalFromChecklist('empty')}</div></div><p class="fig-note"><strong>“Add API key”.</strong> Opens the same key form used before onchain actions: masked input, Get a Pimlico key, live check on save, Save anyway if unreachable. On save, the item turns Done.</p></div>
+    <div><div class="mock">${cap('Profile', 'Claim username tapped · backup pending', 'Gate 1 · backup', 'warn')}<div style="position:relative">${profileView(['pending','pending','pending'])}${backupGate()}</div></div><p class="fig-note"><strong>“Claim username” while backup is pending.</strong> Backup comes first, so the existing backup modal opens as the first gate. “Do this later” returns to the profile without claiming.</p></div>
+  </div>
+
+  <div class="sec-title">Dismiss or collapse? <span class="tag">design decision</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>While anything is pending: no dismiss</h3><p>The checklist is the persistent home for setup now that the onboarding step is gone. Letting users dismiss it early would hide the only reminder to add a key until a mint fails. The existing backup banner keeps its own “Dismiss reminder”; the checklist item stays.</p></div>
+    <div class="card"><h3>Once everything is done: collapse, then hide</h3><p>When all three items are done, the list collapses to a single “Setup complete · 3 of 3” row with a chevron to review it, plus <strong>Hide</strong>. Hiding is remembered per account, so a finished checklist never nags. If the key is later cleared, the “Add API key” item becomes pending again and the checklist returns.</p></div>
+  </div>
+  </div></div>`;
+}
 const SCREENS = [
  {id:'context', n:'01', name:'Context', sub:'Why · map of surfaces'},
- {id:'onboarding', n:'02', name:'Onboarding step', sub:'Skippable · 6 states'},
- {id:'settings', n:'03', name:'Settings → EVM', sub:'11 states incl. locked'},
- {id:'jit', n:'04', name:'Just-in-time prompt', sub:'Mint without a key'},
+ {id:'checklist', n:'02', name:'Profile setup checklist', sub:'Backup · API key · username'},
+ {id:'jit', n:'03', name:'Before onchain actions', sub:'Gates · confirm before mint'},
+ {id:'settings', n:'04', name:'Settings → EVM', sub:'11 states incl. locked'},
  {id:'squad', n:'05', name:'Squad Sponsored gas', sub:'Variants A–D · undecided'},
  {id:'copy', n:'06', name:'Copy deck & states', sub:'EN / ES · a11y'},
  {id:'rationale', n:'07', name:'Rationale', sub:'Recommendations · questions'},
 ];
 const THEMES = [['slate','Slate','#7AA3FF'],['fog','Harbor Fog','#0E7490'],['nightwatch','Night Watch','#F2B45E'],['trench','Trench','#2DE1C2'],['brine','Brine','#FF7A59']];
 const state = {theme:'slate', screen:'context'};
-const RENDER = {context:screenContext, onboarding:screenOnboarding, settings:screenSettings, jit:screenJit, squad:screenSquad, copy:screenCopy, rationale:screenRationale};
+const RENDER = {context:screenContext, checklist:screenChecklist, settings:screenSettings, jit:screenJit, squad:screenSquad, copy:screenCopy, rationale:screenRationale};
 function renderNav(){
   document.querySelector('.studio-nav').innerHTML = SCREENS.map(s=>`<button class="nav-item ${s.id===state.screen?'is-active':''}" data-act="go" data-screen="${s.id}"><span class="nav-num">${s.n}</span><span class="nav-name">${s.name}<span>${s.sub}</span></span></button>`).join('');
   document.querySelectorAll('.theme-chip').forEach(b=>b.classList.toggle('is-active', b.dataset.theme===state.theme));
