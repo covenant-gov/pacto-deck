@@ -358,6 +358,12 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--
 .todo-card.is-collapsed{display:flex;align-items:center;gap:10px;padding:10px 12px;border-color:var(--p-border)}
 .todo-collapse{display:flex;align-items:center;gap:10px;flex:1;text-align:left;color:var(--p-text)}
 .todo-chev{margin-left:auto;color:var(--p-muted)}
+/* revision 3: checklist jump to Settings */
+.jump{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:12px;align-items:center}
+.jump-arrow{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--p-brand);font-size:11.5px;font-weight:700;text-align:center}
+.jump-arrow .ic{font-size:30px}
+.jump-a .prof{zoom:.82}
+.jump-b .stg{zoom:.82}
 .doc .ic{width:1em;height:1em;display:inline-block;vertical-align:-2px}.doc svg.ic{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -478,9 +484,9 @@ function cap(title, sub, pill, pillCls=''){
 }
 function screenContext(){
   return `<div class="doc"><div class="doc-inner">
-  <div class="doc-kicker">pacto-app #679 · part of epic #678 · design for review · revision 2</div>
+  <div class="doc-kicker">pacto-app #679 · part of epic #678 · design for review · revision 3</div>
   <h1>Pimlico API key: where users add it</h1>
-  <p class="lead">Today the only place to enter a Pimlico key is buried in a squad's Settings → Network → “Sponsored gas”, so a user with no squads can't reach it. Revision 2 follows the owner's review: there is <strong>no separate onboarding step</strong>. The key is asked for only when it's needed, right before an onchain action such as “Claim username”, and a <strong>setup checklist</strong> in the profile view keeps “Back up account”, “Add API key” and “Claim username” visible. Account Settings → EVM stays the main place to manage the key. The squad card is still drawn as four variants because it is undecided (pacto-deck#6).</p>
+  <p class="lead">Today the only place to enter a Pimlico key is buried in a squad's Settings → Network → “Sponsored gas”, so a user with no squads can't reach it. Revisions 2 and 3 follow the owner's review: there is <strong>no separate onboarding step</strong>. The key is asked for only when it's needed, right before an onchain action such as “Claim username”, and a <strong>setup checklist</strong> in the profile view keeps “Back up account”, “Add API key” and “Claim username” visible. Account Settings → EVM stays the main place to manage the key. The squad card is still drawn as four variants because it is undecided (pacto-deck#6).</p>
 
   <div class="sec-title">Why a Pimlico key</div>
   <div class="grid g3">
@@ -516,12 +522,19 @@ function screenContext(){
     </ul></div>
   </div>
 
+  <div class="sec-title">Checklist detail decisions (owner, 2026‑12‑16, revision 3)</div>
+  <div class="grid g3">
+    <div class="card"><h3>Hiding the checklist</h3><p>Only after all 3 steps are done. It then shrinks to one line that can be hidden, and comes back if the key is removed.</p></div>
+    <div class="card"><h3>“Add API key” jumps to Settings → EVM</h3><p>Tapping “Add API key” in the checklist opens Settings → EVM, with the Pimlico field scrolled into view and focused. No key form over the profile. The mint gate keeps its own inline key form.</p></div>
+    <div class="card"><h3>“Do this later” doesn't block the claim</h3><p>On the backup reminder before claiming, “Do this later” lets the claim go ahead without a backup, on to the key check and the mint. “Back up account” stays pending in the checklist.</p></div>
+  </div>
+
   <div class="sec-title">Today → proposed</div>
-  <table class="tbl"><thead><tr><th>Surface</th><th>Today (main @ 109f2756)</th><th>Proposed (revision 2)</th></tr></thead><tbody>
+  <table class="tbl"><thead><tr><th>Surface</th><th>Today (main @ 109f2756)</th><th>Proposed (revision 3)</th></tr></thead><tbody>
     <tr><td>First entry</td><td>welcome → create/import → PIN → confirm → “You're in” → app; backup reminder right after creation.</td><td>Unchanged. No Pimlico step in the sign‑in flow.</td></tr>
     <tr><td>Profile view</td><td>Profile, username card, wallet card, “Security &amp; Backup” link. Backup banner when unverified.</td><td>Adds a “Set up your account” checklist: Back up account, Add API key, Claim username.</td></tr>
     <tr><td>Settings → EVM</td><td>“RPC API Providers”: Alchemy | Pocket buttons that only open signup pages.</td><td>Adds “Sponsored gas (Pimlico)” block with status, masked entry, test, replace, clear; saved key masked with last 4.</td></tr>
-    <tr><td>Claim username</td><td>Toast: “Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.” Not clickable; “Status” is stale.</td><td>Before submitting, gates in order: backup, then the key prompt. After saving a key, asks “Continue to mint @name?”.</td></tr>
+    <tr><td>Claim username</td><td>Toast: “Sponsored gas is not configured. Add a Pimlico key under Status → Sponsored gas.” Not clickable; “Status” is stale.</td><td>Before submitting: backup reminder first (doesn't block; “Do this later” continues), then the key prompt as a gate. After saving a key, asks “Continue to mint @name?”.</td></tr>
     <tr><td>Squad card</td><td>Password input, Save / Cancel / Clear, “Pimlico ready” / “Not configured”, Get a Pimlico key.</td><td>Unchanged until pacto-deck#6 decides among A–D.</td></tr>
   </tbody></table>
   </div></div>`;
@@ -537,7 +550,7 @@ function pimBlock(state){
   switch(state){
     case 'none':
       badge = `<span class="badge"><span class="dot"></span>Not configured</span>`;
-      body = `<div class="pim-body"><label class="lbl">Pimlico API key</label>${input({state:'empty'})}<p class="hint">Pacto checks the key with Pimlico before saving it.</p><div class="row" style="margin-top:12px"><button class="b b-primary is-disabled" disabled>Test &amp; save</button></div></div>`;
+      body = `<div class="pim-body"><label class="lbl">Pimlico API key</label>${input({state:'empty', focus: state==='deeplink'})}<p class="hint">Pacto checks the key with Pimlico before saving it.</p><div class="row" style="margin-top:12px"><button class="b b-primary is-disabled" disabled>Test &amp; save</button></div></div>`;
       break;
     case 'set':
       badge = `<span class="badge ok"><span class="dot"></span>Your key is saved</span>`;
@@ -684,14 +697,14 @@ function screenJit(){
   ];
   return `<div class="doc"><div class="doc-inner">
   <div class="doc-kicker">03 · Before onchain actions</div>
-  <h1>Gate onchain actions: backup first, then the key</h1>
-  <p class="lead">The key is asked for only at the moment it's needed, right before an onchain action such as “Claim username”. Pressing Claim runs the checks in order: <strong>1. backup</strong>, then <strong>2. Pimlico key</strong>. A missing step opens its prompt as a gate before anything is submitted. If the key is added from this prompt, the app asks <strong>“Continue to mint @name?”</strong> before minting; it never retries automatically. There is no “Pay with my ETH instead” option.</p>
+  <h1>Before onchain actions: backup reminder first, then the key</h1>
+  <p class="lead">The key is asked for only at the moment it's needed, right before an onchain action such as “Claim username”. Pressing Claim runs the checks in order: <strong>1. backup reminder</strong>, then <strong>2. Pimlico key</strong>. Backup comes first but <strong>doesn't block</strong>: “Do this later” lets the claim continue to the key check, then the mint. The key check does block until a key is saved. If the key is added from this prompt, the app asks <strong>“Continue to mint @name?”</strong> before minting; it never retries automatically. There is no “Pay with my ETH instead” option.</p>
 
   <div class="sec-title">Gate order</div>
-  <div class="flow"><span class="n">Claim pressed</span><span class="a">→</span><span class="n on">Gate 1 · Backup verified?</span><span class="a">→</span><span class="n on">Gate 2 · Pimlico key set?</span><span class="a">→</span><span class="n">Mint</span></div>
+  <div class="flow"><span class="n">Claim pressed</span><span class="a">→</span><span class="n on">1 · Backup verified? (reminder, doesn't block)</span><span class="a">→</span><span class="n on">2 · Pimlico key set? (gate)</span><span class="a">→</span><span class="n">Mint</span></div>
   <div class="grid g2" style="margin-top:14px">
-    <div><div class="mock">${cap('Profile → Username', 'Gate 1 · backup not verified', 'Backup first', 'warn')}<div style="position:relative">${profileBehind('')}${backupGate()}</div></div><p class="fig-note"><strong>Gate 1.</strong> If the backup isn't verified, the existing backup modal opens first, even if a key is also missing. After verification the claim continues to gate 2. “Do this later” stops here.</p></div>
-    <div><div class="mock">${cap('Profile → Username', 'Gate 2 · no key', 'Key prompt')}<div style="position:relative">${profileBehind('')}${jitModal('empty',{nosquads:true})}</div></div><p class="fig-note"><strong>Gate 2.</strong> Backup is verified but no key is set: the key prompt opens. Same form as the checklist's “Add API key”.</p></div>
+    <div><div class="mock">${cap('Profile → Username', 'Backup not verified', 'Backup reminder', 'warn')}<div style="position:relative">${profileBehind('')}${backupGate()}</div></div><p class="fig-note"><strong>Backup reminder.</strong> If the backup isn't verified, the existing backup modal opens first, even if a key is also missing. After verification the claim continues to the key check. <strong>“Do this later” also continues</strong> to the key check without a backup; “Back up account” stays pending in the profile checklist.</p></div>
+    <div><div class="mock">${cap('Profile → Username', 'Gate 2 · no key', 'Key prompt')}<div style="position:relative">${profileBehind('')}${jitModal('empty',{nosquads:true})}</div></div><p class="fig-note"><strong>Key check.</strong> No key is set: the key prompt opens as a gate, whether or not backup was done. It keeps its own inline key form, which leads into “Continue to mint @name?”.</p></div>
   </div>
 
   <div class="sec-title">Replacing the stale error copy</div>
@@ -768,8 +781,7 @@ const COPY = [
  ['Profile checklist','Item 3 done','Claimed @{username}','Reclamado @{username}'],
  ['Profile checklist','Done label','Done','Listo'],
  ['Profile checklist','All done','Setup complete · 3 of 3 · Hide','Configuración completa · 3 de 3 · Ocultar'],
- ['Key form (checklist)','Title / body','Add API key · Your Pimlico key lets Pacto send sponsored transactions for you, such as minting your username.','Añadir clave de API · Tu clave de Pimlico permite que Pacto envíe transacciones patrocinadas por ti, como acuñar tu nombre de usuario.'],
- ['Key form (checklist)','Actions','Test &amp; save · Cancel · Open Settings','Probar y guardar · Cancelar · Abrir Ajustes'],
+ ['Profile checklist','“Add API key” tapped','Jumps to Settings → EVM, scrolled to “Sponsored gas (Pimlico)” with the Pimlico key input focused.','Salta a Ajustes → EVM, desplazado hasta “Gas patrocinado (Pimlico)” con el campo de la clave de Pimlico enfocado.'],
  ['All key fields','Link','Get a Pimlico key','Obtener una clave de Pimlico'],
  ['All key fields','Field label / placeholder','Pimlico API key · pim_…','Clave de API de Pimlico · pim_…'],
  ['All key fields','Testing','Checking this key with Pimlico…','Comprobando esta clave con Pimlico…'],
@@ -788,9 +800,9 @@ const COPY = [
  ['Settings','Locked','Unlock Pacto to view or change your Pimlico key.','Desbloquea Pacto para ver o cambiar tu clave de Pimlico.'],
  ['Settings','Cleared','Pimlico key cleared. Sponsored actions will ask for a key again.','Clave de Pimlico borrada. Las acciones patrocinadas volverán a pedir una clave.'],
  ['Settings','RPC providers note','For reading the chain only. Not used for sponsored transactions.','Solo para leer la cadena. No se usa para transacciones patrocinadas.'],
- ['Before onchain action','Gate 1 · backup (existing)','Back up your account · Do this later','Haz una copia de seguridad de tu cuenta · Hacerlo más tarde'],
- ['Before onchain action','Gate 1 note (design only)','Backup comes first. After it\'s verified, the claim continues to the next check.','La copia de seguridad va primero. Cuando se verifique, la reclamación sigue con la siguiente revisión.'],
- ['Before onchain action','Gate 2 title','Add a Pimlico key to mint your username','Añade una clave de Pimlico para acuñar tu nombre de usuario'],
+ ['Before onchain action','Backup reminder (existing)','Back up your account · Do this later (continues without a backup)','Haz una copia de seguridad de tu cuenta · Hacerlo más tarde (continúa sin copia de seguridad)'],
+ ['Before onchain action','Backup reminder note (design only)',"Backup comes first, but you can do it later. “Do this later” continues to the next step.",'La copia de seguridad va primero, pero puedes hacerla más tarde. “Hacerlo más tarde” continúa con el siguiente paso.'],
+ ['Before onchain action','Key check title','Add a Pimlico key to mint your username','Añade una clave de Pimlico para acuñar tu nombre de usuario'],
  ['Before onchain action','Gate 2 body',"Minting a username is a sponsored transaction, and this account doesn't have a Pimlico key yet. Add one here, then choose whether to mint.",'Acuñar un nombre de usuario es una transacción patrocinada y esta cuenta aún no tiene una clave de Pimlico. Añade una aquí y luego elige si quieres acuñar.'],
  ['Before onchain action','No‑squads note','Works without joining a squad. The key belongs to this account.','Funciona sin unirte a un squad. La clave pertenece a esta cuenta.'],
  ['Before onchain action','Gate 2 actions','Test &amp; save · Open Settings · Not now','Probar y guardar · Abrir Ajustes · Ahora no'],
@@ -805,15 +817,16 @@ function screenCopy(){
   return `<div class="doc"><div class="doc-inner">
   <div class="doc-kicker">06 · Copy deck &amp; states</div>
   <h1>Copy deck (EN / ES) and state table</h1>
-  <p class="lead">Spanish drafted in Colombian Spanish, matching existing strings such as “Obtener una clave de Pimlico” and “Gas patrocinado”. Revision 2 replaces the onboarding copy with the profile checklist copy and adds the gate and confirm‑before‑mint strings. No string offers paying with ETH.</p>
+  <p class="lead">Spanish drafted in Colombian Spanish, matching existing strings such as “Obtener una clave de Pimlico” and “Gas patrocinado”. Revisions 2 and 3 replace the onboarding copy with the profile checklist copy and adds the gate and confirm‑before‑mint strings. No string offers paying with ETH.</p>
   <table class="tbl"><thead><tr><th>Surface</th><th>Element</th><th>English</th><th>Español</th></tr></thead><tbody>
   ${COPY.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="es" lang="es">${r[3]}</td></tr>`).join('')}
   </tbody></table>
 
   <div class="sec-title">States across surfaces</div>
   <table class="tbl"><thead><tr><th>State</th><th>Profile checklist</th><th>Before onchain action (gates)</th><th>Settings → EVM</th><th>Saved?</th></tr></thead><tbody>
-    <tr><td>Pending</td><td>“Add API key” pending with “Add key”</td><td>Claim pressed → backup gate if unverified, else key prompt</td><td>“Not configured”; empty input</td><td>—</td></tr>
-    <tr><td>Empty</td><td>Key form: focused input; Test &amp; save disabled</td><td>Key prompt: focused input; Test &amp; save disabled; Not now</td><td>Same</td><td>—</td></tr>
+    <tr><td>Pending</td><td>“Add API key” pending with “Add key”; tapping it jumps to Settings → EVM</td><td>Claim pressed → backup reminder if unverified (verified or “Do this later” continues), then key prompt if no key</td><td>“Not configured”; empty input</td><td>—</td></tr>
+    <tr><td>Backup reminder · Do this later</td><td>“Back up account” stays pending</td><td>Claim continues without a backup to the key check, then the mint</td><td>—</td><td>—</td></tr>
+    <tr><td>Empty</td><td>— (no key form over the profile)</td><td>Key prompt: focused input; Test &amp; save disabled; Not now</td><td>Same</td><td>—</td></tr>
     <tr><td>Format error</td><td>Inline error before any network call</td><td>Same</td><td>Same</td><td>No</td></tr>
     <tr><td>Testing</td><td>“Checking…”</td><td>“Checking…”</td><td>“Checking…”; badge “Checking…”</td><td>Pending</td></tr>
     <tr><td>Valid</td><td>Item turns Done: “Key saved · pim_••••••••7K2Q”</td><td>“Pimlico key saved” → asks “Continue to mint @name?” → mint only on confirm</td><td>“Your key is saved”; pim_••••••••7K2Q; Test / Replace / Clear</td><td>Yes, encrypted</td></tr>
@@ -827,7 +840,7 @@ function screenCopy(){
 
   <div class="sec-title">Accessibility</div>
   <div class="grid g3">
-    <div class="card"><h3>Focus</h3><ul><li>Each checklist item is one button; its name includes the item and its state (“Add API key, pending”). Items follow the visual order: backup, API key, username.</li><li>Tapping an item moves focus into the opened action (backup modal, key input, or username field). Closing returns focus to that item.</li><li>Gates and modals trap focus; <span class="kbd">Esc</span> = Not now / Do this later; focus returns to Claim.</li><li>After an error, focus returns to the input. After saving from the key prompt, focus lands on “Mint @username” in the confirmation.</li><li>The collapsed “Setup complete” row is a button with <code>aria-expanded</code>.</li><li>Visible focus ring uses the theme brand (2px, offset 2px).</li></ul></div>
+    <div class="card"><h3>Focus</h3><ul><li>Each checklist item is one button; its name includes the item and its state (“Add API key, pending”). Items follow the visual order: backup, API key, username.</li><li>Tapping an item moves focus into the opened action (backup flow, the Pimlico key input in Settings → EVM, or the username field). Going back returns focus to that item.</li><li>Gates and modals trap focus; <span class="kbd">Esc</span> = Not now; focus returns to Claim. On the backup reminder, <span class="kbd">Esc</span> or “Do this later” continues the claim without a backup.</li><li>After an error, focus returns to the input. After saving from the key prompt, focus lands on “Mint @username” in the confirmation.</li><li>The collapsed “Setup complete” row is a button with <code>aria-expanded</code>.</li><li>Visible focus ring uses the theme brand (2px, offset 2px).</li></ul></div>
     <div class="card"><h3>Announcements</h3><ul><li>Errors use <code>role="alert"</code>; progress and success use <code>role="status"</code>.</li><li>When an item changes to Done, a polite status announces it (“Add API key: done”).</li><li>The progress bar is a <code>progressbar</code> with “{n} of 3 done”.</li><li>Invalid inputs get <code>aria-invalid="true"</code> and <code>aria-describedby</code> pointing at the message.</li><li>Dialogs are <code>role="dialog"</code> with <code>aria-modal</code>, labelled by their title.</li><li>Done / pending never relies on colour or the check icon alone: each item shows “Done” or its action label.</li></ul></div>
     <div class="card"><h3>Never reveal the full key</h3><ul><li>Input is masked (<code>type="password"</code>, <code>autocomplete="off"</code>, spellcheck off).</li><li>The eye reveals only the draft being typed, never a saved key.</li><li>Saved keys are masked with only the last 4 characters visible (<code>pim_••••••••7K2Q</code>) in Settings → EVM, the checklist and squad variant A.</li><li>No key in URLs, toasts, logs, error text or analytics; paste of a URL is rejected with “Paste the API key, not a URL.”</li></ul></div>
   </div>
@@ -836,30 +849,32 @@ function screenCopy(){
 function screenRationale(){
   return `<div class="doc"><div class="doc-inner">
   <div class="doc-kicker">07 · Rationale</div>
-  <h1>Rationale, recommendations and open questions</h1>
+  <h1>Rationale and recommendations</h1>
   <div class="sec-title">Owner review applied (2026‑12‑16, evening)</div>
   <div class="grid g2">
     <div class="card"><h3>No separate onboarding step</h3><p>The sign‑in flow stays as it is. The key is asked for only when an onchain action needs it, and the profile checklist keeps setup visible without interrupting first entry. “Skip for now” is no longer needed.</p></div>
-    <div class="card"><h3>Backup first, then the key</h3><p>Backup protects the account itself, so it leads the checklist and is gate 1 before onchain actions. The key is gate 2. This matches today's backup gating of features like squads and sends.</p></div>
+    <div class="card"><h3>Backup first, then the key</h3><p>Backup protects the account itself, so it leads the checklist and comes first before onchain actions, as a reminder. The key check that follows is the gate. Before claiming, backup is a reminder rather than a block: “Do this later” lets the claim go ahead, and the checklist keeps reminding.</p></div>
     <div class="card"><h3>Masked, last 4 visible</h3><p>Saved keys show <code>pim_••••••••7K2Q</code> everywhere they appear, so users can recognise which key is saved without exposing it.</p></div>
     <div class="card"><h3>Confirm before minting</h3><p>After a key is saved from the prompt, the app asks “Continue to mint @name?”. Minting is an onchain action, so it only happens on an explicit press.</p></div>
     <div class="card"><h3>No ETH payment option</h3><p>“Pay with my ETH instead” is not offered anywhere: it would confuse non‑crypto users, and new users are unlikely to have ETH.</p></div>
-    <div class="card"><h3>One shared key form</h3><p>The checklist's “Add API key”, the gate before onchain actions and Settings use the same field, link, live check and messages.</p></div>
+    <div class="card"><h3>One key form design</h3><p>The Pimlico field in Settings → EVM (where the checklist's “Add API key” jumps) and the inline form in the gate before onchain actions use the same input, link, live check and messages.</p></div>
   </div>
 
-  <div class="sec-title">Checklist: dismiss or collapse</div>
-  <div class="callout">While any item is pending, the checklist <strong>can't be dismissed</strong>, because it is now the persistent place for setup. Once all three items are done, it <strong>collapses</strong> to a “Setup complete · 3 of 3” row that can be expanded or hidden; hiding is remembered per account. If the key is cleared later, the checklist returns with “Add API key” pending.</div>
+  <div class="banner" style="margin-bottom:14px"><div>Squad claim card variants A, B, C and D stay undecided pending research (pacto-deck#6).</div></div>
+
+  <div class="sec-title">Checklist detail decisions (owner, 2026‑12‑16, revision 3)</div>
+  <div class="grid g3">
+    <div class="card"><h3>Hide only when all done</h3><p>Confirmed as drawn: no hiding while anything is pending; once all 3 steps are done the checklist shrinks to one line that can be hidden, and it comes back if the key is removed.</p></div>
+    <div class="card"><h3>“Add API key” jumps to Settings</h3><p>The checklist sends users to Settings → EVM, the main place to manage the key, instead of a second key form over the profile. The mint gate keeps its own inline form because it has to lead straight into “Continue to mint @name?”.</p></div>
+    <div class="card"><h3>Backup reminder doesn't block</h3><p>“Do this later” on the backup reminder lets the claim continue to the key check and the mint. Backup stays first in the order, and “Back up account” stays pending in the checklist.</p></div>
+  </div>
+
+  <div class="sec-title">Checklist: hiding <span class="tag">decided</span></div>
+  <div class="callout">While any item is pending, the checklist <strong>can't be dismissed</strong>, because it is now the persistent place for setup. Once all three items are done, it <strong>collapses</strong> to a “Setup complete · 3 of 3” row that can be expanded or hidden; hiding is remembered per account. If the key is removed later, the checklist returns with “Add API key” pending.</div>
 
   <div class="sec-title">Squad card recommendation <span class="tag">not decided</span></div>
   <div class="callout"><strong>Recommend A (read‑only status + “Manage in Settings”)</strong> for review: one place to edit, matches one key per account, and keeps the squad‑level status that setup and sponsored writes refer to. B is reasonable if admins rely on setting the key during squad setup. C is exploratory and conflicts with “each user adds their own key” plus the #228 leak risk. D is simplest but loses status and breaks the PR #564 target. The owner decides in pacto-deck#6.</div>
 
-  <div class="sec-title">Open questions</div>
-  <div class="card"><ul>
-    <li><strong>Checklist dismiss rule:</strong> is “no dismiss while pending; collapse and allow Hide when all done” OK?</li>
-    <li><strong>“Add API key” target:</strong> drawn as the key form in a modal over the profile, with “Open Settings”. Alternatively it could jump straight to Settings → EVM.</li>
-    <li><strong>Backup gate and “Do this later”:</strong> drawn as stopping the claim. Should it be allowed to continue to the key gate anyway?</li>
-    <li><strong>Squad card:</strong> A, B, C or D (pacto-deck#6).</li>
-  </ul></div>
   </div></div>`;
 }
 function todoItem(kind, st, opts={}){
@@ -923,7 +938,7 @@ function backupGate(){
     <div class="step-ic" style="width:42px;height:42px;margin-bottom:12px">${ic('shield')}</div>
     <h2 id="bk-t">Back up your account</h2>
     <p class="sub">This recovery phrase is the only way to restore your account and funds. Write it down offline and keep it safe.</p>
-    <p class="hint" style="margin-bottom:12px">${ic('info')} Backup comes first. After it's verified, the claim continues to the next check.</p>
+    <p class="hint" style="margin-bottom:12px">${ic('info')} Backup comes first, but you can do it later. “Do this later” continues to the next step.</p>
     <div class="modal-actions"><button class="b b-secondary">Do this later</button><button class="b b-primary">Show seed phrase</button></div>
   </div></div>`;
 }
@@ -937,7 +952,7 @@ function screenChecklist(){
   return `<div class="doc"><div class="doc-inner">
   <div class="doc-kicker">02 · Profile setup checklist</div>
   <h1>Setup checklist in the profile view</h1>
-  <p class="lead">Replaces the separate onboarding step (owner review, 2026‑12‑16). The profile view gets a “Set up your account” to‑do list at the top of the stack. Order: <strong>Back up account</strong>, then <strong>Add API key</strong>, then <strong>Claim username</strong>. Each item has a done state and a pending state. Tapping a pending item opens that action: the backup flow, the key form, or the username claim.</p>
+  <p class="lead">Replaces the separate onboarding step (owner review, 2026‑12‑16). The profile view gets a “Set up your account” to‑do list at the top of the stack. Order: <strong>Back up account</strong>, then <strong>Add API key</strong>, then <strong>Claim username</strong>. Each item has a done state and a pending state. Tapping a pending item opens that action: the backup flow, <strong>Settings → EVM</strong> for “Add API key” (scrolled to the Pimlico field), or the username claim.</p>
 
   <div class="sec-title">Checklist states</div>
   <div class="grid g2">
@@ -946,14 +961,14 @@ function screenChecklist(){
 
   <div class="sec-title">Tapping an item</div>
   <div class="grid g2">
-    <div><div class="mock">${cap('Profile', 'Add API key tapped', 'Key form')}<div style="position:relative">${profileView(['done','pending','pending'])}${keyModalFromChecklist('empty')}</div></div><p class="fig-note"><strong>“Add API key”.</strong> Opens the same key form used before onchain actions: masked input, Get a Pimlico key, live check on save, Save anyway if unreachable. On save, the item turns Done.</p></div>
-    <div><div class="mock">${cap('Profile', 'Claim username tapped · backup pending', 'Gate 1 · backup', 'warn')}<div style="position:relative">${profileView(['pending','pending','pending'])}${backupGate()}</div></div><p class="fig-note"><strong>“Claim username” while backup is pending.</strong> Backup comes first, so the existing backup modal opens as the first gate. “Do this later” returns to the profile without claiming.</p></div>
+    <div style="grid-column:1/-1"><div class="jump"><div class="mock jump-a">${cap('Profile', 'tap “Add API key”', 'Checklist')}${profileView(['done','pending','pending'])}</div><div class="jump-arrow" aria-hidden="true"><span>Add API key</span>${ic('arrow-right')}<span>Settings → EVM</span></div><div class="mock jump-b">${cap('Settings → EVM', 'Pimlico field scrolled into view and focused', 'Deep link', 'ok')}${settingsPage('deeplink',{deeplink:true})}</div></div><p class="fig-note"><strong>“Add API key”.</strong> Decided (revision 3): jumps to <strong>Settings → EVM</strong>, scrolled to the “Sponsored gas (Pimlico)” block, which is highlighted briefly, with focus on the Pimlico key input. No key form opens over the profile. Settings back returns to the profile, where the item turns Done once a key is saved. The mint gate before onchain actions keeps its own inline key form.</p></div>
+    <div><div class="mock">${cap('Profile', 'Claim username tapped · backup pending', 'Backup reminder', 'warn')}<div style="position:relative">${profileView(['pending','pending','pending'])}${backupGate()}</div></div><p class="fig-note"><strong>“Claim username” while backup is pending.</strong> Backup comes first, so the existing backup modal opens first as a reminder. Decided (revision 3): “Do this later” lets the claim continue without a backup. The flow goes on to the key check, then the mint (see screen 03). “Back up account” stays pending in the checklist.</p></div>
   </div>
 
-  <div class="sec-title">Dismiss or collapse? <span class="tag">design decision</span></div>
+  <div class="sec-title">Hiding the checklist <span class="tag">decided</span></div>
   <div class="grid g2">
     <div class="card"><h3>While anything is pending: no dismiss</h3><p>The checklist is the persistent home for setup now that the onboarding step is gone. Letting users dismiss it early would hide the only reminder to add a key until a mint fails. The existing backup banner keeps its own “Dismiss reminder”; the checklist item stays.</p></div>
-    <div class="card"><h3>Once everything is done: collapse, then hide</h3><p>When all three items are done, the list collapses to a single “Setup complete · 3 of 3” row with a chevron to review it, plus <strong>Hide</strong>. Hiding is remembered per account, so a finished checklist never nags. If the key is later cleared, the “Add API key” item becomes pending again and the checklist returns.</p></div>
+    <div class="card"><h3>Once everything is done: collapse, then hide</h3><p>When all three items are done, the list collapses to a single “Setup complete · 3 of 3” row with a chevron to review it, plus <strong>Hide</strong>. Hiding is remembered per account, so a finished checklist never nags. If the key is later removed, the “Add API key” item becomes pending again and the checklist returns.</p></div>
   </div>
   </div></div>`;
 }
