@@ -188,7 +188,7 @@
 | `partners.title` | Partners | Aliados |
 | `partners.rg` | RaidGuild DAO | RaidGuild DAO |
 | `partners.sb` | SuperBenefit DAO | SuperBenefit DAO |
-| `partners.builtBy` | Built by DAOist | Construido por DAOist |
+| `partners.builtBy` | Built by DAOists | Hecho por DAOístas |
 | `partners.body` | Pacto draws on a decade of running DAOs and learning where online self-governance falls short. We build it, and we organize on it. | Pacto nace de una década operando DAO y aprendiendo dónde falla la autogobernanza en línea. Lo construimos y nos organizamos en él. |
 
 ---
