@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacto — Sovereign rooms for unstoppable organizations.</title>
+<meta name="description" content="Encrypted rooms and member-run governance for organizers facing censorship and authoritarian pressure. No server to seize. No owner to pressure.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/v4.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("pacto-theme");
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.setAttribute("data-theme", saved);
+      return;
+    }
+  } catch (e) {}
+  var light = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  document.documentElement.setAttribute("data-theme", light ? "light" : "dark");
+})();
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">P</span><span>PACTO</span></a>
+    <div class="head-right">
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#features">Features</a>
+        <a href="#governance">Governance</a>
+        <a href="#layers">Layers</a>
+        <a href="#compare">Compare</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="#verify">Verify</a>
+        <a href="https://github.com/covenant-gov/pacto-app" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">Light</button>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Sovereign rooms for<br><span>unstoppable organizations.</span></h1>
+        <p class="lede hero-sub">Encrypted rooms and member-run governance for organizers facing censorship and authoritarian pressure.</p>
+        <p class="lede">No server to seize. No owner to pressure.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#download">Download Pacto</a>
+          <a class="btn btn--ghost" href="#features">See how it works</a>
+        </div>
+        <p class="hero-meta">macOS · Windows · Linux</p>
+      </div>
+
+      <div class="hero-mock">
+        <div class="mock-window" role="img" aria-label="Illustrated Pacto desktop client showing encrypted squad chat, governance, and treasury channels">
+          <div class="mock-bar">
+            <div class="mock-dots"><i></i><i></i><i></i></div>
+            <span>PACTO · METRO TENANTS SQUAD</span>
+            <span class="mock-pill mock-pill--ok">ENCRYPTED · 3 RELAYS</span>
+          </div>
+          <div class="mock-app">
+            <div class="mock-rail" aria-hidden="true">
+              <span class="mock-sq is-on">MT</span>
+              <span class="mock-sq">LA</span>
+              <span class="mock-sq">CO</span>
+            </div>
+            <div class="mock-side" aria-hidden="true">
+              <div class="mock-side-title">Metro Tenants</div>
+              <div>
+                <div class="mock-side-lbl">Channels</div>
+                <div class="mock-ch"># announcements</div>
+                <div class="mock-ch"># general</div>
+                <div class="mock-ch is-on"># ops-encrypted</div>
+                <div class="mock-ch"># treasury-ops</div>
+              </div>
+              <div>
+                <div class="mock-side-lbl">Governance</div>
+                <div class="mock-ch">Proposals <span class="mock-pill" style="padding:1px 5px">1</span></div>
+                <div class="mock-ch">Treasury</div>
+                <div class="mock-ch">Roles</div>
+              </div>
+            </div>
+            <div class="mock-main">
+              <div class="mock-msgs">
+                <div class="mock-msg">
+                  <div class="mock-av mock-av--y">M</div>
+                  <div>
+                    <div class="mock-msg-head"><b>Marta</b><span>Treasurer · 14:08</span></div>
+                    <p>Proposal #14 passed 14–2. My treasury signing key is already live in the app.</p>
+                  </div>
+                </div>
+                <div class="mock-msg">
+                  <div class="mock-av">D</div>
+                  <div>
+                    <div class="mock-msg-head"><b>Devon</b><span>Steward · 14:11</span></div>
+                    <p>Uploaded the Q3 printing budget. Encrypted locally before upload.</p>
+                    <div class="mock-attach"><span>PDF</span><span>budget-q3.pdf · 2.4 MB</span><span style="color:#3dd68c">Encrypted</span></div>
+                  </div>
+                </div>
+                <div class="mock-msg">
+                  <div class="mock-av">S</div>
+                  <div>
+                    <div class="mock-msg-head"><b>Sora</b><span>Member · 14:14</span></div>
+                    <p>Added the second approval on the disbursement. Ready to release.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-input">
+                <span>Message #ops-encrypted…</span>
+                <span>KEYS ON DEVICE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE PROBLEM -->
+  <section class="band--alt" id="problem">
+    <div class="wrap problem-grid">
+      <div>
+        <p class="kicker">The problem</p>
+        <h2>Your organization lives on someone else's land.</h2>
+        <p class="problem-thesis">Movements don't fail for lack of passion. They fail for lack of practice. Social media could fill the streets, but it couldn't help a movement govern itself afterward — so power went to whoever was already organized.</p>
+        <div class="cite-card">
+          <div class="cite-head">
+            <span class="cite-term">“Implicit feudalism”</span>
+            <a class="cite-src" href="https://nathanschneider.info/books/governable-spaces/" target="_blank" rel="noopener">Nathan Schneider, Governable Spaces (UC Press, 2024) ↗</a>
+          </div>
+          <p>As Nathan Schneider argues in <em>Governable Spaces</em>, most online groups are run like fiefdoms: whoever holds the admin keys rules. Hosted platforms can ban a room, delete history, or hand over data — and even on self-hosted or federated servers, one admin controls the accounts and can be pressured or coerced.</p>
+        </div>
+      </div>
+
+      <div class="contrast-diagram" aria-label="Comparison between admin-run platforms and Pacto">
+        <div class="contrast-box">
+          <p class="contrast-tag">Hosted, self-hosted &amp; federated tools</p>
+          <h3>One server admin is a single point of failure.</h3>
+          <div class="contrast-chain">
+            <span class="contrast-node">Platform / Server Admin</span>
+            <span>→</span>
+            <span class="contrast-node">Holds accounts &amp; roles</span>
+            <span>→</span>
+            <span class="contrast-node">Can ban, take over, or be coerced</span>
+          </div>
+          <p class="contrast-note">Whether a corporation or a volunteer runs the server, one person still sits above the group.</p>
+        </div>
+
+        <div class="contrast-box contrast-box--pacto">
+          <p class="contrast-tag">Pacto</p>
+          <h3>Members hold the keys. Governance decides who leads.</h3>
+          <div class="contrast-chain">
+            <span class="contrast-node">Keys on devices</span>
+            <span>→</span>
+            <span class="contrast-node">Swappable relays</span>
+            <span>→</span>
+            <span class="contrast-node">Member-voted roles</span>
+          </div>
+          <p class="contrast-note">Identities live on members' devices, messages move across independent relays, and leadership comes from the group's own votes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURE TOUR -->
+  <section id="features">
+    <div class="wrap">
+      <div class="tour-head">
+        <p class="kicker">Features</p>
+        <h2>Everything an organization needs in one desktop app.</h2>
+        <p class="lede">Built for chapters, committees, and partner coalitions — without handing control to a workspace owner.</p>
+      </div>
+
+      <div class="tour-list">
+        <article class="tour-item">
+          <div class="mock-window" role="img" aria-label="Mockup of squads, channels, and replaceable roles">
+            <div class="mock-bar">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>ORGANIZE · SQUADS &amp; ROLES</span>
+              <span class="mock-pill">LEDGER-BACKED ROLES</span>
+            </div>
+            <div class="mk-grid-2">
+              <div class="mock-side" style="display:flex">
+                <div>
+                  <div class="mock-side-lbl">Squads</div>
+                  <div class="mock-ch is-on">Metro Tenants</div>
+                  <div class="mock-ch">Legal Aid</div>
+                  <div class="mock-ch">City Coalition (Pair)</div>
+                </div>
+                <div>
+                  <div class="mock-side-lbl">Channels</div>
+                  <div class="mock-ch"># announcements</div>
+                  <div class="mock-ch"># organizing</div>
+                  <div class="mock-ch"># treasury-ops</div>
+                </div>
+              </div>
+              <div class="mk-pad">
+                <div class="mock-side-lbl" style="margin-bottom:10px">Replaceable roles</div>
+                <div class="mk-role-row">
+                  <div><div class="mk-role-name">Steward</div><div class="mk-role-sub">Devon · Can admit members, create channels</div></div>
+                  <span class="mock-pill mock-pill--ok">VOTED</span>
+                </div>
+                <div class="mk-role-row">
+                  <div><div class="mk-role-name">Treasurer</div><div class="mk-role-sub">Marta · Treasury signer, #treasury-ops</div></div>
+                  <span class="mock-pill mock-pill--ok">VOTED</span>
+                </div>
+                <div class="mk-role-row">
+                  <div><div class="mk-role-name">Member</div><div class="mk-role-sub">18 people · Voting &amp; squad channels</div></div>
+                  <span class="mock-pill mock-pill--muted">ACTIVE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tour-copy">
+            <p class="kicker">01 · Organize</p>
+            <h3>Squads, channels, and replaceable roles.</h3>
+            <p>Structure chapters, committees, and cross-organization pairs with dedicated channels and announcements. Roles come from the group's governance, not from whoever created the room.</p>
+            <ul class="tour-facts">
+              <li>Squads &amp; partner pairs</li>
+              <li>Announcements &amp; channels</li>
+              <li>Recallable officer roles</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tour-item is-flip">
+          <div class="mock-window" role="img" aria-label="Mockup of end-to-end encrypted group chat and direct messages">
+            <div class="mock-bar">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>COMMUNICATE · #FIELD-COORD</span>
+              <span class="mock-pill mock-pill--ok">ENCRYPTED</span>
+            </div>
+            <div class="mk-pad">
+              <div class="mock-msgs">
+                <div class="mock-msg">
+                  <div class="mock-av">R</div>
+                  <div>
+                    <div class="mock-msg-head"><b>Rosa</b><span>09:42 · End-to-end encrypted</span></div>
+                    <p>Switched off the main public relay after the slowdown — everyone synced on the two community relays.</p>
+                  </div>
+                </div>
+                <div class="mock-msg">
+                  <div class="mock-av mock-av--y">K</div>
+                  <div>
+                    <div class="mock-msg-head"><b>Kofi</b><span>09:44 · Direct message</span></div>
+                    <p>Sent the witness contact sheet by DM. Relays can't see who sent it.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-input" style="margin-top:14px">
+                <span>Relays: 3 connected · Optional Tor off</span>
+                <span style="color:#3dd68c">ROTATED KEYS</span>
+              </div>
+            </div>
+          </div>
+          <div class="tour-copy">
+            <p class="kicker">02 · Communicate</p>
+            <h3>Encrypted group chat and direct messages.</h3>
+            <p>Squad channels use end-to-end encryption with keys kept on members' devices, and direct messages hide who sent them from relays. Messages route across independent relays your group can swap anytime.</p>
+            <ul class="tour-facts">
+              <li>Encrypted group chat</li>
+              <li>Sender-hidden DMs</li>
+              <li>Swappable message relays</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tour-item">
+          <div class="mock-window" role="img" aria-label="Mockup of encrypted file sharing">
+            <div class="mock-bar">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>SHARE FILES · ENCRYPTED ATTACHMENTS</span>
+              <span class="mock-pill mock-pill--ok">ENCRYPTED ON DEVICE</span>
+            </div>
+            <div class="mk-pad">
+              <div class="mk-file-card">
+                <div class="mk-file-ic">PDF</div>
+                <div class="mk-file-meta">
+                  <b>hearing-brief-final.pdf</b>
+                  <span>2.4 MB · Encrypted on device before upload</span>
+                </div>
+                <span class="mock-pill mock-pill--ok">VERIFIED</span>
+              </div>
+              <div class="mk-file-card">
+                <div class="mk-file-ic">PNG</div>
+                <div class="mk-file-meta">
+                  <b>flyer-print-ready.png</b>
+                  <span>1.8 MB · Fresh key per file · Host can't read files</span>
+                </div>
+                <span class="mock-pill mock-pill--muted">ENCRYPTED</span>
+              </div>
+            </div>
+          </div>
+          <div class="tour-copy">
+            <p class="kicker">03 · Share files</p>
+            <h3>Encrypted files, never readable by the host.</h3>
+            <p>Drop briefs, flyers, and photos straight into channels or direct messages. Each file is encrypted with a fresh key on your machine before it ever touches a media host, so the server stores only files it cannot read.</p>
+            <ul class="tour-facts">
+              <li>Separate key for each file</li>
+              <li>Works in channels &amp; DMs</li>
+              <li>Independent file hosts</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tour-item is-flip">
+          <div class="mock-window" role="img" aria-label="Mockup of a formal governance proposal and vote tally">
+            <div class="mock-bar">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>GOVERN · PROPOSAL #14</span>
+              <span class="mock-pill mock-pill--ok">PASSED · 82% QUORUM</span>
+            </div>
+            <div class="mk-pad">
+              <div class="mk-prop-top">
+                <span class="mono" style="font-size:0.68rem;color:#8590a1">OFFICER ROTATION · MAJORITY RULE</span>
+                <span class="mock-pill">RECOUNTABLE</span>
+              </div>
+              <p class="mk-prop-title">Appoint Marta as Treasurer (replace Alex)</p>
+              <p class="mk-prop-desc">Transfers the Treasurer role, #treasury-ops access, and 2-of-3 treasury signing slot upon passage.</p>
+              <div class="mk-bar-track" aria-hidden="true">
+                <div class="mk-bar-for"></div>
+                <div class="mk-bar-against"></div>
+              </div>
+              <div class="mk-prop-nums">
+                <span style="color:#f2c230">14 For (87.5%)</span>
+                <span style="color:#f06d71">2 Against</span>
+                <span>0 Abstain</span>
+              </div>
+            </div>
+          </div>
+          <div class="tour-copy">
+            <p class="kicker">04 · Govern</p>
+            <h3>Proposals, votes, and recalls on the record.</h3>
+            <p>Keep deliberation in encrypted chat and turn decisions into formal proposals with quorums and deadlines. Every vote tally settles on a public distributed ledger so any member — including those who lost — can recount it.</p>
+            <ul class="tour-facts">
+              <li>Quorums &amp; deadlines</li>
+              <li>Majority or council rules</li>
+              <li>Recountable tallies</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tour-item">
+          <div class="mock-window" role="img" aria-label="Mockup of shared multi-approval treasury">
+            <div class="mock-bar">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>FINANCE · SHARED TREASURY</span>
+              <span class="mock-pill">2 OF 3 APPROVALS</span>
+            </div>
+            <div class="mk-pad">
+              <div class="mk-bal-row">
+                <div>
+                  <div class="mock-side-lbl" style="margin-bottom:4px">Squad treasury balance</div>
+                  <div class="mk-bal">$18,400</div>
+                </div>
+                <span class="mock-pill mock-pill--ok">MULTI-SIGNATURE</span>
+              </div>
+              <div>
+                <div class="mock-side-lbl" style="margin-bottom:6px">Pending disbursement</div>
+                <div class="mk-role-row" style="margin-bottom:0">
+                  <div><div class="mk-role-name">Printing &amp; legal clinic fund</div><div class="mk-role-sub">$1,200 · Approved by Proposal #13</div></div>
+                  <span class="mock-pill mock-pill--ok">READY</span>
+                </div>
+                <div class="mk-signers">
+                  <span class="mk-chip is-signed">✓ Marta (Treasurer)</span>
+                  <span class="mk-chip is-signed">✓ Devon (Steward)</span>
+                  <span class="mk-chip">○ Sora (Signer)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tour-copy">
+            <p class="kicker">05 · Finance</p>
+            <h3>Shared treasury with multi-member approval.</h3>
+            <p>Hold group funds in a multi-signature account that only moves when the required members approve. No bank can freeze it alone, no single treasurer can drain it, and members can check balances in the app.</p>
+            <ul class="tour-facts">
+              <li>Multi-approval account</li>
+              <li>No single custodian</li>
+              <li>Sponsored member fees</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tour-item is-flip" id="feature-commons">
+          <div class="mock-window" role="img" aria-label="Mockup of Commons public broadcasts for discovering allied organizations">
+            <div class="mock-bar">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>COMMONS · PUBLIC SQUARE</span>
+              <span class="mock-pill mock-pill--muted">PUBLIC · UNENCRYPTED</span>
+            </div>
+            <div class="mk-pad">
+              <div class="mk-signers" style="margin-top:0;margin-bottom:12px">
+                <span class="mk-chip is-signed">#housing</span>
+                <span class="mk-chip">#labor</span>
+                <span class="mk-chip">#legal-aid</span>
+                <span class="mk-chip">#mutual-aid</span>
+              </div>
+              <div class="mk-role-row">
+                <div>
+                  <div class="mk-role-name">Metro Tenants Union</div>
+                  <div class="mk-role-sub">Saturday city-hall hearing — allied chapters welcome to coordinate. · #housing #legal-aid</div>
+                </div>
+                <span class="mock-pill mock-pill--muted">48H LEFT</span>
+              </div>
+              <div class="mk-role-row" style="margin-bottom:0">
+                <div>
+                  <div class="mk-role-name">Regional Press Collective</div>
+                  <div class="mk-role-sub">Looking for local legal observers covering transit strikes. · #labor #press</div>
+                </div>
+                <span class="mock-pill mock-pill--muted">24H LEFT</span>
+              </div>
+              <div class="mock-input" style="margin-top:12px">
+                <span>Commons broadcasts are public by design</span>
+                <span style="color:#3dd68c">SQUAD ROOMS SEALED</span>
+              </div>
+            </div>
+          </div>
+          <div class="tour-copy">
+            <p class="kicker">06 · Commons</p>
+            <h3>Coordinate in the open without exposing your private rooms.</h3>
+            <p>Commons is a public, unencrypted square where allied organizations post time-limited broadcasts and find each other by topic. Turning Commons on for a squad publishes a discovery card while keeping your private channels closed and encrypted.</p>
+            <ul class="tour-facts">
+              <li>Public &amp; unencrypted by design</li>
+              <li>Opt-in squad broadcasts</li>
+              <li>Private rooms stay sealed</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SIGNATURE: GOVERNANCE IS THE ACCESS CONTROL -->
+  <section class="band--sig" id="governance">
+    <div class="wrap">
+      <div class="sig-head">
+        <p class="kicker">Signature architecture</p>
+        <h2>Your bylaws are the permissions.</h2>
+        <p class="lede">In Pacto, governance is wired directly into the app's access control. When a vote changes leadership, roles, private channel access, and treasury signers update immediately — with no admin and no manual step.</p>
+      </div>
+
+      <div class="sig-bar">
+        <div class="opt-controls" role="group" aria-label="Governance vote states">
+          <button type="button" class="step-btn" data-step4b="0" aria-pressed="false">1. Proposed</button>
+          <button type="button" class="step-btn" data-step4b="1" aria-pressed="false">2. Passed</button>
+          <button type="button" class="step-btn is-active" data-step4b="2" aria-pressed="true">3. Enforced</button>
+        </div>
+        <div class="sig-bar-right">
+          <button type="button" class="play-btn" id="s4b-play" aria-pressed="false">Play walkthrough</button>
+        </div>
+      </div>
+
+      <div class="sig4b-grid" aria-live="polite">
+        <div class="doc-pane">
+          <div>
+            <div class="pane-head">
+              <span>Bylaws &amp; Vote Record</span>
+              <span class="mock-pill" id="s4b-stamp">ENFORCED</span>
+            </div>
+            <div class="doc-clause" style="margin-top:16px">
+              <b>Article IV · Treasury Officers</b>
+              The Treasurer role is granted and recalled by majority vote with 60% quorum. Holding the role confers private #treasury-ops access and one of three treasury signing keys.
+            </div>
+          </div>
+          <div class="doc-motion">
+            <p class="doc-motion-title">Motion #14 · Replace Treasurer (Alex → Marta)</p>
+            <div class="doc-motion-meta">
+              <span id="s4b-tally">14 For · 2 Against · 0 manual admin steps</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wire-mid" aria-hidden="true">
+          <div class="wire-arrow">→</div>
+          <span>Direct</span>
+        </div>
+
+        <div class="perm-pane">
+          <div>
+            <div class="pane-head">
+              <span>Live App Permissions Table</span>
+              <span>CHECKED BEFORE SIGNING</span>
+            </div>
+            <table class="diff-table" style="margin-top:12px">
+              <thead>
+                <tr><th>Permission</th><th>Before</th><th>After vote</th></tr>
+              </thead>
+              <tbody id="s4b-tbody"></tbody>
+            </table>
+          </div>
+          <div class="diff-foot">
+            <span id="s4b-foot">State: Live · Alex is removed from #treasury-ops and signing; Marta gains both automatically.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FOUR LAYERS (Foundation) -->
+  <section class="layers" id="layers">
+    <div class="wrap layers-grid">
+      <div class="layers-intro">
+        <p class="kicker">The foundation</p>
+        <h2>Privacy and censorship resistance are the baseline, not the pitch.</h2>
+        <p class="layers-sub">Governance only works if no one can pull the plug on the room. Four independent layers keep your organization running — select a cell to inspect what it does and what it does not hide.</p>
+        <div class="layer-panel" id="layer-panel" aria-live="polite"></div>
+      </div>
+      <div class="iso-stage"><div id="iso-stack"></div></div>
+      <div class="flat-stack" id="flat-stack"></div>
+    </div>
+  </section>
+
+  <!-- 6. OTHERS DO PIECES. PACTO DOES THE WHOLE. -->
+  <section class="band--compare" id="compare">
+    <div class="wrap">
+      <p class="kicker">Comparison</p>
+      <h2>Others do pieces. Pacto does the whole.</h2>
+      <p class="lede">Most tools handle one piece of organizing — private chat, team channels, or self-hosting — and leave governance, roles, and funds on someone else's terms.</p>
+
+      <div class="cmp-wrap">
+        <table class="cmp-table" aria-label="Capability comparison between Pacto and other communication tools">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Signal</th>
+              <th>Discord / Slack</th>
+              <th>Mattermost</th>
+              <th>Element / Matrix</th>
+              <th>Mastodon</th>
+              <th class="is-pacto">Pacto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cmp-cap">Private messaging</td>
+              <td><span class="cmp-yes">Yes</span><span class="cmp-sub">End-to-end encrypted</span></td>
+              <td><span class="cmp-no">No</span><span class="cmp-sub">Server-readable</span></td>
+              <td><span class="cmp-no">No</span><span class="cmp-sub">Server-side</span></td>
+              <td><span class="cmp-yes">Yes</span><span class="cmp-sub">End-to-end encrypted rooms</span></td>
+              <td><span class="cmp-no">No</span><span class="cmp-sub">Public / DMs on server</span></td>
+              <td class="is-pacto"><span class="cmp-yes">Yes</span><span class="cmp-sub">End-to-end encrypted, groups and DMs</span></td>
+            </tr>
+            <tr>
+              <td class="cmp-cap">No owner or admin to pressure</td>
+              <td><span class="cmp-no">No</span><span class="cmp-sub">Central service</span></td>
+              <td><span class="cmp-no">No</span><span class="cmp-sub">Company-owned</span></td>
+              <td><span class="cmp-no">No</span><span class="cmp-sub">Self-hosted admin</span></td>
+              <td><span class="cmp-no">No</span><span class="cmp-sub">Server admin</span></td>
+              <td><span class="cmp-no">No</span><span class="cmp-sub">Server admin</span></td>
+              <td class="is-pacto"><span class="cmp-yes">Yes</span><span class="cmp-sub">Keys on your device, swappable relays</span></td>
+            </tr>
+            <tr>
+              <td class="cmp-cap">Member governance</td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td class="is-pacto"><span class="cmp-yes">Yes</span><span class="cmp-sub">Proposals &amp; votes</span></td>
+            </tr>
+            <tr>
+              <td class="cmp-cap">Governance controls access</td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td class="is-pacto"><span class="cmp-yes">Yes</span><span class="cmp-sub">Roles, channels &amp; signers</span></td>
+            </tr>
+            <tr>
+              <td class="cmp-cap">Shared treasury</td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td class="is-pacto"><span class="cmp-yes">Yes</span><span class="cmp-sub">Multi-approval</span></td>
+            </tr>
+            <tr>
+              <td class="cmp-cap">Open source</td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-no">No</span></td>
+              <td><span class="cmp-part">Partial</span><span class="cmp-sub">Open core</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td><span class="cmp-yes">Yes</span></td>
+              <td class="is-pacto"><span class="cmp-yes">Yes</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cmp-notes">
+        <div class="cmp-note">
+          <h3>Signal</h3>
+          <p>Strong end-to-end encrypted messaging and open source, but run as a central service with no group governance, officer roles, or shared treasury.</p>
+        </div>
+        <div class="cmp-note">
+          <h3>Discord &amp; Slack</h3>
+          <p>Rich everyday workspace features, but a company owns the servers, accounts, and history — and can ban a group, delete rooms, or hand data over.</p>
+        </div>
+        <div class="cmp-note">
+          <h3>Mattermost &amp; Element / Matrix</h3>
+          <p>Self-hosted or federated. Better than a corporate cloud, but every server still has an admin who controls accounts and can be pressured, coerced, or raided. Self-hosting is not decentralization.</p>
+        </div>
+        <div class="cmp-note">
+          <h3>Mastodon</h3>
+          <p>Federated social publishing with the same instance-admin point of pressure, and not built for private organizing or member governance.</p>
+        </div>
+        <div class="cmp-note cmp-note--pacto">
+          <h3>Pacto — the whole stack</h3>
+          <p>Identities and keys live on members' devices, encrypted messages move across many swappable relays, governance on a public distributed ledger drives app access directly, and funds sit in a shared multi-approval treasury.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. USE CASES -->
+  <section class="band--usecases" id="use-cases">
+    <div class="wrap">
+      <p class="kicker">Use cases</p>
+      <h2>Built for organizations that cannot afford a single point of failure.</h2>
+      <p class="lede">Illustrative scenes showing how member-run groups combine private rooms, enforceable roles, and shared funds in one app.</p>
+
+      <div class="uc-grid">
+        <article class="uc-card">
+          <div>
+            <p class="uc-tag">Illustrative · Labor or tenant union</p>
+            <h3>Chapter organizing and a shared defense fund</h3>
+            <p>Organizers coordinate workplace or building actions in end-to-end encrypted channels, rotate stewards by majority vote, and release strike or legal-aid funds only when multiple elected officers approve.</p>
+          </div>
+          <div class="uc-meta">Encrypted squads · Recallable stewards · Multi-approval treasury</div>
+        </article>
+
+        <article class="uc-card">
+          <div>
+            <p class="uc-tag">Illustrative · Cooperative</p>
+            <h3>Member votes, shared budgets, and role-gated rooms</h3>
+            <p>Worker-owners deliberate in private channels, pass budget and policy proposals with recountable tallies on a public ledger, and manage multi-approval disbursements in the same desktop app.</p>
+          </div>
+          <div class="uc-meta">Formal proposals · Public ledger tallies · Shared finance</div>
+        </article>
+
+        <article class="uc-card">
+          <div>
+            <p class="uc-tag">Illustrative · Campaign with chapters</p>
+            <h3>Local autonomy without a central headquarters to raid</h3>
+            <p>Each city runs its own squad while partner pairs link chapter delegates. If a relay is blocked or pressured, chapters switch to other relays without losing accounts or message history.</p>
+          </div>
+          <div class="uc-meta">Squad pairs · Swappable relays · Keys on devices</div>
+        </article>
+
+        <article class="uc-card">
+          <div>
+            <p class="uc-tag">Illustrative · Journalist network</p>
+            <h3>Protected newsroom channels and independent relays</h3>
+            <p>Reporters and editors share encrypted drafts and source files across rooms that no platform owner or single server admin can read, seize, or shut down overnight.</p>
+          </div>
+          <div class="uc-meta">Encrypted file sharing · No central admin · Swappable relays</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners" id="partners" aria-labelledby="partners-title">
+    <div class="wrap partners-grid">
+      <div class="partners-list">
+        <h2 id="partners-title">Partners</h2>
+        <ul>
+          <li>RaidGuild <span>DAO</span></li>
+          <li>SuperBenefit <span>DAO</span></li>
+        </ul>
+      </div>
+      <div class="partners-builder">
+        <h3>Built by DAOist</h3>
+        <p>Pacto draws on a decade of running DAOs and learning where online self-governance falls short. We build it, and we organize on it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. VERIFY + LIMITS -->
+  <section class="band--verify" id="verify">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="kicker">Verification</p>
+          <h2>Every claim has a way to check it.</h2>
+          <p class="lede">Don't take our word for it. Each claim points to something you can inspect.</p>
+        </div>
+        <ul class="ledger">
+          <li><h3>Messages are encrypted end to end.</h3><p>Read the <a href="https://github.com/covenant-gov/pacto-app/blob/main/docs/security/CRYPTOGRAPHY.md" target="_blank" rel="noopener">encryption notes</a> and the source.</p><span class="status">By design</span></li>
+          <li><h3>Relays cannot read your messages.</h3><p>Use the app's relay diagnostics to see what leaves your device.</p><span class="status">By design</span></li>
+          <li><h3>Votes and payments can be recounted.</h3><p>Inspect the public <a href="https://github.com/covenant-gov/pacto-gov" target="_blank" rel="noopener">governance contracts</a>.</p><span class="status">Check now</span></li>
+          <li><h3>Updates are signed.</h3><p>Check the release signature against the published key.</p><span class="status">Check now</span></li>
+          <li><h3>Independently audited.</h3><p>No third-party audit has been done yet. See the <a href="https://github.com/covenant-gov/pacto-app/blob/main/docs/audits/README.md" target="_blank" rel="noopener">audit policy</a>.</p><span class="status status--open">Not yet</span></li>
+        </ul>
+      </div>
+
+      <div class="limits-block" id="limits">
+        <p class="kicker">Honest limits</p>
+        <h2>What Pacto cannot protect you from.</h2>
+        <ul class="limits-list">
+          <li><h3>No independent audit yet</h3><p>The code has not been reviewed by an outside auditor. It is pre-1.0 software.</p></li>
+          <li><h3>Network metadata</h3><p>Relays see your IP address and connection timing. Optional Tor hides your IP only. Squad relays see group IDs; DM relays see recipients.</p></li>
+          <li><h3>Public ledger records</h3><p>Votes, roles, and treasury balances are public on the distributed ledger. Commons broadcasts and public channels are also public.</p></li>
+          <li><h3>An unlocked device</h3><p>If a device is taken while Pacto is unlocked, its keys and local history can be read.</p></li>
+          <li><h3>Lost recovery phrase</h3><p>There is no account recovery. Lose your recovery phrase and device and the account is gone.</p></li>
+          <li><h3>Unsigned installers &amp; no calls</h3><p>macOS and Windows installers are not yet platform-signed. Text and encrypted files only; no voice or video calls.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. START ONE SQUAD -->
+  <section class="download" id="download">
+    <div class="wrap dl-grid">
+      <div>
+        <p class="kicker">Get started</p>
+        <h2>Start with one squad.</h2>
+        <p class="lede">Practice self-governance every day, so you're ready when it counts. Install Pacto, make one squad with people you trust, and run it alongside what you use now.</p>
+      </div>
+      <div class="hero-actions" style="margin-top:0">
+        <a class="btn btn--primary" href="https://github.com/covenant-gov/pacto-app/releases" target="_blank" rel="noopener">Download from GitHub ↗</a>
+        <a class="btn btn--ghost" href="https://github.com/covenant-gov/pacto-app" target="_blank" rel="noopener">Read the source</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>Pacto · Covenant Gov · No analytics, no cookies.</span>
+    <div class="foot-links">
+      <a href="https://open-design.app/artifact/pacto-landing-militant/46bb3af4-bd95-4082-bb9b-477640b18b22">All directions</a>
+      <a href="https://github.com/covenant-gov/pacto-app" target="_blank" rel="noopener">Source</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/v4.js"></script>
+</body>
+</html>
