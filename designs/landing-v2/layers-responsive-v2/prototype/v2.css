@@ -1,0 +1,60 @@
+/* Round-2 prototype styles. Section stays navy in both themes (shipped .layers). */
+#layers { background: #0b0f17; }
+
+/* Heading above the big floor (phone + tablet) */
+.floor-head { text-align: center; margin: 0 0 6px; }
+.floor-head-title {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #f2c230;
+}
+.floor-head-hint { margin: 3px 0 0; font-size: 0.8rem; color: #b4bdca; }
+
+/* Mini stack labels */
+.mini-svg .mini-label { font-size: 34px; letter-spacing: 1.6px; fill: #c3ccda; }
+.mini-svg .elev-slab.is-current .mini-label { fill: #f2c230; }
+.mini-svg .elev-slab:not(.is-current) { opacity: 1; }
+.mini-svg .elev-slab:not(.is-current) .slab-top { fill-opacity: 0.78; }
+.mini-svg .elev-slab.is-current .slab-top { stroke: #f2c230; stroke-width: 2.4; }
+
+/* Tablet pull-out view: hidden except 768–980 */
+.tablet-pull { display: none; }
+
+@media (768px <= width < 981px) {
+  #layers .iso-stage, #layers #layer-panel-tablet { display: none; }
+  #layers .layers-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #layers .tablet-pull { display: block; margin-top: 28px; }
+  .tp-row {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+  .tp-stack { position: relative; width: 250px; }
+  .tp-stack .mini-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .tp-hit { position: absolute; left: 0; right: 0; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  .tp-hit:focus-visible { outline: 2px solid #f2c230; outline-offset: 2px; }
+  .tp-floor { min-width: 0; }
+  .tp-floor .floor-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .tp-floor .cell-lbl { font-size: 17px; }
+  .tp-floor .slab-label { font-size: 18px; }
+  .tp-panel { display: block; margin-top: 24px; }
+  .tp-floor.pull { animation: pull-out 300ms ease both; }
+}
+@keyframes pull-out {
+  from { opacity: 0; transform: translateX(-56px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-floor.pull { animation: none; }
+}
+
+@media (width < 768px) {
+  #layers .elev { max-width: 260px; }
+  #layers .elev-caption { display: none; }
+  #layers .phone-head { margin: 14px 0 4px; }
+  #layers .floor-stage { margin-top: 0; }
+}
